@@ -1,0 +1,10 @@
+{
+  "title": "MIT 6.5840 (6.824): Distributed Systems",
+  "short_title": "MIT 6.5840 (Distributed Systems)",
+  "institution": "MIT CSAIL",
+  "term": "Classic / 2025\u20132026 Edition",
+  "official_url": "https://pdos.csail.mit.edu/6.824/schedule.html",
+  "hero_question": "How can separate machines agree on one truth when networks drop packets and servers crash?",
+  "hero_answer": "Majority quorums prevent split-brain, replicated logs guarantee ordered state, idempotent keys survive retries, and linearizability defines the cost of global agreement.",
+  "source_count": 1
+}

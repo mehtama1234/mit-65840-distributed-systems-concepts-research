@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Why Strong Global Ordering Always Costs Network Round-Trip Waiting — MIT 6.5840 (Distributed Systems)</title>
+  <link rel="stylesheet" href="kit/tokens.css">
+  <link rel="stylesheet" href="reader.css">
+</head>
+<body>
+  <nav class="sd-nav">
+    <div class="sd-brand"><a href="index.html">MIT 6.5840 (Distributed Systems)</a></div>
+    <div>
+      <a href="index.html">Start</a>
+      <a href="experiments.html">Zero-GPU Lab</a>
+      <a href="sources.html">Evidence Ledger</a>
+      <button class="sd-btn" id="themeToggle" type="button">Theme</button>
+    </div>
+  </nav>
+  
+  <header class="sd-hero">
+    <div class="sd-wrap">
+      <div class="sd-kicker">course_concept:mit65840-linearizability-tradeoff · waiting_or_movement</div>
+      <h1>Why Strong Global Ordering Always Costs Network Round-Trip Waiting</h1>
+      <p class="sd-lead">Why can&#x27;t a global database be both instant at every local office and always 100% up to date everywhere at once?</p>
+    </div>
+  </header>
+  <main class="sd-wrap">
+    <section class="sd-section">
+      <h2>Layer 1 — Everyday Words First</h2>
+      <div class="sd-box">
+        <p><strong>Everyday words:</strong> local, fresh, wait, copy, wire</p>
+        <p>Signals take real time to cross a wire between distant cities. Answering immediately from a local copy skips the wait, but risks handing out stale data written seconds ago across the ocean. Guaranteeing a fresh global answer forces you to wait for a wire check with the master group.</p>
+        <p><strong>What flips the answer:</strong> For data that never changes once written—like immutable photos or archived logs—any local copy is always fresh with zero wire wait.</p>
+      </div>
+    </section>
+    <section class="sd-section">
+      <h2>5-Rung Why-Ladder</h2>
+      <div class="sd-box">
+        <div class="sd-rung"><div class="sd-rung-label">1. What Changed</div><p>Linearizable systems route reads and writes through a consensus leader or quorum check so every operation appears to take effect at one atomic instant in real time.</p></div>
+        <div class="sd-rung"><div class="sd-rung-label">2. Why It Helps (Mechanism)</div><p>Applications can reason as if they are talking to one single up-to-date machine, preventing stale reads that violate invariants like double-spending or lock ownership.</p></div>
+        <div class="sd-rung"><div class="sd-rung-label">3. Why That Matters (waiting_or_movement)</div><p>The speed of light across data centers sets a hard minimum wait time for cross-region coordination, forcing a fundamental tradeoff between fresh global truth and local read speed.</p></div>
+        <div class="sd-rung"><div class="sd-rung-label">4. Simple Picture</div><p>Checking the one master whiteboard in headquarters before selling the last concert ticket (slow phone call, never oversells) versus reading a local photocopy on your desk (instant, might sell the same seat twice).</p></div>
+        <div class="sd-rung"><div class="sd-rung-label">5. Disproof Test</div><p>If a follower serves reads straight from its local memory without checking the leader&#x27;s lease or quorum, it returns stale data whenever a partition isolates it from a newer leader.</p></div>
+      </div>
+    </section>
+    <section class="sd-section">
+      <h2>Layer 2 — Analogy, Boundary &amp; Transfer</h2>
+      <div class="sd-box">
+        <p><strong>Familiar situation:</strong> Calling the main box office to verify the last front-row seat is still free versus trusting yesterday&#x27;s printed seating chart.</p>
+        <p><strong>What the analogy does not preserve:</strong> Physical seats are easy to reconcile manually, whereas concurrent software locks and bank balances break silently if two callers read stale state.</p>
+        <p><strong>Unfamiliar transfer puzzle:</strong> A social network stores user password resets and &#x27;like&#x27; counts in two separate services. Which service needs linearizable reads and which can safely serve fast local eventual copies?</p>
+        <p><strong>Same mechanism:</strong> Security-critical invariants (password revocations) require fresh quorum checks; approximate counters tolerate bounded staleness for low latency.</p>
+        <p><strong>Strong answer:</strong> Assigns linearizable coordination to password resets (security invariant) and local/eventual reads to like counts (latency priority), citing network round-trip cost.</p>
+        <p><strong>Partial answer:</strong> Picks the right services without linking the choice to the speed-of-light coordination wait vs stale-read risk.</p>
+        <p><strong>Misconception:</strong> Thinks better networking software can make cross-ocean strongly consistent reads as fast as local RAM.</p>
+      </div>
+    </section>
+    <section class="sd-section">
+      <h2>Layer 3 — Precise Terms &amp; Pinned Provenance</h2>
+      <div class="sd-box">
+        <table class="sd-table"><thead><tr><th>Term</th><th>Plain Meaning</th></tr></thead><tbody><tr><td><strong>Linearizability</strong></td><td>The guarantee that every read sees the latest completed write as if all operations happened on one single machine.</td></tr><tr><td><strong>CAP / PACELC tradeoff</strong></td><td>The law that distributed systems must trade latency and availability against strict consistency across network links.</td></tr></tbody></table>
+        <p style="margin-top:1rem;"><strong>Pinned source:</strong> <code>raw-material/sources/mit-65840-schedule.html</code> (SHA-256: <code>907861ca7e9d06d8...</code>, scope: <code>selected_sections_read</code>)</p>
+        <p><strong>Review gate:</strong> <code>draft_awaiting_meaning_review</code> (<code>claims_allowed: false</code>)</p>
+        <p><strong>Evidence boundaries:</strong> Covers linearizability vs weak consistency from MIT 6.5840; read-only leases can reduce leader RTTs only while clock-drift bounds hold.</p>
+        <ul><li><code>raw-material/sources/mit-65840-schedule.html: Linearizability, ZooKeeper, and Spanner</code></li></ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="sd-footer">
+    <div class="sd-wrap">
+      <strong>MIT 6.5840 (6.824): Distributed Systems</strong> · Source-pinned first-principles research lab.
+      All draft packets remain <code>draft_awaiting_meaning_review</code> (<code>claims_allowed: false</code>) until human Meaning Review.
+    </div>
+  </footer>
+  <script>
+    (function () {
+      var btn = document.getElementById("themeToggle");
+      var saved = localStorage.getItem("sd-theme");
+      if (saved === "dark") document.documentElement.setAttribute("data-theme", "dark");
+      btn.addEventListener("click", function () {
+        var cur = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+        document.documentElement.setAttribute("data-theme", cur);
+        localStorage.setItem("sd-theme", cur);
+      });
+    })();
+  </script>
+</body>
+</html>

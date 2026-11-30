@@ -1,0 +1,67 @@
+{
+  "experiments": [
+    {
+      "id": "quorum_safety",
+      "title": "Experiment 1: Strict Majority Quorum Guarantees At Most 1 Active Leader",
+      "limit": "information",
+      "finding": "In a 5-node cluster across all partitions, requiring a strict majority (>=3) permits at most 1 active side (0 split-brain), whereas a non-majority rule (>=2) allows 2 rival leaders.",
+      "chart_title": "Max Simultaneous Active Leaders Under a Network Partition (1 = safe)",
+      "bars": [
+        {
+          "label": "Strict majority quorum (>=3/5)",
+          "value": 1,
+          "display": "1 leader (safe)",
+          "highlight": true
+        },
+        {
+          "label": "Non-overlapping rule (>=2/5)",
+          "value": 2,
+          "display": "2 rival leaders (split-brain!)",
+          "highlight": false
+        }
+      ]
+    },
+    {
+      "id": "rpc_idempotency",
+      "title": "Experiment 2: Deduplication Keys Eliminate Double Charges Under 40% Reply Loss",
+      "limit": "information",
+      "finding": "Across 50 true orders with 40% dropped replies, a naive server executes 70 charges (20 duplicates), while an idempotency table executes exactly 50.",
+      "chart_title": "Total Charges Executed for 50 True Orders (exact = 50)",
+      "bars": [
+        {
+          "label": "Naive retry server",
+          "value": 70,
+          "display": "70 charges (+20 dupes)",
+          "highlight": false
+        },
+        {
+          "label": "Idempotency-key server",
+          "value": 50,
+          "display": "50 charges (exact)",
+          "highlight": true
+        }
+      ]
+    },
+    {
+      "id": "linearizable_latency",
+      "title": "Experiment 3: Speed-of-Light Quorum Wait vs Local Stale Read Latency",
+      "limit": "waiting_or_movement",
+      "finding": "Serving a local copy finishes in 0.5 ms (risking stale data), while a cross-coast linearizable quorum check pays 70.0 ms (140x slower) for guaranteed freshness.",
+      "chart_title": "Read Latency (ms): Local Copy vs Cross-Coast Linearizable Quorum",
+      "bars": [
+        {
+          "label": "Local replica read (stale risk)",
+          "value": 0.5,
+          "display": "0.5 ms",
+          "highlight": false
+        },
+        {
+          "label": "Cross-coast quorum (fresh)",
+          "value": 70.0,
+          "display": "70.0 ms (140x wait)",
+          "highlight": true
+        }
+      ]
+    }
+  ]
+}

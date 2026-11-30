@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Evidence Ledger — MIT 6.5840 (Distributed Systems)</title>
+  <link rel="stylesheet" href="kit/tokens.css">
+  <link rel="stylesheet" href="reader.css">
+</head>
+<body>
+  <nav class="sd-nav">
+    <div class="sd-brand"><a href="index.html">MIT 6.5840 (Distributed Systems)</a></div>
+    <div>
+      <a href="index.html">Start</a>
+      <a href="experiments.html">Zero-GPU Lab</a>
+      <a href="sources.html">Evidence Ledger</a>
+      <button class="sd-btn" id="themeToggle" type="button">Theme</button>
+    </div>
+  </nav>
+  
+  <header class="sd-hero">
+    <div class="sd-wrap">
+      <div class="sd-kicker">Provenance &amp; Audit Ledger</div>
+      <h1>Pinned Sources &amp; Review Gate</h1>
+      <p class="sd-lead">Official course URL: <a style="color:#f7c7a9" href="https://pdos.csail.mit.edu/6.824/schedule.html">https://pdos.csail.mit.edu/6.824/schedule.html</a></p>
+    </div>
+  </header>
+  <main class="sd-wrap"><section class="sd-section">
+    <table class="sd-table">
+      <thead><tr><th>Packet ID</th><th>Pinned Local Source</th><th>SHA-256</th><th>Review Status</th></tr></thead>
+      <tbody><tr><td>course_concept:mit65840-rpc-idempotency</td><td><code>raw-material/sources/mit-65840-schedule.html</code></td><td><code>907861ca7e9d06d8...</code></td><td>draft_awaiting_meaning_review</td></tr><tr><td>course_concept:mit65840-linearizability-tradeoff</td><td><code>raw-material/sources/mit-65840-schedule.html</code></td><td><code>907861ca7e9d06d8...</code></td><td>draft_awaiting_meaning_review</td></tr><tr><td>course_concept:mit65840-mapreduce-reexecution</td><td><code>raw-material/sources/mit-65840-schedule.html</code></td><td><code>907861ca7e9d06d8...</code></td><td>draft_awaiting_meaning_review</td></tr><tr><td>course_concept:mit65840-raft-quorum</td><td><code>raw-material/sources/mit-65840-schedule.html</code></td><td><code>907861ca7e9d06d8...</code></td><td>draft_awaiting_meaning_review</td></tr><tr><td>course_concept:mit65840-sharding-skew</td><td><code>raw-material/sources/mit-65840-schedule.html</code></td><td><code>907861ca7e9d06d8...</code></td><td>draft_awaiting_meaning_review</td></tr><tr><td>course_concept:mit65840-two-phase-commit</td><td><code>raw-material/sources/mit-65840-schedule.html</code></td><td><code>907861ca7e9d06d8...</code></td><td>draft_awaiting_meaning_review</td></tr></tbody>
+    </table>
+  </section></main>
+
+  <footer class="sd-footer">
+    <div class="sd-wrap">
+      <strong>MIT 6.5840 (6.824): Distributed Systems</strong> · Source-pinned first-principles research lab.
+      All draft packets remain <code>draft_awaiting_meaning_review</code> (<code>claims_allowed: false</code>) until human Meaning Review.
+    </div>
+  </footer>
+  <script>
+    (function () {
+      var btn = document.getElementById("themeToggle");
+      var saved = localStorage.getItem("sd-theme");
+      if (saved === "dark") document.documentElement.setAttribute("data-theme", "dark");
+      btn.addEventListener("click", function () {
+        var cur = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+        document.documentElement.setAttribute("data-theme", cur);
+        localStorage.setItem("sd-theme", cur);
+      });
+    })();
+  </script>
+</body>
+</html>

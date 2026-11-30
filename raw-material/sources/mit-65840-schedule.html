@@ -1,0 +1,299 @@
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html>
+<head>
+<title>
+6.5840 Schedule: Spring 2026
+</title>
+<script src="common.js"></script>
+</head>
+<body bgcolor="#ffffff" text="#000000" onload="page_onload()">
+<div align="center">
+<h2>
+<a href="index.html">6.5840</a> Schedule: Spring 2026
+</h2>
+<h3>
+54-100, TR1-2:30
+</h3>
+</div>
+<p>
+Here is the tentative schedule of lectures and due dates.  The lecture
+notes and paper questions for future dates are copies from previous
+years, and may change.
+<p>
+<style>
+table.calendar {
+    font-family: arial, helvetica;
+    font-size: 10pt;
+    empty-cells: show;
+    border: 1px solid #000000;
+    border-collapse: collapse;
+}
+table.calendar tr td {
+    border: 1px solid #aaaaaa;
+}
+table.calendar tr {
+    vertical-align: top;
+    height: 6em;
+    background: #eeeeee;
+}
+table.calendar thead tr {
+    text-align: center;
+    background: #444444;
+    color: #ffffff;
+    height: auto;
+    font-weight: bold;
+}
+.lecture {
+    background: #ffffaa;
+}
+.recitation {
+    background: #cccc99;
+}
+.tutorial {
+    background: #dddd55;
+}
+.quiz {
+    background: #ff9900;
+}
+.holiday {
+    background: #ccffcc;
+}
+.special {
+    background: #aaaaff;
+}
+.important {
+    background: #ffaaaa;
+}
+.reading {
+    color: #3333ff;
+}
+.deadline {
+    color: #ff0000;
+}
+.assignment {
+    color: #0aa00a;
+}
+.date {
+    color: #444444;
+}
+.due {
+    background: #ffaaaa;
+}
+</style>
+<p>
+<table class="calendar" cellspacing="0" cellpadding="6" width="100%">
+ <thead>
+  <tr>
+   <td width="16%">Monday</td><td width="26%">Tuesday</td>
+   <td width="16%">Wednesday</td><td width="26%">Thursday</td>
+   <td width="16%">Friday</td>
+  </tr>
+ </thead>
+
+<tr> <!-- week of feb 2 -->
+  <td id="2026-2-2" class="special"><span class="date">feb 2</span><br />
+    <i>First day of classes</i></td>
+  <td id="2026-2-3" class="lecture"><span class="date">feb 3</span><br />
+    <b>LEC 1 (rtm):</b> <a href="notes/l01.txt">Introduction</a><br />
+    <span class="reading"><b>Preparation:</b>  Read <a href="papers/mapreduce.pdf">MapReduce (2004)</a></span><br />
+    <span class="reading"><b>Assigned:</b> <a href="labs/lab-mr.html">Lab 1: MapReduce</a></span></td>
+  <td id="2026-2-4"><span class="date">feb 4</span></td>
+  <td id="2026-2-5" class="lecture"><span class="date">feb 5</span><br />
+    <b>LEC 2 (fk):</b> <a href="notes/l-rpc.txt">RPC and Threads</a>, <a href="notes/crawler.go">crawler.go</a>, <a href="notes/kv.go">kv.go</a>, <a href="notes/condvar.tar.gz">vote examples</a><br />
+    <span class="reading"><b>Preparation:</b>  Do <a href="http://tour.golang.org/">Online Go tutorial</a>  (<a href="papers/tour-faq.txt">FAQ</a>) (<a href="questions.html?q=q-gointro&amp;lec=2">Question</a>)</span></td>
+  <td id="2026-2-6"><span class="date">feb 6</span></td>
+</tr>
+<tr> <!-- week of feb 9 -->
+  <td id="2026-2-9"><span class="date">feb 9</span></td>
+  <td id="2026-2-10" class="lecture"><span class="date">feb 10</span><br />
+    <b>LEC 3 (fk):</b> <a href="notes/l-gfs.txt">GFS</a><br />
+    <span class="reading"><b>Preparation:</b>  Read <a href="papers/gfs.pdf">GFS (2003)</a> (<a href="papers/gfs-faq.txt">FAQ</a>) (<a href="questions.html?q=q-gfs&amp;lec=3">Question</a>)</span><br />
+    <span class="reading"><b>Assigned:</b> <a href="labs/lab-kvsrv1.html">Lab 2: Key/Value server</a></span></td>
+  <td id="2026-2-11"><span class="date">feb 11</span></td>
+  <td id="2026-2-12" class="lecture"><span class="date">feb 12</span><br />
+    <b>LEC 4 (rtm):</b> <a href="notes/l-paxos.txt">Paxos</a> <a href="notes/paxos-code.html">pseudo-code</a> <a href="papers/paxos-faq.txt">FAQ</a><br />
+    <span class="reading"><b>Preparation:</b>  Read <a href="papers/paxos-simple.pdf">Paxos</a> (<a href="questions.html?q=q-paxos&amp;lec=4">Question</a>)</span></td>
+  <td id="2026-2-13" class="due"><span class="date">feb 13</span><br />
+    <span class="deadline"><b>DUE:</b> <a href="labs/lab-mr.html">Lab 1</a>. All labs are due at 11:59pm.</span></td>
+</tr>
+<tr> <!-- week of feb 16 -->
+  <td id="2026-2-16" class="holiday"><span class="date">feb 16</span><br />
+    President's day</td>
+  <td id="2026-2-17" class="assign"><span class="date">feb 17</span><br />
+    <span class="reading"><b>Assigned:</b> <a href="labs/lab-raft1.html">Lab 3: Raft</a></span><br />
+    <i>Monday schedule</i></td>
+  <td id="2026-2-18"><span class="date">feb 18</span></td>
+  <td id="2026-2-19" class="lecture"><span class="date">feb 19</span><br />
+    <b>LEC 5 (guest lecture):</b> (<a href="http://swtch.com/~rsc/">Russ Cox</a> of Google/Go) <a href="notes/Go-MIT6824-2026.pdf">Go patterns</a><br />
+    <span class="reading"><b>Preparation:</b>  Read <a href="https://cacm.acm.org/magazines/2022/5/260357-the-go-programming-language-and-environment/fulltext">The Go Programming Language and Environment</a> (<a href="papers/go-faq.txt">FAQ</a>) (<a href="questions.html?q=q-go&amp;lec=5">Question</a>)</span></td>
+  <td id="2026-2-20" class="due"><span class="date">feb 20</span><br />
+    <span class="deadline"><b>DUE:</b> <a href="labs/lab-kvsrv1.html">Lab 2</a></span></td>
+</tr>
+<tr> <!-- week of feb 23 -->
+  <td id="2026-2-23"><span class="date">feb 23</span></td>
+  <td id="2026-2-24" class="special"><span class="date">feb 24</span><br />
+    <i>Snow day, no lecture</i></td>
+  <td id="2026-2-25"><span class="date">feb 25</span></td>
+  <td id="2026-2-26" class="lecture"><span class="date">feb 26</span><br />
+    <b>LEC 6 (fk):</b> <a href="notes/l-raft.txt">Fault Tolerance: Raft (1)</a><br />
+    <span class="reading"><b>Preparation:</b>  Read <a href="papers/raft-extended.pdf">Raft (extended) (2014), to end of Section 5</a>  (<a href="papers/raft-faq.txt">FAQ</a>) (<a href="questions.html?q=q-raft&amp;lec=6">Question</a>)</span></td>
+  <td id="2026-2-27" class="due"><span class="date">feb 27</span><br />
+    <span class="deadline"><b>DUE:</b> <a href="labs/lab-raft1.html">Lab 3A</a></span></td>
+</tr>
+<tr> <!-- week of mar 2 -->
+  <td id="2026-3-2"><span class="date">mar 2</span></td>
+  <td id="2026-3-3" class="lecture"><span class="date">mar 3</span><br />
+    <b>LEC 7 (fk):</b> <a href="notes/l-raft2.txt">Fault Tolerance: Raft (2)</a><br />
+    <span class="reading"><b>Preparation:</b>  Read <a href="papers/raft-extended.pdf">Raft (extended) (2014), Section 7 to end (but not Section 6)</a>  (<a href="papers/raft2-faq.txt">FAQ</a>) (<a href="questions.html?q=q-raft2&amp;lec=7">Question</a>)</span><br />
+    <span class="reading"><b>Assigned:</b> <a href="project.html">Final Project</a></span></td>
+  <td id="2026-3-4"><span class="date">mar 4</span></td>
+  <td id="2026-3-5" class="lecture"><span class="date">mar 5</span><br />
+    <b>LEC 8 (rtm):</b> <a href="notes/l-linearizability.txt">Consistency and Linearizability</a><br />
+    <span class="reading"><b>Preparation:</b>  <a href="papers/p463-herlihy.pdf">Linearizability</a> (only through Section 3.1) (<a href="papers/linearizability-faq.txt">FAQ</a>) (<a href="questions.html?q=q-linear&amp;lec=8">Question</a>)</span></td>
+  <td id="2026-3-6" class="due"><span class="date">mar 6</span><br />
+    <span class="deadline"><b>DUE:</b> <a href="labs/lab-raft1.html">Lab 3B</a></span><br />
+    <i>ADD DATE</i></td>
+</tr>
+<tr> <!-- week of mar 9 -->
+  <td id="2026-3-9"><span class="date">mar 9</span></td>
+  <td id="2026-3-10" class="lecture"><span class="date">mar 10</span><br />
+    <b>LEC 9 (fk):</b> <a href="notes/l-zookeeper.txt">Zookeeper</a><br />
+    <span class="reading"><b>Preparation:</b>  Read <a href="papers/zookeeper.pdf">ZooKeeper (2010)</a>  (<a href="papers/zookeeper-faq.txt">FAQ</a>) (<a href="questions.html?q=q-zookeeper&amp;lec=9">Question</a>)</span><br />
+    <span class="reading"><b>Assigned:</b> <a href="labs/lab-kvraft1.html">Lab 4: KV Raft</a></span></td>
+  <td id="2026-3-11"><span class="date">mar 11</span></td>
+  <td id="2026-3-12" class="lecture"><span class="date">mar 12</span><br />
+    <b>LEC 10 (fk):</b> <a href="notes/l-raft-QA.txt">Q&A Lab 3A+B</a><br />
+    <span class="reading"><b>Preparation:</b>  (<a href="questions.html?q=q-QAlab&amp;lec=10">Question</a>)</span></td>
+  <td id="2026-3-13" class="due"><span class="date">mar 13</span><br />
+    <span class="deadline"><b>DUE:</b> <a href="labs/lab-raft1.html">Lab 3C</a></span></td>
+</tr>
+<tr> <!-- week of mar 16 -->
+  <td id="2026-3-16"><span class="date">mar 16</span></td>
+  <td id="2026-3-17" class="lecture"><span class="date">mar 17</span><br />
+    <b>LEC 11 (rtm):</b> <a href="notes/l-2pc.txt">Distributed Transactions</a><br />
+    <span class="reading"><b>Preparation:</b>  Read <a href="https://ocw.mit.edu/resources/res-6-004-principles-of-computer-system-design-an-introduction-spring-2009/online-textbook/">6.033 Chapter 9</a>, just 9.1.5, 9.1.6, 9.5.2, 9.5.3, 9.6.3 (<a href="papers/chapter9-faq.txt">FAQ</a>) (<a href="questions.html?q=q-chapter9&amp;lec=11">Question</a>)</span></td>
+  <td id="2026-3-18"><span class="date">mar 18</span></td>
+  <td id="2026-3-19" class="quiz"><span class="date">mar 19</span><br />
+    <b>Mid-term Exam, Walker (50-340), 1:00 to 2:30 </b><br />
+    <b>Materials:</b> Open book, notes, laptop.<br />
+    <b>Scope:</b> Lectures 1 through 11, Labs 1, 2, and 3A-C<br />
+    <a href="quizzes.html">Old Exams</a></td>
+  <td id="2026-3-20" class="due"><span class="date">mar 20</span><br />
+    <span class="deadline"><b>DUE:</b> <a href="project.html">Project proposals</a> (if you are doing a project)</span></td>
+</tr>
+<tr> <!-- week of mar 23 -->
+  <td id="2026-3-23" class="holiday"><span class="date">mar 23</span><br />
+    Spring break</td>
+  <td id="2026-3-24" class="holiday"><span class="date">mar 24</span><br />
+    Spring break</td>
+  <td id="2026-3-25" class="holiday"><span class="date">mar 25</span><br />
+    Spring break</td>
+  <td id="2026-3-26" class="holiday"><span class="date">mar 26</span><br />
+    Spring break</td>
+  <td id="2026-3-27" class="holiday"><span class="date">mar 27</span><br />
+    Spring break</td>
+</tr>
+<tr> <!-- week of mar 30 -->
+  <td id="2026-3-30"><span class="date">mar 30</span></td>
+  <td id="2026-3-31" class="lecture"><span class="date">mar 31</span><br />
+    <b>LEC 12 (rtm):</b> <a href="notes/l-spanner.txt">Spanner</a><br />
+    <span class="reading"><b>Preparation:</b>  Read <a href="papers/spanner.pdf">Spanner (2012)</a> (<a href="papers/spanner-faq.txt">FAQ</a>) (<a href="questions.html?q=q-spanner&amp;lec=12">Question</a>)</span></td>
+  <td id="2026-4-1"><span class="date">apr 1</span></td>
+  <td id="2026-4-2" class="lecture"><span class="date">apr 2</span><br />
+    <b>LEC 13 (fk):</b> <a href="notes/l-cr.txt">Chain Replication</a><br />
+    <span class="reading"><b>Preparation:</b>  Read <a href="papers/cr-osdi04.pdf">CR (2004)</a> (<a href="papers/cr-faq.txt">FAQ</a>) (<a href="questions.html?q=q-cr&amp;lec=13">Question</a>)</span></td>
+  <td id="2026-4-3" class="due"><span class="date">apr 3</span><br />
+    <span class="deadline"><b>DUE:</b> <a href="labs/lab-raft1.html">Lab 3D</a></span></td>
+</tr>
+<tr> <!-- week of apr 6 -->
+  <td id="2026-4-6"><span class="date">apr 6</span></td>
+  <td id="2026-4-7" class="lecture"><span class="date">apr 7</span><br />
+    <b>LEC 14 (fk):</b> <a href="notes/l-farm.txt">Optimistic Concurrency Control</a><br />
+    <span class="reading"><b>Preparation:</b>  Read <a href="papers/farm-2015.pdf">FaRM (2015)</a>   (<a href="papers/farm-faq.txt">FAQ</a>) (<a href="questions.html?q=q-farm&amp;lec=14">Question</a>)</span><br />
+    <span class="reading"><b>Assigned:</b> <a href="labs/lab-shard1.html">Lab 5: Sharded KV</a></span></td>
+  <td id="2026-4-8"><span class="date">apr 8</span></td>
+  <td id="2026-4-9" class="lecture"><span class="date">apr 9</span><br />
+    <b>LEC 15 (Upamanyu Sharma):</b> <a href="notes/l-ironfleet.txt">Verification of distributed systems</a><br />
+    <span class="reading"><b>Preparation:</b>  Read <a href="papers/ironfleet.pdf">IronFleet (2015)</a> (<a href="questions.html?q=q-ironfleet&amp;lec=15">Question</a>)</span></td>
+  <td id="2026-4-10" class="due"><span class="date">apr 10</span><br />
+    <span class="deadline"><b>DUE:</b> <a href="labs/lab-kvraft1.html">Lab 4A</a></span></td>
+</tr>
+<tr> <!-- week of apr 13 -->
+  <td id="2026-4-13"><span class="date">apr 13</span></td>
+  <td id="2026-4-14" class="special"><span class="date">apr 14</span><br />
+    <i>Hacking day, no lecture</i></td>
+  <td id="2026-4-15"><span class="date">apr 15</span></td>
+  <td id="2026-4-16" class="lecture"><span class="date">apr 16</span><br />
+    <b>LEC 16 (rtm):</b> <a href="notes/l-memcached.txt">Cache Consistency: Memcached at Facebook</a><br />
+    <span class="reading"><b>Preparation:</b>  Read <a href="papers/memcache-fb.pdf">Memcached at Facebook (2013)</a>  (<a href="papers/memcache-faq.txt">FAQ</a>) (<a href="questions.html?q=q-memcached&amp;lec=16">Question</a>)</span></td>
+  <td id="2026-4-17" class="due"><span class="date">apr 17</span><br />
+    <span class="deadline"><b>DUE:</b> <a href="labs/lab-kvraft1.html">Lab 4B+C</a></span></td>
+</tr>
+<tr> <!-- week of apr 20 -->
+  <td id="2026-4-20" class="holiday"><span class="date">apr 20</span><br />
+    Patriot's day</td>
+  <td id="2026-4-21" class="lecture"><span class="date">apr 21</span><br />
+    <b>LEC 17 (Marc Brooker, on zoom):</b> <a href="notes/mbrooker_cs_slides_2026.pdf">AWS Lambda</a><br />
+    <span class="reading"><b>Preparation:</b>  Read <a href="papers/atc23-brooker.pdf">On-demand Container Loading (2023)</a> (<a href="questions.html?q=q-lambda&amp;lec=17">Question</a>)</span><br />
+    <i><b class="deadline">DROP DATE</b></i></td>
+  <td id="2026-4-22"><span class="date">apr 22</span></td>
+  <td id="2026-4-23" class="lecture"><span class="date">apr 23</span><br />
+    <b>LEC 18 (fk):</b> <a href="notes/l-ray.txt">Ray</a><br />
+    <span class="reading"><b>Preparation:</b>  Read <a href="papers/ray.pdf">Ray (2021)</a> (<a href="papers/ray-faq.txt">FAQ</a>) (<a href="questions.html?q=q-ray&amp;lec=18">Question</a>)</span></td>
+  <td id="2026-4-24"><span class="date">apr 24</span></td>
+</tr>
+<tr> <!-- week of apr 27 -->
+  <td id="2026-4-27"><span class="date">apr 27</span></td>
+  <td id="2026-4-28" class="lecture"><span class="date">apr 28</span><br />
+    <b>LEC 19 (rtm):</b> <a href="notes/l-sundr.txt">Fork Consistency, SUNDR</a><br />
+    <span class="reading"><b>Preparation:</b>  Read <a href="papers/li-sundr.pdf">SUNDR (2004)</a> (through the end of Section 3.3.2) (<a href="papers/sundr-faq.txt">FAQ</a>) (<a href="questions.html?q=q-sundr&amp;lec=19">Question</a>)</span></td>
+  <td id="2026-4-29" class="due"><span class="date">apr 29</span><br />
+    <span class="deadline"><b>DUE:</b> <a href="labs/lab-shard1.html">Lab 5A</a></span></td>
+  <td id="2026-4-30" class="lecture"><span class="date">apr 30</span><br />
+    <b>LEC 20 (rtm):</b> Peer-to-peer: <a href="notes/l-bitcoin.txt">Bitcoin</a><br />
+    <span class="reading"><b>Preparation:</b>  Read <a href="papers/bitcoin.pdf">Bitcoin (2008)</a>, and <a href="http://www.michaelnielsen.org/ddi/how-the-bitcoin-protocol-actually-works">summary</a> (<a href="papers/bitcoin-faq.txt">FAQ</a>) (<a href="questions.html?q=q-bitcoin&amp;lec=20">Question</a>)</span></td>
+  <td id="2026-5-1"><span class="date">may 1</span></td>
+</tr>
+<tr> <!-- week of may 4 -->
+  <td id="2026-5-4"><span class="date">may 4</span></td>
+  <td id="2026-5-5" class="special"><span class="date">may 5</span><br />
+    <i>Hacking day, no lecture</i></td>
+  <td id="2026-5-6"><span class="date">may 6</span></td>
+  <td id="2026-5-7" class="lecture"><span class="date">may 7</span><br />
+    <b>LEC 21 (Derek Leung):</b> <a href="notes/l-bft.txt">Byzantine Fault Tolerance</a>, <a href="notes/65840-pbft.pdf">slides</a><br />
+    <span class="reading"><b>Preparation:</b>  Read <a href="papers/castro-practicalbft.pdf">Practical BFT (1999)</a>  (<a href="papers/bft-faq.txt">FAQ</a>) (<a href="questions.html?q=q-bft&amp;lec=21">Question</a>)</span></td>
+  <td id="2026-5-8" class="due"><span class="date">may 8</span><br />
+    <span class="deadline"><b>DUE:</b> <a href="labs/lab-shard1.html">Lab 5B+C+D</a></span><br />
+    <span class="deadline"><b>DUE:</b> <a href="project.html">Project reports and code</a></span></td>
+</tr>
+<tr> <!-- week of may 11 -->
+  <td id="2026-5-11"><span class="date">may 11</span></td>
+  <td id="2026-5-12" class="lecture"><span class="date">may 12</span><br />
+    <b>LEC 22:</b> Project demos<br />
+    <i>Last day of classes</i></td>
+  <td id="2026-5-13"><span class="date">may 13</span></td>
+  <td id="2026-5-14"><span class="date">may 14</span></td>
+  <td id="2026-5-15" class="quiz"><span class="date">may 15</span><br />
+    Final exam (9a-11am, 34-101)<br />
+    <b>Materials:</b> Open book, notes, laptop.<br />
+    <b>Scope:</b> Lectures 12 through 21, Labs 3D, 4A-C<br />
+    <a href="quizzes.html">Old Exams</a></td>
+</tr>
+
+</table>
+<script type="text/javascript">
+var d = new Date();
+for (var fwd = 0; fwd < 3; fwd++) {
+  var i = d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate();
+  var e = document.getElementById(i);
+  if (e) { e.style.border = '2px solid blue'; break; }
+  d.setTime(d.getTime() + 24*60*60*1000);
+}
+</script>
+<p>
+For questions or comments, email <a href="mailto:6824-staff@lists.csail.mit.edu">6824-staff@lists.csail.mit.edu</a>.
+<p>
+Back to <a href=".">6.824 home</a>.
+</body></html>
+

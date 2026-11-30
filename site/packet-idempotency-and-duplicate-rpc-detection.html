@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Why Unique Request IDs Make Retries Safe Over Unreliable Networks — MIT 6.5840 (Distributed Systems)</title>
+  <link rel="stylesheet" href="kit/tokens.css">
+  <link rel="stylesheet" href="reader.css">
+</head>
+<body>
+  <nav class="sd-nav">
+    <div class="sd-brand"><a href="index.html">MIT 6.5840 (Distributed Systems)</a></div>
+    <div>
+      <a href="index.html">Start</a>
+      <a href="experiments.html">Zero-GPU Lab</a>
+      <a href="sources.html">Evidence Ledger</a>
+      <button class="sd-btn" id="themeToggle" type="button">Theme</button>
+    </div>
+  </nav>
+  
+  <header class="sd-hero">
+    <div class="sd-wrap">
+      <div class="sd-kicker">course_concept:mit65840-rpc-idempotency · information</div>
+      <h1>Why Unique Request IDs Make Retries Safe Over Unreliable Networks</h1>
+      <p class="sd-lead">If your payment app times out after you click Pay, how can it safely retry without charging your card twice?</p>
+    </div>
+  </header>
+  <main class="sd-wrap">
+    <section class="sd-section">
+      <h2>Layer 1 — Everyday Words First</h2>
+      <div class="sd-box">
+        <p><strong>Everyday words:</strong> stamp, retry, lost, twice, reply</p>
+        <p>When a reply never comes back, you cannot tell whether your request was lost on the way in or the reply was lost on the way out. Putting a unique number stamp on every request lets the server remember what it already ran. A retry with the same stamp simply hands back the saved reply instead of running twice.</p>
+        <p><strong>What flips the answer:</strong> If the server erases its memory of past stamps before the client stops retrying, a late retry can still run twice.</p>
+      </div>
+    </section>
+    <section class="sd-section">
+      <h2>5-Rung Why-Ladder</h2>
+      <div class="sd-box">
+        <div class="sd-rung"><div class="sd-rung-label">1. What Changed</div><p>Clients tag every mutating request with a unique client ID and sequence number, and servers cache applied results in a deduplication table before re-executing.</p></div>
+        <div class="sd-rung"><div class="sd-rung-label">2. Why It Helps (Mechanism)</div><p>When a reply packet is lost, the client cannot tell whether the server crashed before or after executing the charge; tagging each request ensures retries return the saved result instead of charging twice.</p></div>
+        <div class="sd-rung"><div class="sd-rung-label">3. Why That Matters (information)</div><p>Over an asynchronous network, dropped requests and dropped replies are indistinguishable, so naive retries duplicate non-idempotent side effects.</p></div>
+        <div class="sd-rung"><div class="sd-rung-label">4. Simple Picture</div><p>Writing a unique check number on every bank check so if you accidentally mail a photocopy of check #104 twice, the teller sees #104 was already cashed and refuses to pay it again.</p></div>
+        <div class="sd-rung"><div class="sd-rung-label">5. Disproof Test</div><p>If a server forgets its applied request table after a reboot while clients are still retrying old requests, duplicate charges can execute a second time.</p></div>
+      </div>
+    </section>
+    <section class="sd-section">
+      <h2>Layer 2 — Analogy, Boundary &amp; Transfer</h2>
+      <div class="sd-box">
+        <p><strong>Familiar situation:</strong> Stamping a hand at a concert re-entry gate so the attendant knows you already paid when you walk back in.</p>
+        <p><strong>What the analogy does not preserve:</strong> A hand stamp only carries a yes/no ticket status, whereas an RPC deduplication table must also store the exact prior return value so the retrying client learns the outcome.</p>
+        <p><strong>Unfamiliar transfer puzzle:</strong> An automated warehouse robot sends &#x27;move pallet +1 slot&#x27; over flaky Wi-Fi and retries on timeout. Sometimes pallets move two slots. How do you fix this at the protocol layer?</p>
+        <p><strong>Same mechanism:</strong> Relative increments are non-idempotent; attaching a unique operation ID + server-side applied-ID table enforces at-most-once execution.</p>
+        <p><strong>Strong answer:</strong> Adds unique client/sequence IDs and a durable server-side deduplication table (or converts to absolute target slot) to guarantee at-most-once semantics.</p>
+        <p><strong>Partial answer:</strong> Suggests lengthening the timeout without solving the lost-reply ambiguity.</p>
+        <p><strong>Misconception:</strong> Thinks TCP guarantees at-most-once application execution across server restarts.</p>
+      </div>
+    </section>
+    <section class="sd-section">
+      <h2>Layer 3 — Precise Terms &amp; Pinned Provenance</h2>
+      <div class="sd-box">
+        <table class="sd-table"><thead><tr><th>Term</th><th>Plain Meaning</th></tr></thead><tbody><tr><td><strong>At-most-once RPC semantics</strong></td><td>Guaranteeing a retried request executes zero or one time, never twice, via unique request IDs.</td></tr><tr><td><strong>Idempotency key</strong></td><td>A client-generated unique token stored durably by the server to deduplicate retries.</td></tr></tbody></table>
+        <p style="margin-top:1rem;"><strong>Pinned source:</strong> <code>raw-material/sources/mit-65840-schedule.html</code> (SHA-256: <code>907861ca7e9d06d8...</code>, scope: <code>selected_sections_read</code>)</p>
+        <p><strong>Review gate:</strong> <code>draft_awaiting_meaning_review</code> (<code>claims_allowed: false</code>)</p>
+        <p><strong>Evidence boundaries:</strong> Covers at-most-once RPC deduplication from MIT 6.5840; unbounded tables require client sequence-number garbage collection.</p>
+        <ul><li><code>raw-material/sources/mit-65840-schedule.html: Lecture 2 RPC and Threads; Linearizable KV duplicate detection</code></li></ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="sd-footer">
+    <div class="sd-wrap">
+      <strong>MIT 6.5840 (6.824): Distributed Systems</strong> · Source-pinned first-principles research lab.
+      All draft packets remain <code>draft_awaiting_meaning_review</code> (<code>claims_allowed: false</code>) until human Meaning Review.
+    </div>
+  </footer>
+  <script>
+    (function () {
+      var btn = document.getElementById("themeToggle");
+      var saved = localStorage.getItem("sd-theme");
+      if (saved === "dark") document.documentElement.setAttribute("data-theme", "dark");
+      btn.addEventListener("click", function () {
+        var cur = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+        document.documentElement.setAttribute("data-theme", cur);
+        localStorage.setItem("sd-theme", cur);
+      });
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Why Requiring a Majority Quorum Prevents Split-Brain During Network Partitions — MIT 6.5840 (Distributed Systems)</title>
+  <link rel="stylesheet" href="kit/tokens.css">
+  <link rel="stylesheet" href="reader.css">
+</head>
+<body>
+  <nav class="sd-nav">
+    <div class="sd-brand"><a href="index.html">MIT 6.5840 (Distributed Systems)</a></div>
+    <div>
+      <a href="index.html">Start</a>
+      <a href="experiments.html">Zero-GPU Lab</a>
+      <a href="sources.html">Evidence Ledger</a>
+      <button class="sd-btn" id="themeToggle" type="button">Theme</button>
+    </div>
+  </nav>
+  
+  <header class="sd-hero">
+    <div class="sd-wrap">
+      <div class="sd-kicker">course_concept:mit65840-raft-quorum · information</div>
+      <h1>Why Requiring a Majority Quorum Prevents Split-Brain During Network Partitions</h1>
+      <p class="sd-lead">How can five servers avoid electing two rival bosses when a broken network cable cuts the group in half?</p>
+    </div>
+  </header>
+  <main class="sd-wrap">
+    <section class="sd-section">
+      <h2>Layer 1 — Everyday Words First</h2>
+      <div class="sd-box">
+        <p><strong>Everyday words:</strong> half, vote, boss, overlap, safe</p>
+        <p>From across a broken cable, a quiet server looks the same as a dead server. Requiring more than half of all servers to vote for a boss guarantees that any two winning groups must overlap by at least one member. That overlap makes it impossible for two isolated sides to crown rival bosses, keeping the record safe.</p>
+        <p><strong>What flips the answer:</strong> If more than half the servers crash or get separated into tiny pieces, no side can reach a majority and the cluster must pause writes.</p>
+      </div>
+    </section>
+    <section class="sd-section">
+      <h2>5-Rung Why-Ladder</h2>
+      <div class="sd-box">
+        <div class="sd-rung"><div class="sd-rung-label">1. What Changed</div><p>Raft requires a strict majority of nodes (&gt; N/2) both to elect a leader for a numbered term and to commit any log entry.</p></div>
+        <div class="sd-rung"><div class="sd-rung-label">2. Why It Helps (Mechanism)</div><p>Any two majorities must share at least one overlapping server, so a newly elected leader is guaranteed to see the latest committed entry and two isolated halves can never both commit conflicting writes.</p></div>
+        <div class="sd-rung"><div class="sd-rung-label">3. Why That Matters (information)</div><p>A network cable cut looks identical to a crashed server from across the wire; without overlapping quorums, both halves would act as leader and corrupt data permanently.</p></div>
+        <div class="sd-rung"><div class="sd-rung-label">4. Simple Picture</div><p>A five-member board that needs at least three votes to pass a rule: even if the room splits into two separate hallways, at most one hallway can ever have three people.</p></div>
+        <div class="sd-rung"><div class="sd-rung-label">5. Disproof Test</div><p>If a partition leaves 2 nodes on one side and 2 nodes on the other in a 4-node cluster, neither side has a strict majority and writes safely stall until connectivity returns.</p></div>
+      </div>
+    </section>
+    <section class="sd-section">
+      <h2>Layer 2 — Analogy, Boundary &amp; Transfer</h2>
+      <div class="sd-box">
+        <p><strong>Familiar situation:</strong> A parliament requiring over 50% of all seats present to pass a law so two rival factions in different rooms cannot pass contradictory laws.</p>
+        <p><strong>What the analogy does not preserve:</strong> Raft also checks log freshness during voting so an outdated server with old records cannot win an election even if it asks first.</p>
+        <p><strong>Unfamiliar transfer puzzle:</strong> A 5-node payment ledger suffers a cable cut separating 2 servers in New York from 3 servers in Virginia. Which side can keep accepting payments, and why must the 2-server side refuse writes?</p>
+        <p><strong>Same mechanism:</strong> Only the 3-node side holds a strict majority (&gt; 5/2); refusing writes on the 2-node minority prevents divergent payment histories.</p>
+        <p><strong>Strong answer:</strong> Allows commits only on the 3-node majority side and explains the pigeonhole overlap property that prevents split-brain.</p>
+        <p><strong>Partial answer:</strong> Picks the 3-node side because it is bigger without explaining majority intersection.</p>
+        <p><strong>Misconception:</strong> Lets both sides accept writes independently and tries to merge balances later without conflicts.</p>
+      </div>
+    </section>
+    <section class="sd-section">
+      <h2>Layer 3 — Precise Terms &amp; Pinned Provenance</h2>
+      <div class="sd-box">
+        <table class="sd-table"><thead><tr><th>Term</th><th>Plain Meaning</th></tr></thead><tbody><tr><td><strong>Quorum intersection</strong></td><td>The pigeonhole guarantee that any two strict majorities of N nodes share at least one node.</td></tr><tr><td><strong>Split-brain</strong></td><td>Catastrophic failure where two partitioned leaders accept conflicting writes simultaneously.</td></tr></tbody></table>
+        <p style="margin-top:1rem;"><strong>Pinned source:</strong> <code>raw-material/sources/mit-65840-schedule.html</code> (SHA-256: <code>907861ca7e9d06d8...</code>, scope: <code>selected_sections_read</code>)</p>
+        <p><strong>Review gate:</strong> <code>draft_awaiting_meaning_review</code> (<code>claims_allowed: false</code>)</p>
+        <p><strong>Evidence boundaries:</strong> Covers crash-stop non-Byzantine Raft consensus from MIT 6.5840; malicious Byzantine nodes require 3f+1 replicas.</p>
+        <ul><li><code>raw-material/sources/mit-65840-schedule.html: Lectures 6–7 Fault Tolerance: Raft</code></li></ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="sd-footer">
+    <div class="sd-wrap">
+      <strong>MIT 6.5840 (6.824): Distributed Systems</strong> · Source-pinned first-principles research lab.
+      All draft packets remain <code>draft_awaiting_meaning_review</code> (<code>claims_allowed: false</code>) until human Meaning Review.
+    </div>
+  </footer>
+  <script>
+    (function () {
+      var btn = document.getElementById("themeToggle");
+      var saved = localStorage.getItem("sd-theme");
+      if (saved === "dark") document.documentElement.setAttribute("data-theme", "dark");
+      btn.addEventListener("click", function () {
+        var cur = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+        document.documentElement.setAttribute("data-theme", cur);
+        localStorage.setItem("sd-theme", cur);
+      });
+    })();
+  </script>
+</body>
+</html>

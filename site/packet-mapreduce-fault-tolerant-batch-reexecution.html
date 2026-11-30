@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Why Pure Stateless Workers Turn Server Crashes Into Cheap Retries — MIT 6.5840 (Distributed Systems)</title>
+  <link rel="stylesheet" href="kit/tokens.css">
+  <link rel="stylesheet" href="reader.css">
+</head>
+<body>
+  <nav class="sd-nav">
+    <div class="sd-brand"><a href="index.html">MIT 6.5840 (Distributed Systems)</a></div>
+    <div>
+      <a href="index.html">Start</a>
+      <a href="experiments.html">Zero-GPU Lab</a>
+      <a href="sources.html">Evidence Ledger</a>
+      <button class="sd-btn" id="themeToggle" type="button">Theme</button>
+    </div>
+  </nav>
+  
+  <header class="sd-hero">
+    <div class="sd-wrap">
+      <div class="sd-kicker">course_concept:mit65840-mapreduce-reexecution · feedback_or_delay</div>
+      <h1>Why Pure Stateless Workers Turn Server Crashes Into Cheap Retries</h1>
+      <p class="sd-lead">How can a thousand-machine batch job finish cleanly when several machines crash every hour?</p>
+    </div>
+  </header>
+  <main class="sd-wrap">
+    <section class="sd-section">
+      <h2>Layer 1 — Everyday Words First</h2>
+      <div class="sd-box">
+        <p><strong>Everyday words:</strong> piece, clean, crash, redo, slow</p>
+        <p>Break the giant job into small pieces where each worker reads fixed input and writes to a private temporary file. Only when a piece finishes cleanly does its file appear in the final folder. If a machine suffers a crash or runs too slow, another worker can safely redo that exact piece without corrupting the result.</p>
+        <p><strong>What flips the answer:</strong> If a worker modifies shared outside records while running, redoing a slow piece causes double updates and breaks safety.</p>
+      </div>
+    </section>
+    <section class="sd-section">
+      <h2>5-Rung Why-Ladder</h2>
+      <div class="sd-box">
+        <div class="sd-rung"><div class="sd-rung-label">1. What Changed</div><p>MapReduce decomposes huge batch jobs into deterministic, side-effect-free Map and Reduce tasks whose outputs are atomically renamed only upon completion.</p></div>
+        <div class="sd-rung"><div class="sd-rung-label">2. Why It Helps (Mechanism)</div><p>Because workers hold no irreplaceable mutable state, a crashed or slow straggler worker can be re-executed on any healthy machine without corrupting final outputs.</p></div>
+        <div class="sd-rung"><div class="sd-rung-label">3. Why That Matters (feedback_or_delay)</div><p>Across thousands of commodity machines, hardware failures and slow stragglers happen every hour; manual recovery cannot scale.</p></div>
+        <div class="sd-rung"><div class="sd-rung-label">4. Simple Picture</div><p>Handing out photocopied chapters of a book to fifty proofreaders who only submit finished sealed envelopes—if one proofreader gets sick, you hand a fresh copy of that chapter to someone else.</p></div>
+        <div class="sd-rung"><div class="sd-rung-label">5. Disproof Test</div><p>If a Map function mutates an external shared database mid-task instead of producing pure deterministic output files, re-running a slow straggler corrupts the database with duplicate writes.</p></div>
+      </div>
+    </section>
+    <section class="sd-section">
+      <h2>Layer 2 — Analogy, Boundary &amp; Transfer</h2>
+      <div class="sd-box">
+        <p><strong>Familiar situation:</strong> Assigning separate tax forms to accountants where each finished form is only filed once complete, so a sick day only means reassigning one unfinished folder.</p>
+        <p><strong>What the analogy does not preserve:</strong> MapReduce also schedules a shuffle phase across the network between Map and Reduce, which becomes the dominant bottleneck when intermediate data is huge.</p>
+        <p><strong>Unfamiliar transfer puzzle:</strong> A 500-GPU data-filtering job stalls at 99% complete for 40 minutes because one flaky machine is running 10x slower than the rest. How does speculative re-execution fix this safely?</p>
+        <p><strong>Same mechanism:</strong> Pure stateless tasks with atomic output commit allow launching a backup copy of the straggler and keeping whichever finishes first.</p>
+        <p><strong>Strong answer:</strong> Uses speculative backup execution for the straggler and verifies tasks are deterministic/side-effect-free with atomic rename commit.</p>
+        <p><strong>Partial answer:</strong> Suggests restarting the slow worker without mentioning determinism and atomic commit requirements.</p>
+        <p><strong>Misconception:</strong> Thinks killing a slow worker always loses all work done by the other 499 machines.</p>
+      </div>
+    </section>
+    <section class="sd-section">
+      <h2>Layer 3 — Precise Terms &amp; Pinned Provenance</h2>
+      <div class="sd-box">
+        <table class="sd-table"><thead><tr><th>Term</th><th>Plain Meaning</th></tr></thead><tbody><tr><td><strong>Speculative execution (backup tasks)</strong></td><td>Running duplicate copies of slow tail tasks near job completion and accepting the first clean finish.</td></tr><tr><td><strong>Atomic output commit</strong></td><td>Making a task&#x27;s output visible via a single atomic rename so partial crashed outputs never leak.</td></tr></tbody></table>
+        <p style="margin-top:1rem;"><strong>Pinned source:</strong> <code>raw-material/sources/mit-65840-schedule.html</code> (SHA-256: <code>907861ca7e9d06d8...</code>, scope: <code>selected_sections_read</code>)</p>
+        <p><strong>Review gate:</strong> <code>draft_awaiting_meaning_review</code> (<code>claims_allowed: false</code>)</p>
+        <p><strong>Evidence boundaries:</strong> Covers batch fault tolerance from MIT 6.5840 Lecture 1; iterative in-memory workloads pay high disk-shuffle overhead under classic MapReduce.</p>
+        <ul><li><code>raw-material/sources/mit-65840-schedule.html: Lecture 1 Introduction and MapReduce</code></li></ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="sd-footer">
+    <div class="sd-wrap">
+      <strong>MIT 6.5840 (6.824): Distributed Systems</strong> · Source-pinned first-principles research lab.
+      All draft packets remain <code>draft_awaiting_meaning_review</code> (<code>claims_allowed: false</code>) until human Meaning Review.
+    </div>
+  </footer>
+  <script>
+    (function () {
+      var btn = document.getElementById("themeToggle");
+      var saved = localStorage.getItem("sd-theme");
+      if (saved === "dark") document.documentElement.setAttribute("data-theme", "dark");
+      btn.addEventListener("click", function () {
+        var cur = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+        document.documentElement.setAttribute("data-theme", cur);
+        localStorage.setItem("sd-theme", cur);
+      });
+    })();
+  </script>
+</body>
+</html>

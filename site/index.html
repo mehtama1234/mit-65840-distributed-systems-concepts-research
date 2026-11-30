@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Start — MIT 6.5840 (Distributed Systems)</title>
+  <link rel="stylesheet" href="kit/tokens.css">
+  <link rel="stylesheet" href="reader.css">
+</head>
+<body>
+  <nav class="sd-nav">
+    <div class="sd-brand"><a href="index.html">MIT 6.5840 (Distributed Systems)</a></div>
+    <div>
+      <a href="index.html">Start</a>
+      <a href="experiments.html">Zero-GPU Lab</a>
+      <a href="sources.html">Evidence Ledger</a>
+      <button class="sd-btn" id="themeToggle" type="button">Theme</button>
+    </div>
+  </nav>
+  
+  <header class="sd-hero">
+    <div class="sd-wrap">
+      <div class="sd-kicker">MIT CSAIL · Classic / 2025–2026 Edition</div>
+      <h1>How can separate machines agree on one truth when networks drop packets and servers crash?</h1>
+      <p class="sd-lead">Majority quorums prevent split-brain, replicated logs guarantee ordered state, idempotent keys survive retries, and linearizability defines the cost of global agreement.</p>
+      <div class="sd-stats">
+        <div class="sd-stat"><strong>6</strong><span>Validated Why-Ladder Packets</span></div>
+        <div class="sd-stat"><strong>3</strong><span>Fundamental Limits Covered</span></div>
+        <div class="sd-stat"><strong>3</strong><span>Zero-GPU Verification Labs</span></div>
+        <div class="sd-stat"><strong>1</strong><span>Pinned Primary Source Files</span></div>
+      </div>
+    </div>
+  </header>
+  <main class="sd-wrap">
+    <section class="sd-section">
+      <h2>First-Principles Pipeline</h2>
+      <svg class="sd-svg" viewBox="0 0 1160 220" role="img" aria-label="First-Principles Pipeline">
+  <rect x="0" y="0" width="1160" height="220" fill="none"/>
+  <g font-family="system-ui, sans-serif" font-size="14">
+    <rect x="28" y="45" width="240" height="120" rx="12" fill="none" stroke="currentColor" stroke-opacity="0.35"/>
+    <text x="48" y="80" font-weight="700" fill="currentColor">1. Pinned Sources</text>
+    <text x="48" y="106" fill="currentColor" opacity="0.8">Official lectures &amp; chapters</text>
+    <text x="48" y="130" fill="currentColor" opacity="0.8">SHA-256 verified on disk</text>
+    <line x1="268" y1="105" x2="318" y2="105" stroke="currentColor" stroke-opacity="0.45" stroke-width="2"/>
+    <rect x="318" y="45" width="250" height="120" rx="12" fill="none" stroke="#b54524" stroke-width="2.5"/>
+    <text x="338" y="80" font-weight="700" fill="#b54524">2. 5-Rung Why-Ladder</text>
+    <text x="338" y="106" fill="currentColor" opacity="0.85">6 validated MML packets</text>
+    <text x="338" y="130" fill="currentColor" opacity="0.85">Everyday words to 6 limits</text>
+    <line x1="568" y1="105" x2="618" y2="105" stroke="currentColor" stroke-opacity="0.45" stroke-width="2"/>
+    <rect x="618" y="45" width="240" height="120" rx="12" fill="none" stroke="currentColor" stroke-opacity="0.35"/>
+    <text x="638" y="80" font-weight="700" fill="currentColor">3. Zero-GPU Lab</text>
+    <text x="638" y="106" fill="currentColor" opacity="0.8">3 deterministic experiments</text>
+    <text x="638" y="130" fill="currentColor" opacity="0.8">Measured local reruns</text>
+    <line x1="858" y1="105" x2="908" y2="105" stroke="currentColor" stroke-opacity="0.45" stroke-width="2"/>
+    <rect x="908" y="45" width="224" height="120" rx="12" fill="none" stroke="currentColor" stroke-opacity="0.35"/>
+    <text x="928" y="80" font-weight="700" fill="currentColor">4. Meaning Review</text>
+    <text x="928" y="106" fill="currentColor" opacity="0.8">Human gate + transfer</text>
+    <text x="928" y="130" fill="currentColor" opacity="0.8">Atlas-ready graph</text>
+  </g>
+</svg>
+    </section>
+    <section class="sd-section">
+      <h2>Core Concept Packets (Everyday Words First)</h2>
+      <div class="sd-grid"><a class="sd-card" href="packet-idempotency-and-duplicate-rpc-detection.html">
+  <span class="sd-pill">information</span>
+  <h3>Why Unique Request IDs Make Retries Safe Over Unreliable Networks</h3>
+  <p>If your payment app times out after you click Pay, how can it safely retry without charging your card twice?</p>
+</a><a class="sd-card" href="packet-linearizability-vs-eventual-consistency.html">
+  <span class="sd-pill">waiting_or_movement</span>
+  <h3>Why Strong Global Ordering Always Costs Network Round-Trip Waiting</h3>
+  <p>Why can&#x27;t a global database be both instant at every local office and always 100% up to date everywhere at once?</p>
+</a><a class="sd-card" href="packet-mapreduce-fault-tolerant-batch-reexecution.html">
+  <span class="sd-pill">feedback_or_delay</span>
+  <h3>Why Pure Stateless Workers Turn Server Crashes Into Cheap Retries</h3>
+  <p>How can a thousand-machine batch job finish cleanly when several machines crash every hour?</p>
+</a><a class="sd-card" href="packet-raft-majority-quorum-split-brain.html">
+  <span class="sd-pill">information</span>
+  <h3>Why Requiring a Majority Quorum Prevents Split-Brain During Network Partitions</h3>
+  <p>How can five servers avoid electing two rival bosses when a broken network cable cuts the group in half?</p>
+</a><a class="sd-card" href="packet-sharding-and-hot-key-skew.html">
+  <span class="sd-pill">waiting_or_movement</span>
+  <h3>Why Splitting Keys Across Replicas Scales Throughput Until One Hot Key Bottlenecks</h3>
+  <p>How can a storage system handle ten times more traffic than one server can process, and when does adding more servers stop helping?</p>
+</a><a class="sd-card" href="packet-two-phase-commit-blocking-limit.html">
+  <span class="sd-pill">feedback_or_delay</span>
+  <h3>Why Atomic Multi-Shard Transactions Require a Prepare Vote Before Committing</h3>
+  <p>How can two separate bank vaults transfer money so both vaults update together or neither updates at all?</p>
+</a></div>
+    </section>
+  </main>
+
+  <footer class="sd-footer">
+    <div class="sd-wrap">
+      <strong>MIT 6.5840 (6.824): Distributed Systems</strong> · Source-pinned first-principles research lab.
+      All draft packets remain <code>draft_awaiting_meaning_review</code> (<code>claims_allowed: false</code>) until human Meaning Review.
+    </div>
+  </footer>
+  <script>
+    (function () {
+      var btn = document.getElementById("themeToggle");
+      var saved = localStorage.getItem("sd-theme");
+      if (saved === "dark") document.documentElement.setAttribute("data-theme", "dark");
+      btn.addEventListener("click", function () {
+        var cur = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+        document.documentElement.setAttribute("data-theme", cur);
+        localStorage.setItem("sd-theme", cur);
+      });
+    })();
+  </script>
+</body>
+</html>

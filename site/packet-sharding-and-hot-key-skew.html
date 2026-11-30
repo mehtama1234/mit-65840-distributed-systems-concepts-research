@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Why Splitting Keys Across Replicas Scales Throughput Until One Hot Key Bottlenecks — MIT 6.5840 (Distributed Systems)</title>
+  <link rel="stylesheet" href="kit/tokens.css">
+  <link rel="stylesheet" href="reader.css">
+</head>
+<body>
+  <nav class="sd-nav">
+    <div class="sd-brand"><a href="index.html">MIT 6.5840 (Distributed Systems)</a></div>
+    <div>
+      <a href="index.html">Start</a>
+      <a href="experiments.html">Zero-GPU Lab</a>
+      <a href="sources.html">Evidence Ledger</a>
+      <button class="sd-btn" id="themeToggle" type="button">Theme</button>
+    </div>
+  </nav>
+  
+  <header class="sd-hero">
+    <div class="sd-wrap">
+      <div class="sd-kicker">course_concept:mit65840-sharding-skew · waiting_or_movement</div>
+      <h1>Why Splitting Keys Across Replicas Scales Throughput Until One Hot Key Bottlenecks</h1>
+      <p class="sd-lead">How can a storage system handle ten times more traffic than one server can process, and when does adding more servers stop helping?</p>
+    </div>
+  </header>
+  <main class="sd-wrap">
+    <section class="sd-section">
+      <h2>Layer 1 — Everyday Words First</h2>
+      <div class="sd-box">
+        <p><strong>Everyday words:</strong> lane, split, idle, wait, crowded</p>
+        <p>One server lane hits a hard speed ceiling no matter how well you tune it. Splitting records by name across ten independent lanes lets ten groups work at once with no shared wait. However, if almost every customer asks for the exact same popular item, one crowded lane bottlenecks while nine lanes sit idle.</p>
+        <p><strong>What flips the answer:</strong> When one single record is wildly popular, splitting by record name cannot help; you must cache reads or split that hot counter into sub-counters.</p>
+      </div>
+    </section>
+    <section class="sd-section">
+      <h2>5-Rung Why-Ladder</h2>
+      <div class="sd-box">
+        <div class="sd-rung"><div class="sd-rung-label">1. What Changed</div><p>Horizontal sharding partitions the keyspace into disjoint shards handled by independent consensus groups, with a configuration master coordinating live shard migrations.</p></div>
+        <div class="sd-rung"><div class="sd-rung-label">2. Why It Helps (Mechanism)</div><p>Adding N independent shard groups multiplies aggregate storage and write throughput by N because disjoint keys never wait on each other&#x27;s consensus log.</p></div>
+        <div class="sd-rung"><div class="sd-rung-label">3. Why That Matters (waiting_or_movement)</div><p>A single Raft group is strictly capped by one leader&#x27;s CPU and network link; scaling beyond one machine requires partitioning state across parallel groups.</p></div>
+        <div class="sd-rung"><div class="sd-rung-label">4. Simple Picture</div><p>Opening twenty grocery checkout lanes split alphabetically by last name—throughput jumps twentyfold until a busload of Smiths all pile into the S lane.</p></div>
+        <div class="sd-rung"><div class="sd-rung-label">5. Disproof Test</div><p>If 80% of live traffic hits one single celebrity key, adding 100 more shards gives zero throughput gain because all 80% still serialize on that single shard&#x27;s leader.</p></div>
+      </div>
+    </section>
+    <section class="sd-section">
+      <h2>Layer 2 — Analogy, Boundary &amp; Transfer</h2>
+      <div class="sd-box">
+        <p><strong>Familiar situation:</strong> Splitting stadium entry gates by ticket section speeds up entry tenfold unless every fan tries to enter through Gate A.</p>
+        <p><strong>What the analogy does not preserve:</strong> Stadium gates do not migrate sections mid-event, whereas sharded databases must move live key ranges across servers atomically without losing or duplicating writes.</p>
+        <p><strong>Unfamiliar transfer puzzle:</strong> A 64-shard key-value store sits at 5% average CPU, yet checkout latency spikes 20x during a flash sale on one single sneaker SKU. Why didn&#x27;t 64 shards absorb the load?</p>
+        <p><strong>Same mechanism:</strong> All writes for the single SKU hash to one shard leader; horizontal sharding only scales work that spreads across keys.</p>
+        <p><strong>Strong answer:</strong> Identifies single-shard hot-key serialization and recommends read caching or splitting the hot inventory counter into sub-shards.</p>
+        <p><strong>Partial answer:</strong> Notes one shard is overloaded without proposing how to split or cache a single hot key.</p>
+        <p><strong>Misconception:</strong> Assumes doubling the cluster to 128 shards will cut hot-key latency in half.</p>
+      </div>
+    </section>
+    <section class="sd-section">
+      <h2>Layer 3 — Precise Terms &amp; Pinned Provenance</h2>
+      <div class="sd-box">
+        <table class="sd-table"><thead><tr><th>Term</th><th>Plain Meaning</th></tr></thead><tbody><tr><td><strong>Horizontal sharding</strong></td><td>Partitioning disjoint key ranges across independent replica groups to scale throughput linearly.</td></tr><tr><td><strong>Hot-key skew</strong></td><td>Traffic concentration on one key that serializes on a single shard leader regardless of cluster size.</td></tr></tbody></table>
+        <p style="margin-top:1rem;"><strong>Pinned source:</strong> <code>raw-material/sources/mit-65840-schedule.html</code> (SHA-256: <code>907861ca7e9d06d8...</code>, scope: <code>selected_sections_read</code>)</p>
+        <p><strong>Review gate:</strong> <code>draft_awaiting_meaning_review</code> (<code>claims_allowed: false</code>)</p>
+        <p><strong>Evidence boundaries:</strong> Covers key-range sharding from MIT 6.5840; cross-shard transactions reintroduce 2PC coordination overhead.</p>
+        <ul><li><code>raw-material/sources/mit-65840-schedule.html: Sharded KV lab and dynamic shard reconfiguration</code></li></ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="sd-footer">
+    <div class="sd-wrap">
+      <strong>MIT 6.5840 (6.824): Distributed Systems</strong> · Source-pinned first-principles research lab.
+      All draft packets remain <code>draft_awaiting_meaning_review</code> (<code>claims_allowed: false</code>) until human Meaning Review.
+    </div>
+  </footer>
+  <script>
+    (function () {
+      var btn = document.getElementById("themeToggle");
+      var saved = localStorage.getItem("sd-theme");
+      if (saved === "dark") document.documentElement.setAttribute("data-theme", "dark");
+      btn.addEventListener("click", function () {
+        var cur = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+        document.documentElement.setAttribute("data-theme", cur);
+        localStorage.setItem("sd-theme", cur);
+      });
+    })();
+  </script>
+</body>
+</html>
