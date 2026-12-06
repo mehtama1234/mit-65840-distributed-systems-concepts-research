@@ -1,54 +1,55 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="auto">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Evidence Ledger — MIT 6.5840 (Distributed Systems)</title>
-  <link rel="stylesheet" href="kit/tokens.css">
-  <link rel="stylesheet" href="reader.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sources · MIT 6.5840: Distributed Systems, Spring 2026</title>
+<link rel="stylesheet" href="sd-kit/site.css">
+<noscript><style>.sd-cu__btn { display: none; }</style></noscript>
 </head>
-<body>
-  <nav class="sd-nav">
-    <div class="sd-brand"><a href="index.html">MIT 6.5840 (Distributed Systems)</a></div>
-    <div>
-      <a href="index.html">Start</a>
-      <a href="experiments.html">Zero-GPU Lab</a>
-      <a href="sources.html">Evidence Ledger</a>
-      <button class="sd-btn" id="themeToggle" type="button">Theme</button>
-    </div>
-  </nav>
-  
-  <header class="sd-hero">
-    <div class="sd-wrap">
-      <div class="sd-kicker">Provenance &amp; Audit Ledger</div>
-      <h1>Pinned Sources &amp; Review Gate</h1>
-      <p class="sd-lead">Official course URL: <a style="color:#f7c7a9" href="https://pdos.csail.mit.edu/6.824/schedule.html">https://pdos.csail.mit.edu/6.824/schedule.html</a></p>
-    </div>
-  </header>
-  <main class="sd-wrap"><section class="sd-section">
-    <table class="sd-table">
-      <thead><tr><th>Packet ID</th><th>Pinned Local Source</th><th>SHA-256</th><th>Review Status</th></tr></thead>
-      <tbody><tr><td>course_concept:mit65840-rpc-idempotency</td><td><code>raw-material/sources/mit-65840-schedule.html</code></td><td><code>907861ca7e9d06d8...</code></td><td>draft_awaiting_meaning_review</td></tr><tr><td>course_concept:mit65840-linearizability-tradeoff</td><td><code>raw-material/sources/mit-65840-schedule.html</code></td><td><code>907861ca7e9d06d8...</code></td><td>draft_awaiting_meaning_review</td></tr><tr><td>course_concept:mit65840-mapreduce-reexecution</td><td><code>raw-material/sources/mit-65840-schedule.html</code></td><td><code>907861ca7e9d06d8...</code></td><td>draft_awaiting_meaning_review</td></tr><tr><td>course_concept:mit65840-raft-quorum</td><td><code>raw-material/sources/mit-65840-schedule.html</code></td><td><code>907861ca7e9d06d8...</code></td><td>draft_awaiting_meaning_review</td></tr><tr><td>course_concept:mit65840-sharding-skew</td><td><code>raw-material/sources/mit-65840-schedule.html</code></td><td><code>907861ca7e9d06d8...</code></td><td>draft_awaiting_meaning_review</td></tr><tr><td>course_concept:mit65840-two-phase-commit</td><td><code>raw-material/sources/mit-65840-schedule.html</code></td><td><code>907861ca7e9d06d8...</code></td><td>draft_awaiting_meaning_review</td></tr></tbody>
-    </table>
-  </section></main>
-
-  <footer class="sd-footer">
-    <div class="sd-wrap">
-      <strong>MIT 6.5840 (6.824): Distributed Systems</strong> · Source-pinned first-principles research lab.
-      All draft packets remain <code>draft_awaiting_meaning_review</code> (<code>claims_allowed: false</code>) until human Meaning Review.
-    </div>
-  </footer>
-  <script>
-    (function () {
-      var btn = document.getElementById("themeToggle");
-      var saved = localStorage.getItem("sd-theme");
-      if (saved === "dark") document.documentElement.setAttribute("data-theme", "dark");
-      btn.addEventListener("click", function () {
-        var cur = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
-        document.documentElement.setAttribute("data-theme", cur);
-        localStorage.setItem("sd-theme", cur);
-      });
-    })();
-  </script>
+<body class="sx-page">
+<main class="sx-wrap"><p class="sx-kicker">MIT 6.5840: Distributed Systems, Spring 2026</p><h1 class="sx-h1">Sources</h1><p class="sx-lede">Source: the MIT 6.5840 Spring 2026 course schedule, short concept notes written from it, and a small re-run of three of the ideas.</p><section aria-label="Notes"><ul class="sx-notes"><li>The units are our grouping of neighbouring lectures; the course itself does not name them.</li><li>Lecture numbers follow the numbering on the course schedule.</li><li>We hold the schedule and the concept notes, not the lecture notes, slides or code. The notes are drafts that a person has not yet reviewed for meaning.</li><li>The charge, leader and read-time numbers come from a short re-run of the lecture ideas, not from the lectures. Its two read times are round numbers set in the script, not measurements.</li><li>Everyday pictures are analogies: each keeps the mechanism and drops detail.</li><li>Only six of the course's ideas have notes, so most of the schedule is not drawn.</li></ul></section><section aria-label="Reference"><div class="sx-table-wrap"><table class="sx-table"><caption>Reference</caption><thead><tr><th scope="col">Label</th><th scope="col">Value</th><th scope="col">Tag</th><th scope="col">Source</th><th scope="col">Where in the source</th></tr></thead><tbody>
+<tr><td>Term of the course schedule</td><td>2026</td><td></td><td>raw-material/sources/mit-65840-schedule.html</td><td>6.5840 Schedule: Spring 2026</td></tr>
+</tbody></table></div></section><section aria-label="Machines fail, the job must not"><h2 class="sx-h2">Unit 1 · Machines fail, the job must not</h2><div class="sx-table-wrap"><table class="sx-table"><caption>Machines fail, the job must not</caption><thead><tr><th scope="col">Label</th><th scope="col">Value</th><th scope="col">Tag</th><th scope="col">Source</th><th scope="col">Where in the source</th></tr></thead><tbody>
+<tr><td>Pure pieces: a crash only means redoing one piece: GPUs in the stalled filtering job</td><td>500 GPUs</td><td>From a concept note</td><td>analysis/why-ladder/mapreduce-fault-tolerant-batch-reexecution.json</td><td>A 500-GPU data-filtering job (The concept note)</td></tr>
+<tr><td>Pure pieces: a crash only means redoing one piece: Share of the job done when it stalls</td><td>99 %</td><td>From a concept note</td><td>analysis/why-ladder/mapreduce-fault-tolerant-batch-reexecution.json</td><td>stalls at 99% complete for 40 minutes (The concept note)</td></tr>
+<tr><td>Pure pieces: a crash only means redoing one piece: Minutes the job stalls</td><td>40 minutes</td><td>From a concept note</td><td>analysis/why-ladder/mapreduce-fault-tolerant-batch-reexecution.json</td><td>stalls at 99% complete for 40 minutes (The concept note)</td></tr>
+<tr><td>Pure pieces: a crash only means redoing one piece: How much slower the flaky machine runs</td><td>10 times</td><td>From a concept note</td><td>analysis/why-ladder/mapreduce-fault-tolerant-batch-reexecution.json</td><td>one flaky machine is running 10x slower than the rest (The concept note)</td></tr>
+<tr><td>Pure pieces: a crash only means redoing one piece: Flaky machines in the puzzle</td><td>1 machine</td><td>From a concept note</td><td>analysis/why-ladder/mapreduce-fault-tolerant-batch-reexecution.json</td><td>words: one flaky machine (The concept note)</td></tr>
+<tr><td>Pure pieces: a crash only means redoing one piece: Machines that have already finished</td><td>499 machines</td><td>From a concept note</td><td>analysis/why-ladder/mapreduce-fault-tolerant-batch-reexecution.json</td><td>all work done by the other 499 machines (The concept note)</td></tr>
+<tr><td>A majority vote: two halves cannot both win: Servers in the payment ledger</td><td>5 servers</td><td>From a concept note</td><td>analysis/why-ladder/raft-majority-quorum-split-brain.json</td><td>A 5-node payment ledger (The concept note)</td></tr>
+<tr><td>A majority vote: two halves cannot both win: Servers on the New York side</td><td>2 servers</td><td>From a concept note</td><td>analysis/why-ladder/raft-majority-quorum-split-brain.json</td><td>separating 2 servers in New York (The concept note)</td></tr>
+<tr><td>A majority vote: two halves cannot both win: Servers on the Virginia side</td><td>3 servers</td><td>From a concept note</td><td>analysis/why-ladder/raft-majority-quorum-split-brain.json</td><td>from 3 servers in Virginia (The concept note)</td></tr>
+<tr><td>A majority vote: two halves cannot both win: Servers a strict majority needs</td><td>3 servers</td><td>Re-run of the lecture's idea</td><td>experiments/results/summary.json</td><td>requiring a strict majority (&gt;=3) permits at most 1 active side (Re-run in the lab script)</td></tr>
+<tr><td>A majority vote: two halves cannot both win: Servers the non-overlapping rule needs</td><td>2 servers</td><td>Re-run of the lecture's idea</td><td>experiments/results/summary.json</td><td>a non-majority rule (&gt;=2) allows 2 rival leaders (Re-run in the lab script)</td></tr>
+<tr><td>A majority vote: two halves cannot both win: Leaders allowed under the majority rule</td><td>1 leader</td><td>Re-run of the lecture's idea</td><td>experiments/results/summary.json</td><td>json: experiments[0].bars[0].value (Re-run in the lab script)</td></tr>
+<tr><td>A majority vote: two halves cannot both win: Leaders allowed under the non-overlapping rule</td><td>2 leaders</td><td>Re-run of the lecture's idea</td><td>experiments/results/summary.json</td><td>json: experiments[0].bars[1].value (Re-run in the lab script)</td></tr>
+<tr><td>A majority vote: two halves cannot both win: Votes the New York side is short of a majority</td><td>1 vote</td><td>Our reading</td><td>analysis/why-ladder/raft-majority-quorum-split-brain.json</td><td>A 5-node payment ledger (Our arithmetic)</td></tr>
+</tbody></table></div></section>
+<section aria-label="Retries and fresh answers"><h2 class="sx-h2">Unit 2 · Retries and fresh answers</h2><div class="sx-table-wrap"><table class="sx-table"><caption>Retries and fresh answers</caption><thead><tr><th scope="col">Label</th><th scope="col">Value</th><th scope="col">Tag</th><th scope="col">Source</th><th scope="col">Where in the source</th></tr></thead><tbody>
+<tr><td>A stamp on every request: a retry runs only once: True orders in the re-run</td><td>50 orders</td><td>Re-run of the lecture's idea</td><td>experiments/results/summary.json</td><td>Across 50 true orders with 40% dropped replies (Re-run in the lab script)</td></tr>
+<tr><td>A stamp on every request: a retry runs only once: Share of replies dropped</td><td>40 %</td><td>Re-run of the lecture's idea</td><td>experiments/results/summary.json</td><td>Across 50 true orders with 40% dropped replies (Re-run in the lab script)</td></tr>
+<tr><td>A stamp on every request: a retry runs only once: Charges a naive retry server makes</td><td>70 charges</td><td>Re-run of the lecture's idea</td><td>experiments/results/summary.json</td><td>a naive server executes 70 charges (20 duplicates) (Re-run in the lab script)</td></tr>
+<tr><td>A stamp on every request: a retry runs only once: Duplicate charges from the naive server</td><td>20 charges</td><td>Re-run of the lecture's idea</td><td>experiments/results/summary.json</td><td>a naive server executes 70 charges (20 duplicates) (Re-run in the lab script)</td></tr>
+<tr><td>A stamp on every request: a retry runs only once: Charges the idempotency-key server makes</td><td>50 charges</td><td>Re-run of the lecture's idea</td><td>experiments/results/summary.json</td><td>an idempotency table executes exactly 50 (Re-run in the lab script)</td></tr>
+<tr><td>A fresh read pays for the wire: local is quick, global waits: Local copy read time</td><td>0.5 ms</td><td>Re-run of the lecture's idea</td><td>experiments/results/summary.json</td><td>Serving a local copy finishes in 0.5 ms (Re-run in the lab script)</td></tr>
+<tr><td>A fresh read pays for the wire: local is quick, global waits: Cross-coast quorum read time</td><td>70 ms</td><td>Re-run of the lecture's idea</td><td>experiments/results/summary.json</td><td>a cross-coast linearizable quorum check pays 70.0 ms (140x slower) (Re-run in the lab script)</td></tr>
+<tr><td>A fresh read pays for the wire: local is quick, global waits: How many times slower the quorum read is</td><td>140 times</td><td>Re-run of the lecture's idea</td><td>experiments/results/summary.json</td><td>a cross-coast linearizable quorum check pays 70.0 ms (140x slower) (Re-run in the lab script)</td></tr>
+</tbody></table></div></section>
+<section aria-label="Many shards, one answer"><h2 class="sx-h2">Unit 3 · Many shards, one answer</h2><div class="sx-table-wrap"><table class="sx-table"><caption>Many shards, one answer</caption><thead><tr><th scope="col">Label</th><th scope="col">Value</th><th scope="col">Tag</th><th scope="col">Source</th><th scope="col">Where in the source</th></tr></thead><tbody>
+<tr><td>More lanes, until one key crowds one lane: Shards in the flash-sale puzzle</td><td>64 shards</td><td>From a concept note</td><td>analysis/why-ladder/sharding-and-hot-key-skew.json</td><td>A 64-shard key-value store (The concept note)</td></tr>
+<tr><td>More lanes, until one key crowds one lane: Average CPU in the flash-sale puzzle</td><td>5 %</td><td>From a concept note</td><td>analysis/why-ladder/sharding-and-hot-key-skew.json</td><td>sits at 5% average CPU (The concept note)</td></tr>
+<tr><td>More lanes, until one key crowds one lane: How much checkout latency spikes</td><td>20 times</td><td>From a concept note</td><td>analysis/why-ladder/sharding-and-hot-key-skew.json</td><td>checkout latency spikes 20x (The concept note)</td></tr>
+<tr><td>More lanes, until one key crowds one lane: Share of traffic that hits one hot key</td><td>80 %</td><td>From a concept note</td><td>analysis/why-ladder/sharding-and-hot-key-skew.json</td><td>If 80% of live traffic hits one single celebrity key (The concept note)</td></tr>
+<tr><td>More lanes, until one key crowds one lane: Shards added in the hot-key test</td><td>100 shards</td><td>From a concept note</td><td>analysis/why-ladder/sharding-and-hot-key-skew.json</td><td>adding 100 more shards gives zero throughput gain (The concept note)</td></tr>
+<tr><td>More lanes, until one key crowds one lane: Cluster size in the doubling mistake</td><td>128 shards</td><td>From a concept note</td><td>analysis/why-ladder/sharding-and-hot-key-skew.json</td><td>doubling the cluster to 128 shards (The concept note)</td></tr>
+<tr><td>More lanes, until one key crowds one lane: Share of traffic on all other keys</td><td>20 %</td><td>Our reading</td><td>analysis/why-ladder/sharding-and-hot-key-skew.json</td><td>If 80% of live traffic hits one single celebrity key (Our arithmetic)</td></tr>
+<tr><td>More lanes, until one key crowds one lane: Throughput ceiling when 80% hits one key</td><td>1.25 times one shard</td><td>Our reading</td><td>analysis/why-ladder/sharding-and-hot-key-skew.json</td><td>If 80% of live traffic hits one single celebrity key (Our arithmetic)</td></tr>
+<tr><td>Vote first, then commit: both vaults or neither: Rounds in two-phase commit</td><td>2 rounds</td><td>From a concept note</td><td>analysis/why-ladder/two-phase-commit-blocking-limit.json</td><td>words: two rounds (The concept note)</td></tr>
+<tr><td>Vote first, then commit: both vaults or neither: Vaults in the transfer</td><td>2 vaults</td><td>From a concept note</td><td>analysis/why-ladder/two-phase-commit-blocking-limit.json</td><td>words: two separate bank vaults (The concept note)</td></tr>
+<tr><td>Vote first, then commit: both vaults or neither: Databases in the booking puzzle</td><td>2 databases</td><td>From a concept note</td><td>analysis/why-ladder/two-phase-commit-blocking-limit.json</td><td>words: two different databases (The concept note)</td></tr>
+<tr><td>Vote first, then commit: both vaults or neither: Time shards hold locks while the coordinator is down</td><td>Not stated</td><td>From a concept note</td><td>analysis/why-ladder/two-phase-commit-blocking-limit.json</td><td>If the single coordinator crashes right after participants vote YES (The concept note)</td></tr>
+</tbody></table></div></section></main>
+<nav class="sx-nav" aria-label="Pages"><a href="index.html">MIT 6.5840: Distributed Systems, Spring 2026</a></nav>
 </body>
 </html>
