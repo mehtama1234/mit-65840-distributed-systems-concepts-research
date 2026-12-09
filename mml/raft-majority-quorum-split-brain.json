@@ -1,0 +1,84 @@
+{
+  "contract": "first_principles_mml_packet.v1",
+  "id": "course_concept:mit65840-raft-quorum",
+  "kind": "course_lecture",
+  "domain_id": "mit-65840-distributed-systems-concepts-research",
+  "title": "Why Requiring a Majority Quorum Prevents Split-Brain During Network Partitions",
+  "question_and_purpose": "How can five servers avoid electing two rival bosses when a broken network cable cuts the group in half?",
+  "prior_understanding": "unknown",
+  "everyday_words": [
+    "half",
+    "vote",
+    "boss",
+    "overlap",
+    "safe"
+  ],
+  "layer_1_plain_answer": "From across a broken cable, a quiet server looks the same as a dead server. Requiring more than half of all servers to vote for a boss guarantees that any two winning groups must overlap by at least one member. That overlap makes it impossible for two isolated sides to crown rival bosses, keeping the record safe. If more than half the servers crash or get separated into tiny pieces, no side can reach a majority and the cluster must pause writes.",
+  "why_ladder": {
+    "what_changed": "Raft requires a strict majority of nodes (> N/2) both to elect a leader for a numbered term and to commit any log entry.",
+    "why_it_helps": "Any two majorities must share at least one overlapping server, so a newly elected leader is guaranteed to see the latest committed entry and two isolated halves can never both commit conflicting writes.",
+    "why_that_matters": "A network cable cut looks identical to a crashed server from across the wire; without overlapping quorums, both halves would act as leader and corrupt data permanently.",
+    "fundamental_limit": "information",
+    "simple_picture": "A five-member board that needs at least three votes to pass a rule: even if the room splits into two separate hallways, at most one hallway can ever have three people.",
+    "disproof_test": "If a partition leaves 2 nodes on one side and 2 nodes on the other in a 4-node cluster, neither side has a strict majority and writes safely stall until connectivity returns."
+  },
+  "familiar_situation": {
+    "example": "A parliament requiring over 50% of all seats present to pass a law so two rival factions in different rooms cannot pass contradictory laws.",
+    "what_analogy_does_not_preserve": "Raft also checks log freshness during voting so an outdated server with old records cannot win an election even if it asks first."
+  },
+  "concepts": [
+    {
+      "word": "half",
+      "meaning": "More than N/2 servers must agree before any leadership or write decision becomes official."
+    },
+    {
+      "word": "overlap",
+      "meaning": "Any two strict-majority groups share at least one server that carries forward the latest record."
+    }
+  ],
+  "relationships": [
+    "Requiring > N/2 votes forces any two election or commit quorums to intersect in at least one server.",
+    "Quorum intersection prevents two disconnected partitions from simultaneously electing leaders and diverging."
+  ],
+  "mechanism": [
+    "A candidate requests votes for a new numbered term and wins only if > N/2 servers grant their vote.",
+    "Voters refuse candidates whose logs are less up-to-date than their own.",
+    "The elected leader commits a log entry only after > N/2 servers persist it."
+  ],
+  "boundary": "Crash-stop non-Byzantine fault model: 2f+1 servers tolerate f crash failures, but malicious Byzantine nodes require 3f+1 replicas.",
+  "precise_terms": [
+    {
+      "term": "Quorum intersection",
+      "plain_anchor": "two > N/2 vote groups always overlap by at least one server"
+    },
+    {
+      "term": "Split-brain",
+      "plain_anchor": "two isolated bosses writing conflicting records at the same time"
+    }
+  ],
+  "evidence": {
+    "source": "raw-material/sources/mit-65840-schedule.html",
+    "source_sha256": "907861ca7e9d06d8c84051805a28308e391bb069684f166b0d74e07e48ac9e31",
+    "inspection_scope": "selected_sections_read",
+    "source_spans": [
+      "raw-material/sources/mit-65840-schedule.html: LEC 6-7 Fault Tolerance: Raft; Lab 3: Raft"
+    ],
+    "what_proof_does_not_establish": "Does not cover Byzantine (malicious) faults or guarantee liveness when fewer than > N/2 nodes can communicate.",
+    "verification_script": "labs/lab01_raft_majority_quorum_split_brain.py"
+  },
+  "challenge": "What if a stale node asks for votes first during a partition? Raft voters deny votes to any candidate with an older log term or shorter log.",
+  "transfer": {
+    "scenario": "A 5-node payment ledger suffers a cable cut separating 2 servers in New York from 3 servers in Virginia.",
+    "question": "Which side can keep accepting payments, and why must the 2-server side refuse writes?"
+  },
+  "rubric": {
+    "strong": "Allows commits only on the 3-node majority side and explains the pigeonhole overlap property that prevents split-brain.",
+    "partial": "Picks the 3-node side because it is bigger without explaining majority intersection.",
+    "misconception": "Lets both sides accept writes independently and tries to merge balances later without conflicts."
+  },
+  "revision_data": {
+    "version": 1,
+    "review_status": "draft_awaiting_meaning_review",
+    "claims_allowed": false
+  }
+}

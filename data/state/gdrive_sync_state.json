@@ -1,0 +1,68 @@
+{
+  "root_folder_id": "1QJhgTUV1xJFXwEN8HOiIeI6eON80WCmu",
+  "subfolder_id": "1nZnmUf64z75w1U5M4fepDwN8Kh8hZDjP",
+  "files": {
+    "idempotency-and-duplicate-rpc-detection-clean-writeup.md": {
+      "id": "1Gpi8gvDeX3AmnowE9IMxuGkOnROACOlS8_SXWJmTBHM",
+      "as_gdoc": true,
+      "updated_at": "2026-12-09T16:16:37+00:00"
+    },
+    "idempotency-and-duplicate-rpc-detection-notebooklm-source.md": {
+      "id": "1WZJ2-UFBvQ7y_omgOn2r_8TM2t8oF8sMrKIiY4oYd4c",
+      "as_gdoc": true,
+      "updated_at": "2026-12-09T16:16:39+00:00"
+    },
+    "linearizability-vs-eventual-consistency-clean-writeup.md": {
+      "id": "1J1BbeFNlxgQmb4KXf8jMhMp8vD1wNpyzNxVYqxyOi2E",
+      "as_gdoc": true,
+      "updated_at": "2026-12-09T16:16:42+00:00"
+    },
+    "linearizability-vs-eventual-consistency-notebooklm-source.md": {
+      "id": "11-Qz4dFer9iIG70eJcFsnN3GGQF-HDhHq-HRcuwit4g",
+      "as_gdoc": true,
+      "updated_at": "2026-12-09T16:16:44+00:00"
+    },
+    "raft-majority-quorum-split-brain-clean-writeup.md": {
+      "id": "1ODuusadZVtIJZf4kivH9iM8fscWtisc8VC-RzGLHm0E",
+      "as_gdoc": true,
+      "updated_at": "2026-12-09T16:16:47+00:00"
+    },
+    "raft-majority-quorum-split-brain-notebooklm-source.md": {
+      "id": "1usWc8FhWbP4jjDD5ih5q1L7k0i5LQsGb3LiQTYq4K_g",
+      "as_gdoc": true,
+      "updated_at": "2026-12-09T16:16:51+00:00"
+    },
+    "two-phase-commit-blocking-limit-clean-writeup.md": {
+      "id": "1ZBp9AeMLku9q1XZ0YLUrXXOLJFGsz-XG6xKmdoppP-s",
+      "as_gdoc": true,
+      "updated_at": "2026-12-09T16:16:54+00:00"
+    },
+    "two-phase-commit-blocking-limit-notebooklm-source.md": {
+      "id": "1bfo2CHT2Pfpefqx9kjNdqV7Ttq2XI8cSimNZ07Uvy1s",
+      "as_gdoc": true,
+      "updated_at": "2026-12-09T16:16:56+00:00"
+    },
+    "idempotency-and-duplicate-rpc-detection-podcast-prompt.txt": {
+      "id": "1MsR5nDJ53W9fZEj7PylaEASujeh_YGdI",
+      "as_gdoc": false,
+      "updated_at": "2026-12-09T16:16:58+00:00"
+    },
+    "linearizability-vs-eventual-consistency-podcast-prompt.txt": {
+      "id": "15LdQE82V9INTPuVAYkqzXYF7grPi4A0O",
+      "as_gdoc": false,
+      "updated_at": "2026-12-09T16:16:58+00:00"
+    },
+    "raft-majority-quorum-split-brain-podcast-prompt.txt": {
+      "id": "1Q6GDcfnQ2ljzFQ_U-54Bc2PTvkrK_b6p",
+      "as_gdoc": false,
+      "updated_at": "2026-12-09T16:16:59+00:00"
+    },
+    "two-phase-commit-blocking-limit-podcast-prompt.txt": {
+      "id": "1djwM5S5nHl37MUoXXec5dTwQYqpUWcH3",
+      "as_gdoc": false,
+      "updated_at": "2026-12-09T16:17:00+00:00"
+    }
+  },
+  "subfolder_url": "https://drive.google.com/drive/folders/1nZnmUf64z75w1U5M4fepDwN8Kh8hZDjP",
+  "updated_at": "2026-12-09T16:17:00+00:00"
+}

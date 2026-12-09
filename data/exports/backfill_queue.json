@@ -1,12 +1,12 @@
 {
-  "generated_at": "2026-12-01T00:22:40+00:00",
+  "generated_at": "2026-12-09T16:14:32+00:00",
   "domain_id": "mit-65840-distributed-systems-concepts-research",
   "source_type": "course",
   "drive_subfolder": "mit-65840-distributed-systems-concepts-research",
   "files_scanned": 8,
-  "new_files": 8,
+  "new_files": 0,
   "changed_files": 0,
-  "unchanged_files": 0,
+  "unchanged_files": 8,
   "existing_mml_packets": 0,
   "cluster_count": 2,
   "wave_size": 4,
@@ -23,7 +23,7 @@
     {
       "cluster": "analysis",
       "file_count": 7,
-      "new_or_changed": 7,
+      "new_or_changed": 0,
       "total_kb": 25.8,
       "has_mml_packet": false,
       "needs_action": true,
@@ -47,7 +47,7 @@
     {
       "cluster": "raw-material",
       "file_count": 1,
-      "new_or_changed": 1,
+      "new_or_changed": 0,
       "total_kb": 17.0,
       "has_mml_packet": false,
       "needs_action": true,

@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="en" data-theme="research-dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>mit-65840-distributed-systems-concepts-research — Signal-Desk Active Learning Workbench</title>
+<style>
+  :root {
+    --page: #faf7f2; --paper: #ffffff; --sand: #f2ece3; --ink: #1f1916; --muted: #655952;
+    --line: #e2d8cc; --line-strong: #c8bbae; --rust: #b54726; --espresso: #2c221e;
+    --on-espresso: #faf7f2; --selected-fill: rgba(181, 71, 38, 0.10); --radius: 10px;
+    --font-display: Georgia, "Iowan Old Style", serif;
+    --font-body: system-ui, -apple-system, "Segoe UI", sans-serif;
+    --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  }
+  [data-theme="research-dark"] {
+    color-scheme: dark;
+    --page: #151210; --paper: #1e1916; --sand: #27201c; --ink: #f4ede4; --muted: #b0a398;
+    --line: #342b26; --line-strong: #4d4038; --rust: #e07a54; --espresso: #f4c2a3;
+    --on-espresso: #1c1512; --selected-fill: rgba(224, 122, 84, 0.14);
+  }
+  [data-theme="pitch"] {
+    color-scheme: light;
+    --page: #ffffff; --paper: #ffffff; --sand: #f6f4f0; --ink: #111111; --muted: #57534e;
+    --line: #e5e0d8; --line-strong: #1f1916; --rust: #a63d1e; --espresso: #111111;
+    --on-espresso: #ffffff; --selected-fill: rgba(166, 61, 30, 0.08);
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: var(--font-body); color: var(--ink); background: var(--page); line-height: 1.55; }
+  .topbar { position: sticky; top: 0; z-index: 20; background: var(--sand); border-bottom: 1.5px solid var(--line-strong); padding: 12px clamp(16px, 4vw, 48px); display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+  .brand { font: 600 1.05rem/1.2 var(--font-display); }
+  .brand small { display: block; font: 500 0.78rem/1.2 var(--font-mono); color: var(--muted); }
+  .themes { display: inline-flex; border: 1.5px solid var(--line-strong); border-radius: 8px; overflow: hidden; background: var(--paper); }
+  .themes button { border: 0; border-inline-start: 1px solid var(--line); background: transparent; color: var(--muted); padding: 6px 10px; font: 600 12px/1 var(--font-body); cursor: pointer; }
+  .themes button:first-child { border-inline-start: 0; }
+  .themes button[aria-pressed="true"] { background: var(--espresso); color: var(--on-espresso); }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 24px clamp(16px, 4vw, 40px) 64px; display: flex; flex-direction: column; gap: 18px; }
+  .panel { background: var(--paper); border: 1.5px solid var(--line); border-radius: var(--radius); padding: 18px 20px; }
+  .panel--accent { border-top: 4px solid var(--rust); }
+  .eyebrow { margin: 0; font: 600 11px/1.2 var(--font-mono); text-transform: uppercase; letter-spacing: 0.08em; color: var(--rust); }
+  h1 { margin: 6px 0 4px; font: 600 clamp(1.5rem, 2.5vw, 2rem)/1.2 var(--font-display); }
+  h2 { margin: 4px 0 8px; font: 600 1.2rem/1.25 var(--font-display); }
+  .meta { color: var(--muted); font-size: 0.9rem; }
+  .row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  .between { justify-content: space-between; }
+  .pill { display: inline-flex; align-items: center; gap: 5px; padding: 5px 10px; border-radius: 999px; border: 1.5px solid var(--line-strong); background: var(--paper); color: var(--ink); font: 600 12px/1.1 var(--font-body); cursor: pointer; }
+  .pill[aria-pressed="true"] { background: var(--rust); border-color: var(--rust); color: #fff; }
+  .pill--tag { cursor: default; background: var(--sand); border-color: var(--line); font-family: var(--font-mono); font-size: 11px; }
+  input[type="search"] { flex: 1 1 220px; padding: 8px 12px; border-radius: 8px; border: 1.5px solid var(--line-strong); background: var(--page); color: var(--ink); font: inherit; }
+  .tabs { display: flex; flex-wrap: wrap; gap: 6px; margin: 12px 0; border-bottom: 1px solid var(--line); padding-bottom: 10px; }
+  .tab { padding: 6px 12px; border-radius: 8px; border: 1.5px solid var(--line-strong); background: var(--sand); color: var(--ink); font: 600 12px/1.1 var(--font-body); cursor: pointer; }
+  .tab[aria-selected="true"] { background: var(--espresso); border-color: var(--espresso); color: var(--on-espresso); }
+  .ladder { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 10px; list-style: none; padding: 0; margin: 10px 0 0; }
+  .ladder li { background: var(--page); border: 1px solid var(--line); border-top: 3px solid var(--rust); border-radius: 8px; padding: 10px 12px; font-size: 0.9rem; }
+  .ladder b { display: block; font: 600 11px/1.2 var(--font-mono); text-transform: uppercase; color: var(--rust); margin-bottom: 4px; }
+  textarea { width: 100%; min-height: 76px; margin-top: 8px; padding: 10px; border: 1.5px solid var(--line-strong); border-radius: 8px; background: var(--page); color: var(--ink); font-family: inherit; }
+  .rubric { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; margin-top: 10px; }
+  .rubric > div { padding: 10px 12px; border-radius: 8px; border: 1px solid var(--line); background: var(--page); font-size: 0.9rem; }
+  .labs-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 12px; }
+  .metric-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: 6px; margin-top: 8px; }
+  .metric { padding: 6px 8px; border: 1px solid var(--line); border-radius: 6px; background: var(--page); font: 500 11px/1.25 var(--font-mono); }
+  .metric b { display: block; font-size: 13px; color: var(--ink); margin-top: 2px; }
+  .bar { height: 8px; border-radius: 999px; background: var(--sand); overflow: hidden; margin-top: 8px; }
+  .bar > span { display: block; height: 100%; background: var(--rust); transition: width 180ms ease; }
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">mit-65840-distributed-systems-concepts-research<small>Signal-Desk OS · First-Principles Active Learning Workbench</small></div>
+  <div class="themes" role="group" aria-label="Color theme">
+    <button type="button" data-set-theme="research-dark" aria-pressed="true">Dark</button>
+    <button type="button" data-set-theme="research" aria-pressed="false">Paper</button>
+    <button type="button" data-set-theme="pitch" aria-pressed="false">Pitch</button>
+  </div>
+</header>
+<main class="wrap">
+  <section class="panel panel--accent">
+    <p class="eyebrow">Generated 2026-12-09 · Recall-first MML &amp; 5-Rung Why-Ladder</p>
+    <h1>mit-65840-distributed-systems-concepts-research — Active Learning Workbench</h1>
+    <div class="meta" id="summary-line">4 validated MML packets · 4 Zero-GPU labs · Press / to search</div>
+    <div class="bar" aria-label="Local mastery progress"><span id="mastery-bar" style="width:0%"></span></div>
+  </section>
+  <section class="panel">
+    <div class="row">
+      <input id="search" type="search" placeholder="Search concepts, plain answers, or mechanisms (press /)..." aria-label="Search concepts">
+      <div class="row" id="limit-pills"></div>
+    </div>
+  </section>
+  <div id="app"></div>
+  <section class="panel" id="labs-section" style="display:none">
+    <p class="eyebrow">Deterministic Zero-GPU verification labs</p>
+    <h2>Verified Simulation Results</h2>
+    <div class="labs-grid" id="labs-grid"></div>
+  </section>
+</main>
+<script>
+const DATA = {"domain_id": "mit-65840-distributed-systems-concepts-research", "packets": [{"contract": "first_principles_mml_packet.v1", "id": "course_concept:mit65840-rpc-idempotency", "kind": "course_lecture", "domain_id": "mit-65840-distributed-systems-concepts-research", "title": "Why Unique Request IDs Make Retries Safe Over Unreliable Networks", "question_and_purpose": "If your payment app times out after you click Pay, how can it safely retry without charging your card twice?", "prior_understanding": "unknown", "everyday_words": ["stamp", "retry", "lost", "twice", "reply"], "layer_1_plain_answer": "When a reply never comes back, you cannot tell whether your request was lost on the way in or the reply was lost on the way out. Putting a unique number stamp on every request lets the server remember what it already ran. A retry with the same stamp simply hands back the saved reply instead of running twice. If the server erases its memory of past stamps before the client stops retrying, a late retry can still run twice.", "why_ladder": {"what_changed": "Clients tag every mutating request with a unique client ID and sequence number, and servers cache applied results in a deduplication table before re-executing.", "why_it_helps": "When a reply packet is lost, the client cannot tell whether the server crashed before or after executing the charge; tagging each request ensures retries return the saved result instead of charging twice.", "why_that_matters": "Over an asynchronous network, dropped requests and dropped replies are indistinguishable, so naive retries duplicate non-idempotent side effects.", "fundamental_limit": "information", "simple_picture": "Writing a unique check number on every bank check so if you accidentally mail a photocopy of check #104 twice, the teller sees #104 was already cashed and refuses to pay it again.", "disproof_test": "If a server forgets its applied request table after a reboot while clients are still retrying old requests, duplicate charges can execute a second time."}, "familiar_situation": {"example": "Stamping a hand at a concert re-entry gate so the attendant knows you already paid when you walk back in.", "what_analogy_does_not_preserve": "A hand stamp only carries a yes/no ticket status, whereas a server deduplication table must also store the exact prior return value so the retrying client learns the outcome."}, "concepts": [{"word": "stamp", "meaning": "A unique client ID and sequence number attached to one operation."}, {"word": "retry", "meaning": "Resending the exact same stamped request when no reply arrives before timeout."}], "relationships": ["Unique request stamps let the server distinguish a fresh operation from a retried duplicate.", "Caching the original reply turns lost-reply retries into safe replays instead of double executions."], "mechanism": ["Client assigns a monotonically increasing sequence number for a new operation and keeps the same number on retries.", "Server looks up (client_id, seq_num) in its durable applied table before mutating state.", "If already applied, server returns the cached reply; otherwise it executes, records the reply, and responds."], "boundary": "Unbounded deduplication tables grow forever unless clients advance one sequence number at a time so older entries can be garbage-collected.", "precise_terms": [{"term": "At-most-once RPC semantics", "plain_anchor": "guaranteeing a retried request runs zero or one time, never twice"}, {"term": "Idempotency key", "plain_anchor": "the unique stamp stored by the server to catch duplicate retries"}], "evidence": {"source": "raw-material/sources/mit-65840-schedule.html", "source_sha256": "907861ca7e9d06d8c84051805a28308e391bb069684f166b0d74e07e48ac9e31", "inspection_scope": "selected_sections_read", "source_spans": ["raw-material/sources/mit-65840-schedule.html: LEC 2 RPC and Threads; Lab 2 Key/Value server; Lab 4 KV Raft"], "what_proof_does_not_establish": "Does not eliminate the need to persist or replicate the deduplication table across server crashes.", "verification_script": "labs/lab02_idempotency_and_duplicate_rpc_detection.py"}, "challenge": "Doesn't TCP already prevent duplicate packets? TCP only deduplicates bytes within a single live connection, not across connection drops, timeouts, or server restarts.", "transfer": {"scenario": "An automated warehouse robot sends 'move pallet +1 slot' over flaky Wi-Fi and retries on timeout, causing pallets to sometimes move two slots.", "question": "How do you fix this at the protocol layer so retries never double-move a pallet?"}, "rubric": {"strong": "Adds unique client/sequence IDs and a durable server-side deduplication table (or converts to absolute target slot) to guarantee at-most-once execution.", "partial": "Suggests lengthening the timeout without solving the lost-reply ambiguity.", "misconception": "Thinks TCP guarantees at-most-once application execution across server restarts."}, "revision_data": {"version": 1, "review_status": "draft_awaiting_meaning_review", "claims_allowed": false}}, {"contract": "first_principles_mml_packet.v1", "id": "course_concept:mit65840-linearizability-tradeoff", "kind": "course_lecture", "domain_id": "mit-65840-distributed-systems-concepts-research", "title": "Why Strong Global Ordering Always Costs Network Round-Trip Waiting", "question_and_purpose": "Why can't a global database be both instant at every local office and always 100% up to date everywhere at once?", "prior_understanding": "unknown", "everyday_words": ["local", "fresh", "wait", "copy", "wire"], "layer_1_plain_answer": "Signals take real time to cross a wire between distant cities. Answering immediately from a local copy skips the wait, but risks handing out stale data written seconds ago across the ocean. Guaranteeing a fresh global answer forces you to wait for a wire check with the master group. For data that never changes once written, any local copy is always fresh with zero wire wait.", "why_ladder": {"what_changed": "Linearizable systems route reads and writes through a consensus leader or quorum check so every operation appears to take effect at one atomic instant in real time.", "why_it_helps": "Applications can reason as if they are talking to one single up-to-date machine, preventing stale reads that violate invariants like double-spending or lock ownership.", "why_that_matters": "The speed of light across data centers sets a hard minimum wait time for cross-region coordination, forcing a fundamental tradeoff between fresh global truth and local read speed.", "fundamental_limit": "waiting_or_movement", "simple_picture": "Checking the one master whiteboard in headquarters before selling the last concert ticket (slow phone call, never oversells) versus reading a local photocopy on your desk (instant, might sell the same seat twice).", "disproof_test": "If a follower serves reads straight from its local memory without checking the leader's lease or quorum, it returns stale data whenever a partition isolates it from a newer leader."}, "familiar_situation": {"example": "Calling the main box office to verify the last front-row seat is still free versus trusting yesterday's printed seating chart.", "what_analogy_does_not_preserve": "Physical seats are easy to reconcile manually, whereas concurrent software locks and bank balances break silently if two callers read stale state."}, "concepts": [{"word": "fresh", "meaning": "A read that reflects every write completed before the read began."}, {"word": "wait", "meaning": "The network round-trip delay required to coordinate across distant servers."}], "relationships": ["Crossing a wide-area network imposes a speed-of-light floor on coordination latency.", "Skipping coordination lets local copies answer instantly at the cost of potentially stale reads."], "mechanism": ["A client sends a read or write to the consensus leader (or quorum).", "The leader confirms it still holds a valid quorum lease or executes a heartbeat round.", "Only after quorum confirmation does the leader return the latest committed value."], "boundary": "Immutable content-addressed data never goes stale, and read leases can skip quorum RTTs only while bounded clock-drift guarantees hold.", "precise_terms": [{"term": "Linearizability", "plain_anchor": "every read sees the freshest completed write as if on one machine"}, {"term": "PACELC tradeoff", "plain_anchor": "the law trading local speed against global freshness across wires"}], "evidence": {"source": "raw-material/sources/mit-65840-schedule.html", "source_sha256": "907861ca7e9d06d8c84051805a28308e391bb069684f166b0d74e07e48ac9e31", "inspection_scope": "selected_sections_read", "source_spans": ["raw-material/sources/mit-65840-schedule.html: LEC 8 Consistency and Linearizability; LEC 9 Zookeeper; LEC 12 Spanner"], "what_proof_does_not_establish": "Does not mean weak consistency is always wrong; many read-heavy counters intentionally trade freshness for low latency.", "verification_script": "labs/lab03_linearizability_vs_eventual_consistency.py"}, "challenge": "Can't a local follower just serve reads if we use faster fiber cables? Even at the speed of light in fiber, cross-continent round trips take tens of milliseconds, far slower than local RAM.", "transfer": {"scenario": "A social network stores user password resets and 'like' counts in two separate services.", "question": "Which service needs linearizable reads, which can safely serve fast local copies, and why?"}, "rubric": {"strong": "Assigns linearizable coordination to password resets (security invariant) and local/eventual reads to like counts (latency priority), citing network round-trip cost.", "partial": "Picks the right services without linking the choice to the speed-of-light coordination wait vs stale-read risk.", "misconception": "Thinks better networking software can make cross-ocean strongly consistent reads as fast as local RAM."}, "revision_data": {"version": 1, "review_status": "draft_awaiting_meaning_review", "claims_allowed": false}}, {"contract": "first_principles_mml_packet.v1", "id": "course_concept:mit65840-raft-quorum", "kind": "course_lecture", "domain_id": "mit-65840-distributed-systems-concepts-research", "title": "Why Requiring a Majority Quorum Prevents Split-Brain During Network Partitions", "question_and_purpose": "How can five servers avoid electing two rival bosses when a broken network cable cuts the group in half?", "prior_understanding": "unknown", "everyday_words": ["half", "vote", "boss", "overlap", "safe"], "layer_1_plain_answer": "From across a broken cable, a quiet server looks the same as a dead server. Requiring more than half of all servers to vote for a boss guarantees that any two winning groups must overlap by at least one member. That overlap makes it impossible for two isolated sides to crown rival bosses, keeping the record safe. If more than half the servers crash or get separated into tiny pieces, no side can reach a majority and the cluster must pause writes.", "why_ladder": {"what_changed": "Raft requires a strict majority of nodes (> N/2) both to elect a leader for a numbered term and to commit any log entry.", "why_it_helps": "Any two majorities must share at least one overlapping server, so a newly elected leader is guaranteed to see the latest committed entry and two isolated halves can never both commit conflicting writes.", "why_that_matters": "A network cable cut looks identical to a crashed server from across the wire; without overlapping quorums, both halves would act as leader and corrupt data permanently.", "fundamental_limit": "information", "simple_picture": "A five-member board that needs at least three votes to pass a rule: even if the room splits into two separate hallways, at most one hallway can ever have three people.", "disproof_test": "If a partition leaves 2 nodes on one side and 2 nodes on the other in a 4-node cluster, neither side has a strict majority and writes safely stall until connectivity returns."}, "familiar_situation": {"example": "A parliament requiring over 50% of all seats present to pass a law so two rival factions in different rooms cannot pass contradictory laws.", "what_analogy_does_not_preserve": "Raft also checks log freshness during voting so an outdated server with old records cannot win an election even if it asks first."}, "concepts": [{"word": "half", "meaning": "More than N/2 servers must agree before any leadership or write decision becomes official."}, {"word": "overlap", "meaning": "Any two strict-majority groups share at least one server that carries forward the latest record."}], "relationships": ["Requiring > N/2 votes forces any two election or commit quorums to intersect in at least one server.", "Quorum intersection prevents two disconnected partitions from simultaneously electing leaders and diverging."], "mechanism": ["A candidate requests votes for a new numbered term and wins only if > N/2 servers grant their vote.", "Voters refuse candidates whose logs are less up-to-date than their own.", "The elected leader commits a log entry only after > N/2 servers persist it."], "boundary": "Crash-stop non-Byzantine fault model: 2f+1 servers tolerate f crash failures, but malicious Byzantine nodes require 3f+1 replicas.", "precise_terms": [{"term": "Quorum intersection", "plain_anchor": "two > N/2 vote groups always overlap by at least one server"}, {"term": "Split-brain", "plain_anchor": "two isolated bosses writing conflicting records at the same time"}], "evidence": {"source": "raw-material/sources/mit-65840-schedule.html", "source_sha256": "907861ca7e9d06d8c84051805a28308e391bb069684f166b0d74e07e48ac9e31", "inspection_scope": "selected_sections_read", "source_spans": ["raw-material/sources/mit-65840-schedule.html: LEC 6-7 Fault Tolerance: Raft; Lab 3: Raft"], "what_proof_does_not_establish": "Does not cover Byzantine (malicious) faults or guarantee liveness when fewer than > N/2 nodes can communicate.", "verification_script": "labs/lab01_raft_majority_quorum_split_brain.py"}, "challenge": "What if a stale node asks for votes first during a partition? Raft voters deny votes to any candidate with an older log term or shorter log.", "transfer": {"scenario": "A 5-node payment ledger suffers a cable cut separating 2 servers in New York from 3 servers in Virginia.", "question": "Which side can keep accepting payments, and why must the 2-server side refuse writes?"}, "rubric": {"strong": "Allows commits only on the 3-node majority side and explains the pigeonhole overlap property that prevents split-brain.", "partial": "Picks the 3-node side because it is bigger without explaining majority intersection.", "misconception": "Lets both sides accept writes independently and tries to merge balances later without conflicts."}, "revision_data": {"version": 1, "review_status": "draft_awaiting_meaning_review", "claims_allowed": false}}, {"contract": "first_principles_mml_packet.v1", "id": "course_concept:mit65840-two-phase-commit", "kind": "course_lecture", "domain_id": "mit-65840-distributed-systems-concepts-research", "title": "Why Atomic Multi-Shard Transactions Require a Prepare Vote Before Committing", "question_and_purpose": "How can two separate bank vaults transfer money so both vaults update together or neither updates at all?", "prior_understanding": "unknown", "everyday_words": ["lock", "vote", "both", "crash", "wait"], "layer_1_plain_answer": "Telling both vaults to update at once fails if one vault runs out of funds or suffers a crash halfway through. Instead, split the move into two rounds: first each vault locks the funds and votes ready on disk. Only after both vote ready does the leader send the final go order. If the single leader crashes right after the ready votes, locked vaults must wait until the leader wakes up unless the leader is replicated.", "why_ladder": {"what_changed": "Two-phase commit separates durability voting (Phase 1: Prepare and lock on every shard) from the final commit decision (Phase 2: Commit or Abort once all shards say YES).", "why_it_helps": "Once a shard replies YES in Phase 1, it durably holds locks and promises it can commit even after a crash, guaranteeing all shards either commit together or abort together.", "why_that_matters": "Without a durable prepare vote, a money transfer could debit Shard A and crash on Shard B, permanently creating or destroying money.", "fundamental_limit": "feedback_or_delay", "simple_picture": "A wedding officiant asking both partners 'do you agree?' and waiting for both YES answers before pronouncing them married, so one partner can never walk away half-married.", "disproof_test": "If the single coordinator crashes right after participants vote YES, participants must hold locks and block until the coordinator recovers—unless the coordinator itself is replicated via Raft/Paxos."}, "familiar_situation": {"example": "Two couriers locking signed contracts in escrow and releasing both keys only after the escrow agent confirms both envelopes arrived.", "what_analogy_does_not_preserve": "Human escrow agents can pick up the phone to resolve ambiguity, whereas database shards holding locks cannot unilaterally abort after voting YES without risking split state."}, "concepts": [{"word": "lock", "meaning": "Holding the affected rows exclusively during Phase 1 so no other transaction can change them."}, {"word": "vote", "meaning": "Each shard writing its YES/NO prepare promise to disk before any final commit happens."}], "relationships": ["Separating Phase 1 prepare from Phase 2 commit prevents partial updates across independent shards.", "Holding locks across the Phase 1-to-Phase 2 gap causes blocking if a single coordinator crashes."], "mechanism": ["Coordinator sends Prepare to all participating shards; each acquires locks, logs to disk, and votes YES or NO.", "If all vote YES, coordinator logs COMMIT and broadcasts Commit to all shards.", "If any votes NO or times out before voting, coordinator broadcasts Abort and shards release locks."], "boundary": "Classic single-coordinator 2PC blocks if the coordinator dies after Phase 1; systems like Spanner eliminate single-point blocking by replicating both shards and coordinator with Paxos/Raft.", "precise_terms": [{"term": "Two-Phase Commit (2PC)", "plain_anchor": "splitting a multi-vault update into a durable lock-and-vote round then a final go round"}, {"term": "Coordinator blocking", "plain_anchor": "locked vaults waiting indefinitely when a single leader crashes mid-round"}], "evidence": {"source": "raw-material/sources/mit-65840-schedule.html", "source_sha256": "907861ca7e9d06d8c84051805a28308e391bb069684f166b0d74e07e48ac9e31", "inspection_scope": "selected_sections_read", "source_spans": ["raw-material/sources/mit-65840-schedule.html: LEC 11 Distributed Transactions; LEC 12 Spanner"], "what_proof_does_not_establish": "Does not provide non-blocking progress without replicating the coordinator.", "verification_script": "labs/lab04_two_phase_commit_blocking_limit.py"}, "challenge": "Why can't a shard just abort on its own if the coordinator is quiet for 10 seconds? Because the coordinator may have already told another shard to commit, so unilateral aborting would break atomicity.", "transfer": {"scenario": "A travel booking site must reserve both a flight seat and a hotel room across two different databases.", "question": "Why does a plain single-phase write fail, and what happens if the coordinator dies mid-protocol?"}, "rubric": {"strong": "Explains Phase 1 prepare/lock + Phase 2 commit for all-or-nothing atomicity, and identifies coordinator blocking (solved by replicating the coordinator with Raft).", "partial": "Describes locking both databases without explaining why participants cannot abort unilaterally after voting YES.", "misconception": "Thinks retrying writes independently on both databases guarantees all-or-nothing atomicity."}, "revision_data": {"version": 1, "review_status": "draft_awaiting_meaning_review", "claims_allowed": false}}], "labs": [{"lab_id": "lab01_raft_majority_quorum_split_brain", "title": "Raft Majority Quorum Split-Brain Prevention", "passed": true, "metrics": {"partitions_checked_n5": 15, "split_brain_with_majority_quorum": 0, "split_brain_with_2_of_5_quorum": 10, "n4_2v2_active_sides": 0}, "summary": "Strict majority (> N/2) guarantees zero dual-leader partitions, whereas <= N/2 allows split-brain."}, {"lab_id": "lab02_idempotency_and_duplicate_rpc_detection", "title": "At-Most-Once RPC Deduplication Over Lossy Network", "passed": true, "metrics": {"expected_ops": 200, "naive_retry_balance": 259, "dedup_table_balance": 200, "dedup_cache_hits": 59, "total_network_retries": 124}, "summary": "Deduplication by (client_id, seq_num) preserves exact state (200) despite dropped replies, while naive retries over-count."}, {"lab_id": "lab03_linearizability_vs_eventual_consistency", "title": "Linearizability Round-Trip Wait vs Local Stale Reads", "passed": true, "metrics": {"total_reads": 500, "stale_local_reads": 321, "stale_linearizable_reads": 0, "avg_local_read_ms": 0.5, "avg_linearizable_read_ms": 70.0}, "summary": "Linearizable reads achieve 0 stale reads at the cost of WAN RTT (70ms), while local reads take 0.5ms with stale reads."}, {"lab_id": "lab04_two_phase_commit_blocking_limit", "title": "Two-Phase Commit Atomicity & Coordinator Blocking", "passed": true, "metrics": {"transactions": 100, "partial_commits_naive_1pc": 23, "partial_commits_2pc": 0, "blocked_txns_single_coordinator": 6, "blocked_txns_replicated_coordinator": 0}, "summary": "2PC eliminates partial commits (0 vs naive 1PC failures), while coordinator replication removes single-coordinator blocking."}]};
+const STORE_KEY = "signal-desk.learn." + DATA.domain_id;
+const THEME_KEY = "signal-desk.theme.v1";
+const LIMITS = ["information","waiting_or_movement","feedback_or_delay","sample_support","boundary_constraint","incentive_or_proxy_gap"];
+let activeLimit = "all";
+let query = "";
+let mastery = {};
+try { mastery = JSON.parse(localStorage.getItem(STORE_KEY) || "{}"); } catch { mastery = {}; }
+
+function applyTheme(t) {
+  document.documentElement.setAttribute("data-theme", t);
+  document.querySelectorAll("[data-set-theme]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.setTheme === t)));
+  try { localStorage.setItem(THEME_KEY, t); } catch {}
+}
+try { const saved = localStorage.getItem(THEME_KEY); if (saved) applyTheme(saved); } catch {}
+document.querySelectorAll("[data-set-theme]").forEach(b => b.addEventListener("click", () => applyTheme(b.dataset.setTheme)));
+
+const searchEl = document.getElementById("search");
+searchEl.addEventListener("input", () => { query = searchEl.value.trim().toLowerCase(); render(); });
+window.addEventListener("keydown", (e) => {
+  if (e.key === "/" && document.activeElement !== searchEl && document.activeElement.tagName !== "TEXTAREA") {
+    e.preventDefault(); searchEl.focus();
+  }
+});
+
+function esc(s) {
+  return String(s == null ? "" : s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"})[c]);
+}
+
+function updateMasteryUI() {
+  const total = DATA.packets.length || 1;
+  const strong = Object.values(mastery).filter(v => v === "strong").length;
+  const graded = Object.keys(mastery).length;
+  document.getElementById("mastery-bar").style.width = Math.round((strong / total) * 100) + "%";
+  document.getElementById("summary-line").textContent =
+    `${DATA.packets.length} validated MML packets · ${DATA.labs.length} Zero-GPU labs · ${strong} strong / ${graded} self-graded`;
+}
+
+function renderLimitPills() {
+  const host = document.getElementById("limit-pills");
+  host.innerHTML = "";
+  const counts = {};
+  DATA.packets.forEach(p => { const l = (p.why_ladder || {}).fundamental_limit || "boundary_constraint"; counts[l] = (counts[l] || 0) + 1; });
+  const mk = (id, label) => {
+    const btn = document.createElement("button");
+    btn.type = "button"; btn.className = "pill"; btn.textContent = label;
+    btn.setAttribute("aria-pressed", String(activeLimit === id));
+    btn.onclick = () => { activeLimit = id; renderLimitPills(); render(); };
+    host.appendChild(btn);
+  };
+  mk("all", `All (${DATA.packets.length})`);
+  LIMITS.forEach(l => { if (counts[l]) mk(l, `${l.replace(/_/g," ")} (${counts[l]})`); });
+}
+
+function render() {
+  updateMasteryUI();
+  const app = document.getElementById("app");
+  app.innerHTML = "";
+  const list = DATA.packets.filter(p => {
+    const wl = p.why_ladder || {};
+    if (activeLimit !== "all" && wl.fundamental_limit !== activeLimit) return false;
+    if (!query) return true;
+    return [p.title, p.question_and_purpose, p.layer_1_plain_answer, wl.what_changed].join(" ").toLowerCase().includes(query);
+  });
+  if (!list.length) {
+    app.innerHTML = '<div class="panel">No matching validated MML packets.</div>';
+    return;
+  }
+  list.forEach((p, idx) => {
+    const wl = p.why_ladder || {};
+    const fam = p.familiar_situation || {};
+    const tr = p.transfer || {};
+    const rb = p.rubric || {};
+    const rev = p.revision_data || {};
+    const id = p.id || p.title || String(idx);
+    const card = document.createElement("article");
+    card.className = "panel";
+    card.style.marginBottom = "14px";
+    card.innerHTML = `
+      <div class="row between">
+        <div class="row">
+          <span class="pill pill--tag">${esc(wl.fundamental_limit || "limit")}</span>
+          <span class="pill pill--tag">${esc(rev.review_status || "draft_awaiting_meaning_review")}</span>
+          ${mastery[id] ? `<span class="pill pill--tag">Self-grade: ${esc(mastery[id])}</span>` : ""}
+        </div>
+        <span class="meta">#${idx + 1}</span>
+      </div>
+      <h2>${esc(p.title || p.id)}</h2>
+      <div class="tabs" role="tablist">
+        <button type="button" role="tab" class="tab" data-tab="l1" aria-selected="true">Layer 1 · Everyday Words &amp; 5-Rung Ladder</button>
+        <button type="button" role="tab" class="tab" data-tab="l2" aria-selected="false">Layer 2 · Analogy &amp; Transfer Check</button>
+        <button type="button" role="tab" class="tab" data-tab="l3" aria-selected="false">Layer 3 · Formal &amp; Provenance</button>
+      </div>
+      <div data-pane="l1">
+        <p><strong>Puzzle:</strong> ${esc(p.question_and_purpose || "")}</p>
+        <p>${esc(p.layer_1_plain_answer || "")}</p>
+        <ol class="ladder">
+          <li><b>1 · What changed</b>${esc(wl.what_changed || "")}</li>
+          <li><b>2 · Why it helps</b>${esc(wl.why_it_helps || "")}</li>
+          <li><b>3 · Why that matters</b>${esc(wl.why_that_matters || "")}</li>
+          <li><b>4 · Simple picture</b>${esc(wl.simple_picture || "")}</li>
+          <li><b>5 · Disproof test</b>${esc(wl.disproof_test || "")}</li>
+        </ol>
+      </div>
+      <div data-pane="l2" style="display:none">
+        <p><strong>Familiar analogy:</strong> ${esc(fam.example || "")}</p>
+        <p><strong>Where the analogy breaks:</strong> ${esc(fam.what_analogy_does_not_preserve || "")}</p>
+        <p><strong>Transfer scenario:</strong> ${esc(tr.scenario || "")}<br><em>${esc(tr.question || "")}</em></p>
+        <textarea placeholder="Write your plain-language transfer answer before revealing the rubric..."></textarea>
+        <details style="margin-top:10px"><summary style="cursor:pointer;font-weight:600">Reveal Strong / Partial / Misconception Rubric</summary>
+          <div class="rubric">
+            <div><strong>Strong:</strong> ${esc(rb.strong || "")}</div>
+            <div><strong>Partial:</strong> ${esc(rb.partial || "")}</div>
+            <div><strong>Misconception:</strong> ${esc(rb.misconception || "")}</div>
+          </div>
+          <div class="row" style="margin-top:10px">
+            <span class="meta">Self-grade:</span>
+            <button type="button" class="pill" data-grade="strong">Strong</button>
+            <button type="button" class="pill" data-grade="partial">Partial</button>
+            <button type="button" class="pill" data-grade="review">Review again</button>
+          </div>
+        </details>
+      </div>
+      <div data-pane="l3" style="display:none">
+        <p><strong>Precise terms:</strong> ${esc(JSON.stringify(p.precise_terms || []))}</p>
+        <p class="meta"><strong>Claims allowed:</strong> ${esc(rev.claims_allowed === true ? "true" : "false")}</p>
+      </div>`;
+    card.querySelectorAll(".tab").forEach(btn => {
+      btn.onclick = () => {
+        const t = btn.dataset.tab;
+        card.querySelectorAll(".tab").forEach(b => b.setAttribute("aria-selected", String(b.dataset.tab === t)));
+        card.querySelectorAll("[data-pane]").forEach(pane => { pane.style.display = pane.dataset.pane === t ? "" : "none"; });
+      };
+    });
+    card.querySelectorAll("[data-grade]").forEach(btn => {
+      btn.onclick = () => {
+        mastery[id] = btn.dataset.grade;
+        try { localStorage.setItem(STORE_KEY, JSON.stringify(mastery)); } catch {}
+        render();
+      };
+    });
+    app.appendChild(card);
+  });
+}
+
+if (DATA.labs && DATA.labs.length) {
+  document.getElementById("labs-section").style.display = "";
+  const grid = document.getElementById("labs-grid");
+  DATA.labs.forEach(lab => {
+    const div = document.createElement("div");
+    div.className = "panel";
+    const metrics = Object.entries(lab.metrics || {}).slice(0, 6).map(([k, v]) =>
+      `<div class="metric">${esc(k.replace(/_/g," "))}<b>${esc(v)}</b></div>`).join("");
+    div.innerHTML = `<span class="pill pill--tag">${esc(lab.fundamental_limit || "lab")}</span><h3 style="margin:6px 0 4px">${esc(lab.topic || lab.lab_id)}</h3><div class="meta">${esc(lab.lab_id || "")}</div><div class="metric-grid">${metrics}</div>`;
+    grid.appendChild(div);
+  });
+}
+
+renderLimitPills();
+render();
+</script>
+</body>
+</html>

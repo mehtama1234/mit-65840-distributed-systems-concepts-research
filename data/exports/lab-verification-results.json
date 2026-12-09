@@ -1,0 +1,57 @@
+{
+  "generated_at": "2026-12-09T16:16:31+00:00",
+  "lab_count": 4,
+  "labs": [
+    {
+      "lab_id": "lab01_raft_majority_quorum_split_brain",
+      "title": "Raft Majority Quorum Split-Brain Prevention",
+      "passed": true,
+      "metrics": {
+        "partitions_checked_n5": 15,
+        "split_brain_with_majority_quorum": 0,
+        "split_brain_with_2_of_5_quorum": 10,
+        "n4_2v2_active_sides": 0
+      },
+      "summary": "Strict majority (> N/2) guarantees zero dual-leader partitions, whereas <= N/2 allows split-brain."
+    },
+    {
+      "lab_id": "lab02_idempotency_and_duplicate_rpc_detection",
+      "title": "At-Most-Once RPC Deduplication Over Lossy Network",
+      "passed": true,
+      "metrics": {
+        "expected_ops": 200,
+        "naive_retry_balance": 259,
+        "dedup_table_balance": 200,
+        "dedup_cache_hits": 59,
+        "total_network_retries": 124
+      },
+      "summary": "Deduplication by (client_id, seq_num) preserves exact state (200) despite dropped replies, while naive retries over-count."
+    },
+    {
+      "lab_id": "lab03_linearizability_vs_eventual_consistency",
+      "title": "Linearizability Round-Trip Wait vs Local Stale Reads",
+      "passed": true,
+      "metrics": {
+        "total_reads": 500,
+        "stale_local_reads": 321,
+        "stale_linearizable_reads": 0,
+        "avg_local_read_ms": 0.5,
+        "avg_linearizable_read_ms": 70.0
+      },
+      "summary": "Linearizable reads achieve 0 stale reads at the cost of WAN RTT (70ms), while local reads take 0.5ms with stale reads."
+    },
+    {
+      "lab_id": "lab04_two_phase_commit_blocking_limit",
+      "title": "Two-Phase Commit Atomicity & Coordinator Blocking",
+      "passed": true,
+      "metrics": {
+        "transactions": 100,
+        "partial_commits_naive_1pc": 23,
+        "partial_commits_2pc": 0,
+        "blocked_txns_single_coordinator": 6,
+        "blocked_txns_replicated_coordinator": 0
+      },
+      "summary": "2PC eliminates partial commits (0 vs naive 1PC failures), while coordinator replication removes single-coordinator blocking."
+    }
+  ]
+}

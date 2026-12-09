@@ -1,0 +1,10 @@
+# mit-65840-distributed-systems-concepts-research — NotebookLM Source & First-Principles Companion Index
+
+Generated: `2026-12-09` | Drive subfolder: `Signal-Desk-NotebookLM/mit-65840-distributed-systems-concepts-research/`
+
+| Slug | Fundamental Limit | NotebookLM Source | Custom Host Prompt | Clean 3-Min Writeup |
+| --- | --- | --- | --- | --- |
+| `idempotency-and-duplicate-rpc-detection` | `information` | [`idempotency-and-duplicate-rpc-detection-notebooklm-source.md`](idempotency-and-duplicate-rpc-detection-notebooklm-source.md) | [`idempotency-and-duplicate-rpc-detection-podcast-prompt.txt`](idempotency-and-duplicate-rpc-detection-podcast-prompt.txt) | [`idempotency-and-duplicate-rpc-detection-clean-writeup.md`](idempotency-and-duplicate-rpc-detection-clean-writeup.md) |
+| `linearizability-vs-eventual-consistency` | `waiting_or_movement` | [`linearizability-vs-eventual-consistency-notebooklm-source.md`](linearizability-vs-eventual-consistency-notebooklm-source.md) | [`linearizability-vs-eventual-consistency-podcast-prompt.txt`](linearizability-vs-eventual-consistency-podcast-prompt.txt) | [`linearizability-vs-eventual-consistency-clean-writeup.md`](linearizability-vs-eventual-consistency-clean-writeup.md) |
+| `raft-majority-quorum-split-brain` | `information` | [`raft-majority-quorum-split-brain-notebooklm-source.md`](raft-majority-quorum-split-brain-notebooklm-source.md) | [`raft-majority-quorum-split-brain-podcast-prompt.txt`](raft-majority-quorum-split-brain-podcast-prompt.txt) | [`raft-majority-quorum-split-brain-clean-writeup.md`](raft-majority-quorum-split-brain-clean-writeup.md) |
+| `two-phase-commit-blocking-limit` | `feedback_or_delay` | [`two-phase-commit-blocking-limit-notebooklm-source.md`](two-phase-commit-blocking-limit-notebooklm-source.md) | [`two-phase-commit-blocking-limit-podcast-prompt.txt`](two-phase-commit-blocking-limit-podcast-prompt.txt) | [`two-phase-commit-blocking-limit-clean-writeup.md`](two-phase-commit-blocking-limit-clean-writeup.md) |
