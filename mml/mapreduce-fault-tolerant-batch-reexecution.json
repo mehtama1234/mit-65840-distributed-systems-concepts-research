@@ -1,0 +1,93 @@
+{
+  "contract": "first_principles_mml_packet.v1",
+  "id": "course_concept:mit65840-mapreduce-reexecution",
+  "kind": "course_lecture",
+  "domain_id": "mit-65840-distributed-systems-concepts-research",
+  "title": "Why Pure Stateless Workers Turn Server Crashes Into Cheap Retries",
+  "question_and_purpose": "How can a thousand-machine batch job finish cleanly when several machines crash every hour?",
+  "prior_understanding": "unknown",
+  "everyday_words": [
+    "piece",
+    "clean",
+    "crash",
+    "redo",
+    "slow"
+  ],
+  "layer_1_plain_answer": "Break the giant job into small pieces where each worker reads fixed input and writes to a private temporary file. Only when a piece finishes cleanly does its file appear in the final folder. If a machine suffers a crash or runs too slow, another worker can safely redo that exact piece without corrupting the result.",
+  "why_ladder": {
+    "what_changed": "MapReduce decomposes huge batch jobs into deterministic, side-effect-free Map and Reduce tasks whose outputs are atomically renamed only upon completion.",
+    "why_it_helps": "Because workers hold no irreplaceable mutable state, a crashed or slow straggler worker can be re-executed on any healthy machine without corrupting final outputs.",
+    "why_that_matters": "Across thousands of commodity machines, hardware failures and slow stragglers happen every hour; manual recovery cannot scale.",
+    "fundamental_limit": "feedback_or_delay",
+    "simple_picture": "Handing out photocopied chapters of a book to fifty proofreaders who only submit finished sealed envelopes—if one proofreader gets sick, you hand a fresh copy of that chapter to someone else.",
+    "disproof_test": "If a Map function mutates an external shared database mid-task instead of producing pure deterministic output files, re-running a slow straggler corrupts the database with duplicate writes."
+  },
+  "familiar_situation": {
+    "example": "Assigning separate tax forms to accountants where each finished form is only filed once complete, so a sick day only means reassigning one unfinished folder.",
+    "what_analogy_does_not_preserve": "MapReduce also schedules a shuffle phase across the network between Map and Reduce, which becomes the dominant bottleneck when intermediate data is huge."
+  },
+  "concepts": [
+    {
+      "word": "piece",
+      "meaning": "An independent Map or Reduce task operating on a fixed input split."
+    },
+    {
+      "word": "clean",
+      "meaning": "Completing a full task and atomically renaming its private output file into the final folder."
+    },
+    {
+      "word": "crash",
+      "meaning": "A worker machine failing mid-task before committing its output."
+    },
+    {
+      "word": "redo",
+      "meaning": "Re-executing an unfinished or slow task on another healthy worker."
+    },
+    {
+      "word": "slow",
+      "meaning": "A straggler worker delaying job completion near the tail of the batch."
+    }
+  ],
+  "relationships": [
+    "Writing to private temporary files and committing via atomic rename prevents crashed partial outputs from leaking.",
+    "Pure deterministic tasks let the coordinator launch backup copies of slow stragglers without corrupting state.",
+    "External side effects inside tasks break safety under speculative re-execution by causing duplicate writes."
+  ],
+  "mechanism": [
+    "Partition input data into independent splits and assign Map/Reduce tasks to stateless workers.",
+    "Workers write outputs to private temporary files without mutating shared external state.",
+    "Coordinator atomically commits the first clean completion per task and re-executes crashed or straggling tasks."
+  ],
+  "boundary": "When tasks perform non-idempotent external side effects, speculative backup execution causes duplicate writes and corrupts downstream state.",
+  "precise_terms": [
+    {
+      "term": "Speculative execution (backup tasks)",
+      "plain_anchor": "running duplicate copies of slow tail tasks near job completion and accepting the first clean finish"
+    },
+    {
+      "term": "Atomic output commit",
+      "plain_anchor": "making a task's output visible via a single atomic rename so partial crashed outputs never leak"
+    }
+  ],
+  "evidence": {
+    "source": "raw-material/sources/mit-65840-schedule.html",
+    "inspection_scope": "selected_sections_read",
+    "what_proof_does_not_establish": "Covers batch fault tolerance from MIT 6.5840 Lecture 1; iterative in-memory workloads pay high disk-shuffle overhead under classic MapReduce.",
+    "source_sha256": "907861ca7e9d06d8c84051805a28308e391bb069684f166b0d74e07e48ac9e31"
+  },
+  "challenge": "Does killing or duplicating a slow MapReduce task discard work done by the other 99% of tasks? No: each completed task's output is already atomically committed.",
+  "transfer": {
+    "scenario": "A 500-GPU data-filtering job stalls at 99% complete for 40 minutes because one flaky machine is running 10x slower than the rest. How does speculative re-execution fix this safely?",
+    "question": "Why can you launch a backup worker for the last 1% without corrupting the dataset, and what coding mistake would break this?"
+  },
+  "rubric": {
+    "strong": "Uses speculative backup execution for the straggler and verifies tasks are deterministic/side-effect-free with atomic rename commit.",
+    "partial": "Suggests restarting the slow worker without mentioning determinism and atomic commit requirements.",
+    "misconception": "Thinks killing a slow worker always loses all work done by the other 499 machines."
+  },
+  "revision_data": {
+    "version": 1,
+    "review_status": "draft_awaiting_meaning_review",
+    "claims_allowed": false
+  }
+}

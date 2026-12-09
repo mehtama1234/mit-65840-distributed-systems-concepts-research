@@ -1,0 +1,93 @@
+{
+  "contract": "first_principles_mml_packet.v1",
+  "id": "course_concept:mit65840-sharding-skew",
+  "kind": "course_lecture",
+  "domain_id": "mit-65840-distributed-systems-concepts-research",
+  "title": "Why Splitting Keys Across Replicas Scales Throughput Until One Hot Key Bottlenecks",
+  "question_and_purpose": "How can a storage system handle ten times more traffic than one server can process, and when does adding more servers stop helping?",
+  "prior_understanding": "unknown",
+  "everyday_words": [
+    "lane",
+    "split",
+    "idle",
+    "wait",
+    "crowded"
+  ],
+  "layer_1_plain_answer": "One server lane hits a hard speed ceiling no matter how well you tune it. Splitting records by name across ten independent lanes lets ten groups work at once with no shared wait. However, if almost every customer asks for the exact same popular item, one crowded lane bottlenecks while nine lanes sit idle.",
+  "why_ladder": {
+    "what_changed": "Horizontal sharding partitions the keyspace into disjoint shards handled by independent consensus groups, with a configuration master coordinating live shard migrations.",
+    "why_it_helps": "Adding N independent shard groups multiplies aggregate storage and write throughput by N because disjoint keys never wait on each other's consensus log.",
+    "why_that_matters": "A single Raft group is strictly capped by one leader's CPU and network link; scaling beyond one machine requires partitioning state across parallel groups.",
+    "fundamental_limit": "waiting_or_movement",
+    "simple_picture": "Opening twenty grocery checkout lanes split alphabetically by last name—throughput jumps twentyfold until a busload of Smiths all pile into the S lane.",
+    "disproof_test": "If 80% of live traffic hits one single celebrity key, adding 100 more shards gives zero throughput gain because all 80% still serialize on that single shard's leader."
+  },
+  "familiar_situation": {
+    "example": "Splitting stadium entry gates by ticket section speeds up entry tenfold unless every fan tries to enter through Gate A.",
+    "what_analogy_does_not_preserve": "Stadium gates do not migrate sections mid-event, whereas sharded databases must move live key ranges across servers atomically without losing or duplicating writes."
+  },
+  "concepts": [
+    {
+      "word": "lane",
+      "meaning": "An independent replica group (shard) with its own consensus log and leader."
+    },
+    {
+      "word": "split",
+      "meaning": "Partitioning disjoint key ranges across separate shard groups."
+    },
+    {
+      "word": "idle",
+      "meaning": "Uncongested shards sitting nearly empty while one hot shard saturates."
+    },
+    {
+      "word": "wait",
+      "meaning": "Requests queuing behind a single shard leader's consensus log."
+    },
+    {
+      "word": "crowded",
+      "meaning": "Heavy traffic concentrated onto one popular key inside a single shard."
+    }
+  ],
+  "relationships": [
+    "Uniformly distributed keys scale aggregate throughput linearly with shard count N.",
+    "Single-key requests serialize on the owning shard's Raft leader.",
+    "Hot-key fraction p caps total cluster throughput at 1/p times one shard's capacity regardless of N."
+  ],
+  "mechanism": [
+    "Partition the keyspace into disjoint shards assigned to independent Raft replica groups.",
+    "Route each key's reads and writes directly to its owning shard group via a shard configuration.",
+    "Rebalance key ranges across shards when keys are uniform, or cache/split hot keys when skew concentrates on one key."
+  ],
+  "boundary": "When hot-key fraction p dominates traffic, adding more shards yields near-zero speedup; caching reads or splitting the hot key into sub-shards is required.",
+  "precise_terms": [
+    {
+      "term": "Horizontal sharding",
+      "plain_anchor": "partitioning disjoint key ranges across independent replica groups to scale throughput linearly"
+    },
+    {
+      "term": "Hot-key skew",
+      "plain_anchor": "traffic concentration on one key that serializes on a single shard leader regardless of cluster size"
+    }
+  ],
+  "evidence": {
+    "source": "raw-material/sources/mit-65840-schedule.html",
+    "inspection_scope": "selected_sections_read",
+    "what_proof_does_not_establish": "Covers key-range sharding from MIT 6.5840 Lab 5; cross-shard transactions reintroduce 2PC coordination overhead.",
+    "source_sha256": "907861ca7e9d06d8c84051805a28308e391bb069684f166b0d74e07e48ac9e31"
+  },
+  "challenge": "Will doubling the cluster from 64 to 128 shards cut hot-key latency in half? No: a single key always hashes to one shard, so all its writes still hit one leader.",
+  "transfer": {
+    "scenario": "A 64-shard key-value store sits at 5% average CPU, yet checkout latency spikes 20x during a flash sale on one single sneaker SKU. Why didn't 64 shards absorb the load?",
+    "question": "Why did adding shards fail to absorb the flash sale, and how do you fix a single hot inventory counter?"
+  },
+  "rubric": {
+    "strong": "Identifies single-shard hot-key serialization and recommends read caching or splitting the hot inventory counter into sub-shards.",
+    "partial": "Notes one shard is overloaded without proposing how to split or cache a single hot key.",
+    "misconception": "Assumes doubling the cluster to 128 shards will cut hot-key latency in half."
+  },
+  "revision_data": {
+    "version": 1,
+    "review_status": "draft_awaiting_meaning_review",
+    "claims_allowed": false
+  }
+}

@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-09T16:16:31+00:00",
-  "lab_count": 4,
+  "generated_at": "2026-12-09T16:31:56+00:00",
+  "lab_count": 6,
   "labs": [
     {
       "lab_id": "lab01_raft_majority_quorum_split_brain",
@@ -52,6 +52,80 @@
         "blocked_txns_replicated_coordinator": 0
       },
       "summary": "2PC eliminates partial commits (0 vs naive 1PC failures), while coordinator replication removes single-coordinator blocking."
+    },
+    {
+      "lab_id": "lab05_mapreduce_fault_tolerant_batch_reexecution",
+      "topic": "mapreduce-fault-tolerant-batch-reexecution",
+      "status": "passed",
+      "metrics": {
+        "no_backup_job_time": 10.0,
+        "speculative_backup_job_time": 2.2,
+        "tail_speedup_x": 4.55,
+        "boundary_sweep": [
+          {
+            "pure_atomic_commit": true,
+            "job_time": 2.2,
+            "duplicate_writes": 0,
+            "clean_result": true
+          },
+          {
+            "pure_atomic_commit": false,
+            "job_time": 2.2,
+            "duplicate_writes": 1,
+            "clean_result": false
+          }
+        ]
+      },
+      "verified_claim": "Speculative backup execution cuts 10x straggler job time from 10.0s to 2.2s cleanly when atomic; impure external side effects corrupt output with duplicate writes."
+    },
+    {
+      "lab_id": "lab06_sharding_and_hot_key_skew",
+      "topic": "sharding-and-hot-key-skew",
+      "status": "passed",
+      "metrics": {
+        "uniform_64_shards_rps": 64000.0,
+        "skew_80pct_64_shards_rps": 1245.1,
+        "scaling_collapse_hot_fraction": 0.25,
+        "sweep": [
+          {
+            "hot_key_fraction": 0.0,
+            "rps_64_shards": 64000.0,
+            "rps_128_shards": 128000.0,
+            "doubling_gain_x": 2.0
+          },
+          {
+            "hot_key_fraction": 0.01,
+            "rps_64_shards": 39263.8,
+            "rps_128_shards": 56387.7,
+            "doubling_gain_x": 1.436
+          },
+          {
+            "hot_key_fraction": 0.05,
+            "rps_64_shards": 15421.7,
+            "rps_128_shards": 17415.0,
+            "doubling_gain_x": 1.129
+          },
+          {
+            "hot_key_fraction": 0.25,
+            "rps_64_shards": 3820.9,
+            "rps_128_shards": 3908.4,
+            "doubling_gain_x": 1.023
+          },
+          {
+            "hot_key_fraction": 0.5,
+            "rps_64_shards": 1969.2,
+            "rps_128_shards": 1984.5,
+            "doubling_gain_x": 1.008
+          },
+          {
+            "hot_key_fraction": 0.8,
+            "rps_64_shards": 1245.1,
+            "rps_128_shards": 1247.6,
+            "doubling_gain_x": 1.002
+          }
+        ]
+      },
+      "verified_claim": "Uniform keys scale linearly to 64000 RPS on 64 shards, but at hot-key fraction p>=0.25, doubling to 128 shards yields <1.05x gain because one shard leader serializes traffic."
     }
   ]
 }
