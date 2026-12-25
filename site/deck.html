@@ -1,0 +1,411 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Six Mechanisms Explain Why Distributed Systems Stay Correct Under Failure and Delay — Deck</title>
+<style>
+  @font-face { font-family: 'Fraunces'; font-style: normal; font-weight: 400; font-display: swap; src: url('guide/fonts/fraunces-latin-400-normal.woff2') format('woff2'); }
+  @font-face { font-family: 'Fraunces'; font-style: italic; font-weight: 400; font-display: swap; src: url('guide/fonts/fraunces-latin-400-italic.woff2') format('woff2'); }
+  @font-face { font-family: 'Inter Tight'; font-style: normal; font-weight: 400; font-display: swap; src: url('guide/fonts/inter-tight-latin-400-normal.woff2') format('woff2'); }
+  @font-face { font-family: 'Inter Tight'; font-style: normal; font-weight: 500 600; font-display: swap; src: url('guide/fonts/inter-tight-latin-500-normal.woff2') format('woff2'); }
+  @font-face { font-family: 'JetBrains Mono'; font-style: normal; font-weight: 400; font-display: swap; src: url('guide/fonts/jetbrains-mono-latin-400-normal.woff2') format('woff2'); }
+  @font-face { font-family: 'JetBrains Mono'; font-style: normal; font-weight: 500 600; font-display: swap; src: url('guide/fonts/jetbrains-mono-latin-500-normal.woff2') format('woff2'); }
+
+  :root {
+    --bg: #f4ede1; --surface: #fbf8f2; --surface-alt: #ece4d5; --line: #dccfba;
+    --ink: #211a16; --muted: #54493f; --line-strong: #8f7d69; --espresso: #3a2e26;
+    --sand: #e3b98f; --accent: #9b4019; --rust: #9b4019; --teal: #8f7d69;
+    --accent-soft: rgba(155, 64, 25, 0.10); --teal-soft: rgba(143, 125, 105, 0.10);
+    --font-display: 'Fraunces', Georgia, serif; --font-body: 'Inter Tight', system-ui, sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+  }
+  h1 em, h2 em { font-style: italic; color: #9b4019; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; background: var(--bg); color: var(--ink); font-family: var(--font-body); height: 100%; }
+  .deck-chrome { position: fixed; top: 0; left: 0; right: 0; height: 52px; background: var(--surface-alt); border-bottom: 1.5px solid var(--line-strong); display: flex; align-items: center; justify-content: space-between; padding: 0 20px; z-index: 40; gap: 12px; }
+  .chrome-left { display: flex; align-items: center; gap: 14px; min-width: 0; }
+  .chrome-brand { font: 700 0.95rem/1.1 var(--font-display); color: var(--espresso); white-space: nowrap; }
+  .chrome-links { display: flex; gap: 8px; flex-wrap: wrap; }
+  .chrome-links a { font: 600 12px/1 var(--font-body); color: var(--muted); text-decoration: none; padding: 5px 9px; border-radius: 6px; border: 1px solid var(--line); background: var(--surface); }
+  .chrome-links a:hover { color: var(--accent); border-color: var(--accent); }
+  .chrome-controls { display: flex; align-items: center; gap: 8px; }
+  .btn { border: 1.5px solid var(--line-strong); background: var(--surface); color: var(--espresso); font: 600 12px/1 var(--font-body); padding: 7px 11px; border-radius: 7px; cursor: pointer; }
+  .btn:hover { border-color: var(--accent); color: var(--accent); }
+  .btn.active { background: var(--espresso); color: var(--bg); border-color: var(--espresso); }
+  .slide-counter { font: 600 12px/1 var(--font-mono); color: var(--espresso); padding: 0 6px; min-width: 68px; text-align: center; }
+  .progress-track { position: fixed; top: 52px; left: 0; right: 0; height: 3px; background: var(--line); z-index: 40; }
+  .progress-fill { height: 100%; background: var(--accent); width: 12.5%; transition: width 180ms ease; }
+  .stage { padding: 68px 24px 24px; min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+  .slide { display: none; width: 100%; max-width: 1200px; min-height: 600px; background: var(--surface); border: 1.5px solid var(--line-strong); border-top: 5px solid var(--accent); border-radius: 12px; padding: 28px 34px 24px; box-shadow: 0 10px 30px rgba(33, 26, 22, 0.06); flex-direction: column; justify-content: space-between; gap: 16px; }
+  .slide.active { display: flex; }
+  .slide-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; border-bottom: 1px solid var(--line); padding-bottom: 12px; }
+  .eyebrow { font: 700 11px/1.2 var(--font-mono); text-transform: uppercase; letter-spacing: 0.08em; color: var(--rust); margin: 0 0 5px; }
+  .slide h1, .slide h2 { margin: 0; font-family: var(--font-display); color: var(--espresso); line-height: 1.18; }
+  .slide h1 { font-size: clamp(1.75rem, 2.8vw, 2.35rem); }
+  .slide h2 { font-size: clamp(1.35rem, 2.1vw, 1.75rem); }
+  .dek { margin: 6px 0 0; color: var(--muted); font-size: 0.96rem; line-height: 1.45; max-width: 78ch; }
+  .limit-pill { font: 700 11px/1 var(--font-mono); text-transform: uppercase; padding: 6px 10px; border-radius: 999px; border: 1.5px solid var(--teal); background: var(--teal-soft); color: var(--espresso); white-space: nowrap; }
+  .limit-pill--copper { border-color: var(--rust); background: var(--accent-soft); color: var(--rust); }
+  .grid-2-eq { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; align-items: stretch; flex: 1; }
+  .card { background: var(--bg); border: 1px solid var(--line); border-radius: 9px; padding: 14px 16px; }
+  .card--accent { border-left: 4px solid var(--accent); }
+  .card--teal { border-left: 4px solid var(--teal); }
+  .card h3 { margin: 0 0 6px; font: 700 0.96rem/1.25 var(--font-display); color: var(--espresso); }
+  .card p, .card li { margin: 0; font-size: 0.9rem; line-height: 1.5; color: var(--ink); }
+  .card ul { margin: 6px 0 0; padding-left: 18px; }
+  .card li + li { margin-top: 4px; }
+  .kpi-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(145px, 1fr)); gap: 10px; margin-top: 12px; }
+  .kpi { background: var(--surface-alt); border: 1px solid var(--line-strong); border-radius: 8px; padding: 10px 12px; }
+  .kpi span { display: block; font: 600 10.5px/1.2 var(--font-mono); text-transform: uppercase; color: var(--muted); }
+  .kpi strong { display: block; margin-top: 4px; font: 700 1.18rem/1.15 var(--font-mono); color: var(--espresso); }
+  .kpi strong.copper { color: var(--rust); }
+  .visual-box { background: var(--surface-alt); border: 1.5px solid var(--line-strong); border-radius: 10px; padding: 12px; display: flex; flex-direction: column; justify-content: center; }
+  .visual-box svg { width: 100%; height: auto; display: block; background: #fbf8f2; border: 1px solid var(--line); border-radius: 6px; }
+  .slide-foot { display: flex; justify-content: space-between; align-items: center; border-top: 1px solid var(--line); padding-top: 10px; font: 500 11.5px/1.2 var(--font-mono); color: var(--muted); }
+  .overview-overlay { display: none; position: fixed; inset: 55px 0 0 0; background: rgba(244, 237, 225, 0.97); z-index: 35; padding: 24px; overflow-y: auto; }
+  .overview-overlay.open { display: block; }
+  .overview-grid { max-width: 1240px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 14px; }
+  .ov-card { background: var(--surface); border: 1.5px solid var(--line-strong); border-radius: 9px; padding: 12px 14px; cursor: pointer; text-align: left; }
+  .ov-card:hover, .ov-card.current { border-color: var(--accent); }
+  .ov-card small { font: 700 10.5px/1 var(--font-mono); color: var(--rust); text-transform: uppercase; }
+  .ov-card h4 { margin: 5px 0 4px; font: 700 0.95rem/1.25 var(--font-display); color: var(--espresso); }
+  .ov-card p { margin: 0; font-size: 0.8rem; color: var(--muted); }
+  .notes-drawer { display: none; position: fixed; left: 20px; right: 20px; bottom: 14px; max-width: 1200px; margin: 0 auto; background: var(--espresso); color: var(--bg); border-radius: 10px; padding: 14px 18px; z-index: 45; }
+  .notes-drawer.open { display: block; }
+  .notes-drawer header { display: flex; justify-content: space-between; align-items: center; font: 700 11px/1 var(--font-mono); text-transform: uppercase; color: #f4ede1; margin-bottom: 6px; }
+  .notes-drawer p { margin: 0; font-size: 0.9rem; line-height: 1.5; }
+  @media (max-width: 900px) { .grid-2-eq { grid-template-columns: 1fr; } .slide { padding: 18px; min-height: auto; } }
+  @media print {
+    @page { size: landscape; margin: 0.4in; }
+    * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    html, body { background: #fbf8f2; height: auto; }
+    .deck-chrome, .progress-track, .overview-overlay, .notes-drawer { display: none !important; }
+    .stage { padding: 0; display: block; min-height: 0; }
+    .slide { display: flex !important; box-shadow: none; border: 1.5px solid #8f7d69; min-height: 6.7in; max-width: none; margin: 0; break-inside: avoid; page-break-after: always; }
+    .slide:last-child { page-break-after: auto; }
+  }
+</style>
+</head>
+<body>
+<header class="deck-chrome">
+  <div class="chrome-left">
+    <span class="chrome-brand">Conference Deck &middot; MIT 6.5840 Distributed Systems</span>
+    <nav class="chrome-links" aria-label="Course pages">
+      <a href="index.html">Portal</a>
+      <a href="learn.html">Workbench</a>
+      <a href="whitepaper.html">Whitepaper</a>
+    </nav>
+  </div>
+  <div class="chrome-controls">
+    <button type="button" class="btn" id="btn-prev">&larr; Prev</button>
+    <span class="slide-counter" id="slide-counter">1 / 8</span>
+    <button type="button" class="btn" id="btn-next">Next &rarr;</button>
+    <button type="button" class="btn" id="btn-grid">Map (G)</button>
+    <button type="button" class="btn" id="btn-notes">Notes (N)</button>
+    <button type="button" class="btn" onclick="window.print()">Print / Save PDF</button>
+  </div>
+</header>
+<div class="progress-track"><div class="progress-fill" id="progress-fill"></div></div>
+
+<main class="stage">
+  <section class="slide active" data-title="Three Limits Govern Every Distributed Design" data-notes="Why distributed clusters fail or stall in predictable ways when messages drop, clocks drift, coordinators crash, or one key draws heavy traffic.">
+    <div class="slide-head">
+      <div>
+        <p class="eyebrow">MIT 6.5840 &middot; Distributed Systems</p>
+        <h1>Six Mechanisms Explain Why <em>Distributed Systems</em> Stay Correct Under Failure and Delay</h1>
+        <p class="dek">Why do distributed clusters fail or stall in predictable ways when messages drop, clocks drift, coordinators crash, or one key draws heavy traffic?</p>
+      </div>
+      <span class="limit-pill limit-pill--copper">3 Physical Limits</span>
+    </div>
+    <div class="grid-2-eq">
+      <div class="card card--accent">
+        <h3>Three Limits Govern Every Distributed Design</h3>
+        <ul>
+          <li><strong>Missing Information (<code>information</code>):</strong> Network silence never tells a node whether a peer crashed or is still running elsewhere.</li>
+          <li><strong>Travel and Queue Time (<code>waiting_or_movement</code>):</strong> Signal speed across regions and single-leader queues cap freshness and throughput.</li>
+          <li><strong>Delayed Feedback (<code>feedback_or_delay</code>):</strong> Waiting for a coordinator decision or a slow worker stalls progress unless attempts are isolated.</li>
+        </ul>
+      </div>
+      <div class="visual-box">
+        <svg viewBox="0 0 500 240" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="2.5D isometric cluster quorum">
+          <polygon points="250,35 455,135 250,235 45,135" fill="#ece4d5" stroke="#dccfba"/>
+          <polygon points="90,145 140,170 140,115 90,90" fill="#ebe3d6" stroke="#9b4019" stroke-width="1.8"/>
+          <polygon points="140,170 180,150 180,95 140,115" fill="#ddd3c4" stroke="#9b4019" stroke-width="1.8"/>
+          <polygon points="130,70 180,95 140,115 90,90" fill="#e3b98f" stroke="#9b4019" stroke-width="1.8"/>
+          <polygon points="290,145 340,170 340,125 290,100" fill="#ebe3d6" stroke="#211a16" stroke-width="1.6"/>
+          <polygon points="340,170 380,150 380,105 340,125" fill="#ddd3c4" stroke="#211a16" stroke-width="1.6"/>
+          <polygon points="330,80 380,105 340,125 290,100" fill="#fbf8f2" stroke="#211a16" stroke-width="1.6"/>
+          <line x1="235" y1="75" x2="235" y2="185" stroke="#9b4019" stroke-width="2" stroke-dasharray="5,4"/>
+          <text x="140" y="198" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" fill="#9b4019" font-weight="700">Majority Active</text>
+          <text x="335" y="198" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" fill="#54493f">Minority Paused</text>
+        </svg>
+      </div>
+    </div>
+    <div class="slide-foot"><span>Source: <code>docs/DECK.md</code></span><span>1 / 8</span></div>
+  </section>
+
+  <section class="slide" data-title="Strict Majority Quorums Stop Split-Brain" data-notes="Lab 01: 15 partitions checked (N=5): 0 split-brain cases with majority quorum vs 10 with 2-of-5.">
+    <div class="slide-head">
+      <div>
+        <p class="eyebrow">Consensus Safety &middot; Lab 01</p>
+        <h2>Strict Majority Quorums Stop Split-Brain</h2>
+        <p class="dek">Raft requires <code>&gt; N/2</code> votes to elect a leader or commit a log entry, so any two majorities share at least one node.</p>
+      </div>
+      <span class="limit-pill">information</span>
+    </div>
+    <div class="grid-2-eq">
+      <div class="card card--accent">
+        <h3>Partition Exhaustive Check (N=5 &amp; N=4)</h3>
+        <div class="kpi-row">
+          <div class="kpi"><span>Majority Quorum (N=5)</span><strong>0 / 15 split-brain</strong></div>
+          <div class="kpi"><span>2-of-5 Quorum</span><strong class="copper">10 / 15 split-brain</strong></div>
+          <div class="kpi"><span>N=4 (2-vs-2 Split)</span><strong>0 active sides</strong></div>
+        </div>
+        <p style="margin-top:12px;">Assumes crash-stop faults (<code>2f + 1</code>) and log-up-to-date checks; malicious nodes need <code>3f + 1</code>.</p>
+      </div>
+      <div class="visual-box">
+        <svg viewBox="0 0 500 220" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Split-brain partition comparison">
+          <text x="30" y="55" font-family="Inter Tight, sans-serif" font-size="12" font-weight="600" fill="#9b4019">2-of-5 Quorum (15 Partitions)</text>
+          <rect x="30" y="65" width="300" height="24" rx="3" fill="#9b4019"/><text x="338" y="82" font-family="JetBrains Mono, monospace" font-size="11" fill="#9b4019" font-weight="700">10 split-brain</text>
+          <text x="30" y="135" font-family="Inter Tight, sans-serif" font-size="12" font-weight="600" fill="#3a2e26">Strict Majority (&gt; N/2)</text>
+          <rect x="30" y="145" width="6" height="24" rx="2" fill="#3a2e26"/><text x="48" y="162" font-family="JetBrains Mono, monospace" font-size="11" fill="#3a2e26" font-weight="700">0 split-brain</text>
+        </svg>
+      </div>
+    </div>
+    <div class="slide-foot"><span>Lab 01 &middot; Raft Quorum</span><span>2 / 8</span></div>
+  </section>
+
+  <section class="slide" data-title="Sequence Tables Make Retries Exact-Once" data-notes="Lab 02: 200 expected operations with 124 retries. Naive reaches 259; deduplication holds at 200 with 59 cache hits.">
+    <div class="slide-head">
+      <div>
+        <p class="eyebrow">Idempotent RPC &middot; Lab 02</p>
+        <h2>Sequence Tables Make Retries Exact-Once</h2>
+        <p class="dek">Clients tag each write with <code>(client_id, seq_num)</code>; the server stores applied sequence numbers and saved replies.</p>
+      </div>
+      <span class="limit-pill">information</span>
+    </div>
+    <div class="grid-2-eq">
+      <div class="card card--teal">
+        <h3>200 Expected Ops + 124 Retries</h3>
+        <div class="kpi-row">
+          <div class="kpi"><span>Naive Retries</span><strong class="copper">259 applied</strong></div>
+          <div class="kpi"><span>Server Deduplication</span><strong>200 exact (59 hits)</strong></div>
+        </div>
+        <p style="margin-top:12px;">Server table loss on reboot breaks safety; one advancing sequence number per session allows bounded cleanup.</p>
+      </div>
+      <div class="visual-box">
+        <svg viewBox="0 0 500 220" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Naive vs deduplicated RPC state">
+          <text x="30" y="55" font-family="Inter Tight, sans-serif" font-size="12" font-weight="600" fill="#9b4019">Naive Retries</text>
+          <rect x="30" y="65" width="350" height="24" rx="3" fill="#9b4019"/><text x="388" y="82" font-family="JetBrains Mono, monospace" font-size="11" fill="#9b4019" font-weight="700">259</text>
+          <text x="30" y="135" font-family="Inter Tight, sans-serif" font-size="12" font-weight="600" fill="#3a2e26">Sequence Table + Saved Reply</text>
+          <rect x="30" y="145" width="270" height="24" rx="3" fill="#3a2e26"/><text x="308" y="162" font-family="JetBrains Mono, monospace" font-size="11" fill="#3a2e26" font-weight="700">200 exact</text>
+        </svg>
+      </div>
+    </div>
+    <div class="slide-foot"><span>Lab 02 &middot; Duplicate Detection</span><span>3 / 8</span></div>
+  </section>
+
+  <section class="slide" data-title="Fresh Global Reads Must Pay Network Travel Time" data-notes="Lab 03: 500 cross-region reads: local 0.5 ms -> 321 stale; linearizable 70.0 ms -> 0 stale.">
+    <div class="slide-head">
+      <div>
+        <p class="eyebrow">Linearizability &middot; Lab 03</p>
+        <h2>Fresh Global Reads Must Pay Network Travel Time</h2>
+        <p class="dek">Linearizable reads check a leader, quorum, or bounded-clock lease; local reads skip that wait and risk old state.</p>
+      </div>
+      <span class="limit-pill limit-pill--copper">waiting_or_movement</span>
+    </div>
+    <div class="grid-2-eq">
+      <div class="card card--accent">
+        <h3>500 Cross-Region Reads</h3>
+        <div class="kpi-row">
+          <div class="kpi"><span>Local Replica (0.5 ms)</span><strong class="copper">321 stale reads</strong></div>
+          <div class="kpi"><span>Linearizable (70.0 ms)</span><strong>0 stale reads</strong></div>
+        </div>
+        <p style="margin-top:12px;">Immutable data needs zero coordination; leader leases rely on bounded clock drift.</p>
+      </div>
+      <div class="visual-box">
+        <svg viewBox="0 0 500 220" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Stale reads comparison">
+          <text x="30" y="55" font-family="Inter Tight, sans-serif" font-size="12" font-weight="600" fill="#9b4019">Uncoordinated Local (0.5 ms)</text>
+          <rect x="30" y="65" width="320" height="24" rx="3" fill="#9b4019"/><text x="358" y="82" font-family="JetBrains Mono, monospace" font-size="11" fill="#9b4019" font-weight="700">321 stale</text>
+          <text x="30" y="135" font-family="Inter Tight, sans-serif" font-size="12" font-weight="600" fill="#3a2e26">Linearizable Quorum / Lease (70.0 ms)</text>
+          <rect x="30" y="145" width="6" height="24" rx="2" fill="#3a2e26"/><text x="48" y="162" font-family="JetBrains Mono, monospace" font-size="11" fill="#3a2e26" font-weight="700">0 stale</text>
+        </svg>
+      </div>
+    </div>
+    <div class="slide-foot"><span>Lab 03 &middot; Linearizability</span><span>4 / 8</span></div>
+  </section>
+
+  <section class="slide" data-title="Two-Phase Commit Trades Availability for Atomicity" data-notes="Lab 04: 100 txns: 1PC has 23 partial commits; 2PC has 0. Single-coordinator crash blocks 6 txns; replicated coordinator blocks 0.">
+    <div class="slide-head">
+      <div>
+        <p class="eyebrow">Distributed Transactions &middot; Lab 04</p>
+        <h2>Two-Phase Commit Trades Availability for Atomicity</h2>
+        <p class="dek">Phase 1 durably locks and votes YES/NO; Phase 2 commits only if all shards voted YES.</p>
+      </div>
+      <span class="limit-pill">feedback_or_delay</span>
+    </div>
+    <div class="grid-2-eq">
+      <div class="card card--accent">
+        <h3>100 Multi-Shard Transactions</h3>
+        <ul>
+          <li><strong>One-Phase Writes:</strong> Suffer <code>23</code> partial commits.</li>
+          <li><strong>Two-Phase Commit:</strong> Suffers <code>0</code> partial commits.</li>
+          <li><strong>Coordinator Crash:</strong> Single coordinator leaves <code>6</code> transactions blocked; Raft-replicated coordinator leaves <code>0</code> blocked.</li>
+        </ul>
+      </div>
+      <div class="visual-box">
+        <svg viewBox="0 0 500 220" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="1PC vs 2PC partial commits and blocking">
+          <text x="30" y="55" font-family="Inter Tight, sans-serif" font-size="12" font-weight="600" fill="#9b4019">Naive 1-Phase Partial Commits</text>
+          <rect x="30" y="65" width="230" height="24" rx="3" fill="#9b4019"/><text x="268" y="82" font-family="JetBrains Mono, monospace" font-size="11" fill="#9b4019" font-weight="700">23 / 100</text>
+          <text x="30" y="135" font-family="Inter Tight, sans-serif" font-size="12" font-weight="600" fill="#3a2e26">2PC + Raft Coordinator</text>
+          <rect x="30" y="145" width="6" height="24" rx="2" fill="#3a2e26"/><text x="48" y="162" font-family="JetBrains Mono, monospace" font-size="11" fill="#3a2e26" font-weight="700">0 partial, 0 blocked</text>
+        </svg>
+      </div>
+    </div>
+    <div class="slide-foot"><span>Lab 04 &middot; Two-Phase Commit</span><span>5 / 8</span></div>
+  </section>
+
+  <section class="slide" data-title="Atomic Renames Make Straggler Re-Execution Safe" data-notes="Lab 05: Backup re-execution cuts job time 10.0s -> 2.2s (4.55x) with 0 duplicate writes.">
+    <div class="slide-head">
+      <div>
+        <p class="eyebrow">Batch Recovery &middot; Lab 05</p>
+        <h2>Atomic Renames Make Straggler Re-Execution Safe</h2>
+        <p class="dek">Deterministic tasks read immutable splits, write private temp files, and publish via atomic rename.</p>
+      </div>
+      <span class="limit-pill">feedback_or_delay</span>
+    </div>
+    <div class="grid-2-eq">
+      <div class="card card--teal">
+        <h3>Straggler Mitigation Without Corruption</h3>
+        <div class="kpi-row">
+          <div class="kpi"><span>Without Backup</span><strong class="copper">10.0 s</strong></div>
+          <div class="kpi"><span>Backup Re-Execution</span><strong>2.2 s (4.55x)</strong></div>
+          <div class="kpi"><span>Pure Duplicate Writes</span><strong>0</strong></div>
+        </div>
+        <p style="margin-top:12px;">Impure external side effects fail cleanliness with <code>1</code> duplicate write.</p>
+      </div>
+      <div class="visual-box">
+        <svg viewBox="0 0 500 220" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Straggler speedup bars">
+          <text x="30" y="55" font-family="Inter Tight, sans-serif" font-size="12" font-weight="600" fill="#9b4019">Waiting on Straggler</text>
+          <rect x="30" y="65" width="350" height="24" rx="3" fill="#9b4019"/><text x="388" y="82" font-family="JetBrains Mono, monospace" font-size="11" fill="#9b4019" font-weight="700">10.0 s</text>
+          <text x="30" y="135" font-family="Inter Tight, sans-serif" font-size="12" font-weight="600" fill="#3a2e26">Backup Task + Atomic Rename (4.55x)</text>
+          <rect x="30" y="145" width="77" height="24" rx="3" fill="#3a2e26"/><text x="115" y="162" font-family="JetBrains Mono, monospace" font-size="11" fill="#3a2e26" font-weight="700">2.2 s (0 dupes)</text>
+        </svg>
+      </div>
+    </div>
+    <div class="slide-foot"><span>Lab 05 &middot; MapReduce</span><span>6 / 8</span></div>
+  </section>
+
+  <section class="slide" data-title="Hot-Key Skew Caps Horizontal Sharding" data-notes="Lab 06: Uniform 64 -> 128 shards = 2.0x; p=0.25 = 1.023x; p=0.80 = 1.002x.">
+    <div class="slide-head">
+      <div>
+        <p class="eyebrow">Sharding Limits &middot; Lab 06</p>
+        <h2>Hot-Key Skew Caps Horizontal Sharding</h2>
+        <p class="dek">Disjoint shards with independent Raft groups scale linearly until one hot key serializes fraction <code>p</code> of traffic through one leader.</p>
+      </div>
+      <span class="limit-pill limit-pill--copper">waiting_or_movement</span>
+    </div>
+    <div class="grid-2-eq">
+      <div class="card card--accent">
+        <h3>Doubling 64 &rarr; 128 Shards</h3>
+        <ul>
+          <li><strong>Uniform (<code>p = 0.0</code>):</strong> <code>64,000.0 &rarr; 128,000.0</code> RPS (<strong><code>2.0x</code></strong>).</li>
+          <li><strong>Skewed (<code>p = 0.25</code>):</strong> <code>3,820.9 &rarr; 3,908.4</code> RPS (<strong><code>1.023x</code></strong>).</li>
+          <li><strong>Heavy Skew (<code>p = 0.80</code>):</strong> <code>1,245.1 &rarr; 1,247.6</code> RPS (<strong><code>1.002x</code></strong>).</li>
+        </ul>
+      </div>
+      <div class="visual-box">
+        <svg viewBox="0 0 500 220" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Sharding scaling collapse">
+          <text x="30" y="45" font-family="Inter Tight, sans-serif" font-size="12" font-weight="600" fill="#3a2e26">p = 0.0 (Uniform)</text>
+          <rect x="30" y="53" width="340" height="22" rx="3" fill="#3a2e26"/><text x="378" y="69" font-family="JetBrains Mono, monospace" font-size="11" fill="#3a2e26" font-weight="700">2.000x</text>
+          <text x="30" y="105" font-family="Inter Tight, sans-serif" font-size="12" font-weight="600" fill="#9b4019">p = 0.25 (Hot Key)</text>
+          <rect x="30" y="113" width="174" height="22" rx="3" fill="#9b4019"/><text x="212" y="129" font-family="JetBrains Mono, monospace" font-size="11" fill="#9b4019" font-weight="700">1.023x</text>
+          <text x="30" y="165" font-family="Inter Tight, sans-serif" font-size="12" font-weight="600" fill="#9b4019">p = 0.80 (Extreme Skew)</text>
+          <rect x="30" y="173" width="170" height="22" rx="3" fill="#9b4019"/><text x="208" y="189" font-family="JetBrains Mono, monospace" font-size="11" fill="#9b4019" font-weight="700">1.002x</text>
+        </svg>
+      </div>
+    </div>
+    <div class="slide-foot"><span>Lab 06 &middot; Sharding &amp; Skew</span><span>7 / 8</span></div>
+  </section>
+
+  <section class="slide" data-title="Every Distributed Guarantee Maps to One of Three Physical Limits" data-notes="Closing synthesis and review gate.">
+    <div class="slide-head">
+      <div>
+        <p class="eyebrow">Synthesis &middot; Design Boundaries</p>
+        <h2>Every Distributed Guarantee Maps to <em>One of Three Physical Limits</em></h2>
+        <p class="dek">Respect majority overlap, sequence tables, travel latency, coordinator replication, pure atomic outputs, and hot-key splitting.</p>
+      </div>
+      <span class="limit-pill limit-pill--copper">Review Gate</span>
+    </div>
+    <div class="card card--accent">
+      <h3>Six Verified Boundaries</h3>
+      <ul>
+        <li><strong><code>information</code>:</strong> Majority quorums (<code>0</code> split-brain) and sequence tables (<code>200</code> exact state).</li>
+        <li><strong><code>waiting_or_movement</code>:</strong> Linearizable reads (<code>70.0 ms</code>, <code>0</code> stale) and hot-key ceiling (<code>1.023x</code> at <code>p=0.25</code>).</li>
+        <li><strong><code>feedback_or_delay</code>:</strong> Replicated 2PC coordinators (<code>0</code> blocked) and pure atomic renames (<code>4.55x</code> speedup).</li>
+      </ul>
+    </div>
+    <div class="slide-foot">
+      <span>Gate: <code>draft_awaiting_meaning_review</code> (<code>claims_allowed: false</code>)</span>
+      <span>8 / 8</span>
+    </div>
+  </section>
+</main>
+
+<div class="overview-overlay" id="overview-overlay"><div class="overview-grid" id="overview-grid"></div></div>
+<aside class="notes-drawer" id="notes-drawer"><header><span id="notes-title">Speaker Notes</span><button type="button" class="btn" id="btn-close-notes" style="padding:4px 8px;">Close (N)</button></header><p id="notes-body"></p></aside>
+<script>
+(() => {
+  const slides = Array.from(document.querySelectorAll('.slide'));
+  const total = slides.length; let current = 0;
+  const counterEl = document.getElementById('slide-counter'), fillEl = document.getElementById('progress-fill');
+  const overviewOverlay = document.getElementById('overview-overlay'), overviewGrid = document.getElementById('overview-grid');
+  const notesDrawer = document.getElementById('notes-drawer'), notesTitle = document.getElementById('notes-title'), notesBody = document.getElementById('notes-body');
+  const btnGrid = document.getElementById('btn-grid'), btnNotes = document.getElementById('btn-notes');
+  function buildOverview() {
+    overviewGrid.innerHTML = '';
+    slides.forEach((s, idx) => {
+      const card = document.createElement('button'); card.type = 'button';
+      card.className = 'ov-card' + (idx === current ? ' current' : '');
+      const eyebrow = s.querySelector('.eyebrow')?.textContent || `Card ${idx + 1}`;
+      const title = s.dataset.title || `Card ${idx + 1}`;
+      const dek = s.querySelector('.dek')?.textContent || '';
+      card.innerHTML = `<small>${String(idx + 1).padStart(2, '0')} &middot; ${eyebrow.split('·')[0]}</small><h4>${title}</h4><p>${dek.slice(0, 95)}${dek.length > 95 ? '...' : ''}</p>`;
+      card.addEventListener('click', () => { goTo(idx); toggleGrid(false); });
+      overviewGrid.appendChild(card);
+    });
+  }
+  function goTo(index) {
+    current = Math.max(0, Math.min(total - 1, index));
+    slides.forEach((s, i) => s.classList.toggle('active', i === current));
+    counterEl.textContent = `${current + 1} / ${total}`;
+    fillEl.style.width = `${((current + 1) / total) * 100}%`;
+    notesTitle.textContent = `Speaker Notes · ${current + 1} / ${total} (${slides[current].dataset.title || ''})`;
+    notesBody.textContent = slides[current].dataset.notes || '';
+    history.replaceState(null, '', `#slide-${current + 1}`);
+    if (overviewOverlay.classList.contains('open')) buildOverview();
+  }
+  function toggleGrid(force) { const open = typeof force === 'boolean' ? force : !overviewOverlay.classList.contains('open'); overviewOverlay.classList.toggle('open', open); btnGrid.classList.toggle('active', open); if (open) buildOverview(); }
+  function toggleNotes(force) { const open = typeof force === 'boolean' ? force : !notesDrawer.classList.contains('open'); notesDrawer.classList.toggle('open', open); btnNotes.classList.toggle('active', open); }
+  document.getElementById('btn-prev').addEventListener('click', () => goTo(current - 1));
+  document.getElementById('btn-next').addEventListener('click', () => goTo(current + 1));
+  btnGrid.addEventListener('click', () => toggleGrid());
+  btnNotes.addEventListener('click', () => toggleNotes());
+  document.getElementById('btn-close-notes').addEventListener('click', () => toggleNotes(false));
+  document.addEventListener('keydown', (e) => {
+    if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') return;
+    if (e.key === 'ArrowRight' || e.key === ' ') { e.preventDefault(); goTo(current + 1); }
+    else if (e.key === 'ArrowLeft') { e.preventDefault(); goTo(current - 1); }
+    else if (e.key === 'Home') goTo(0);
+    else if (e.key === 'End') goTo(total - 1);
+    else if (e.key === 'g' || e.key === 'G') toggleGrid();
+    else if (e.key === 'n' || e.key === 'N') toggleNotes();
+    else if (e.key === 'Escape') { toggleGrid(false); toggleNotes(false); }
+  });
+  const m = window.location.hash.match(/^#slide-(\d+)$/);
+  if (m) { const i = parseInt(m[1], 10) - 1; if (!Number.isNaN(i)) goTo(i); } else goTo(0);
+})();
+</script>
+</body>
+</html>
