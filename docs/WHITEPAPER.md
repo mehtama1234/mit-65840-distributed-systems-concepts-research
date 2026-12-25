@@ -7,7 +7,7 @@
 
 **Why do distributed systems keep running into the same hard ceilings—silence on the wire, travel time across regions, and waiting on a single decision-maker—no matter how many machines we add?**
 
-## Executive Synthesis
+## Three Physical Ceilings Behind Every Cluster Failure
 Across MIT 6.5840 (*Distributed Systems Engineering*), six core mechanisms govern how clusters survive crashes, preserve exact state, serve fresh reads, commit across shards, recover batch jobs, and scale storage. Every mechanism resolves a specific physical or logical constraint—**missing information**, **signal travel and waiting time**, or **delayed coordinator feedback**—and every mechanism stops working when its boundary condition is violated.
 
 | Concept | Fundamental Limit | Core Mechanism | Verified Lab Outcome (`data/exports/lab-verification-results.json`) |

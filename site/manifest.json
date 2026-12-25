@@ -1,14 +1,21 @@
 {
   "files": {
-    "earlier-index.html": "a81d5ba08fc2853ecf8f29b772e7b8103593e00651265625c7944a1f3954db20",
-    "earlier-sources.html": "55832ee4d17cf3331292aa9f55ac066e5131204cea9ca1129e59042bb43c0518",
-    "experiments.html": "cc7d77584c8c9498ecd8277a709f88174cbd9d06ec35ca40ed32ba61aeb13510",
-    "packet-idempotency-and-duplicate-rpc-detection.html": "9850bc0495297a6c374177f574b562ee1c8e5c90a12cf9113038de87932da9a9",
-    "packet-linearizability-vs-eventual-consistency.html": "b878aeadfbd5cb8cfd1418b2835facb3ea2bd0d87ec4ebde82bc13de5324f166",
-    "packet-mapreduce-fault-tolerant-batch-reexecution.html": "14b97caa266f8b90b7b46dc66aa8a488da405e11a56f43f1c28fdc3def667e5c",
-    "packet-raft-majority-quorum-split-brain.html": "e2d57748a3f8b5269f5e0a55f260010ffe70b8e240787af965853b1579c81b07",
-    "packet-sharding-and-hot-key-skew.html": "958cc0d110e4906cc3590cae88d7bb390b0a4c1c08671968f972c4cc9e7ac241",
-    "packet-two-phase-commit-blocking-limit.html": "b6d8766857a593c7fda07379b5cfd448c946189b4dfbcc0f693dce1f7bd20d27",
-    "reader.css": "8f93542a2dbec9e5918fa3e70fadcbccf3dc567144299d2aa50d0d5a3fdb962f"
+    "earlier-index.html": "8913076d4b96170281c17545885761d3a2aae9694b2b03fac84622a4e856636e",
+    "earlier-sources.html": "35c137816313c52f50d7c0825dc8d7db0789710ead6d133371372a54394272f4",
+    "experiments.html": "a057f322a505a5c488f1d9976cfd65c855bbacd2177c6e543ca5f64ba23e1e1a",
+    "index.html": "3ec6a32d7b368353c106cb6b2d181059c02cd756d711498a66408fb667a1a580",
+    "learn.html": "1732ac3d5f0af7e78712189019679ab4b25e1a6189af5f7fe70f353a89b140ea",
+    "packet-idempotency-and-duplicate-rpc-detection.html": "4c5020a6b4c2c3761ca36b8e89b262826adb1c49774012882265c8d2ea811e07",
+    "packet-linearizability-vs-eventual-consistency.html": "d790a703829ed3fa393b211de9b02b4bae72cfa2499cb46230b79017a9cc2a9c",
+    "packet-mapreduce-fault-tolerant-batch-reexecution.html": "c206ca8a7b7b1d3cb8b2fd0fa92a1ef50934b4e9ce4323fa50756e3cc46c9247",
+    "packet-raft-majority-quorum-split-brain.html": "2d74a242282b33fa2614a11d875c374ad286a575b89a68b6c8514028ef62a7f5",
+    "packet-sharding-and-hot-key-skew.html": "1300bc5afb09130dd78d0230c14821ae023d7c7a0d41f2e5c7c6776ac666405c",
+    "packet-two-phase-commit-blocking-limit.html": "743c13889b3595c79287b2de95fddad1b17ecfe2ddc40f24df787200855bb75e",
+    "reader.css": "626c600187106edd75ca66c4f272d423ef647ad221bff1ac18bf42dc4688af64",
+    "site.json": "4c843444753e3e1a8dfe45b16fd6be2b198477fcb5d05cad8beb0fff1acfca40",
+    "sources.html": "01356d4b0ddadb52791c450cd2557bb8ad15e7532fd1e138e5fdb24d71e9d9f3",
+    "unit-1.html": "4eb75fc50997e93207bb892cb3689b5ea1a375b735cd2e7c9a7a22c2b15913bc",
+    "unit-2.html": "0e6710af0976fed8d130d4886ce637dec7631cf680b993c8c52c8a30898dd62c",
+    "unit-3.html": "2893da0605f5f4db8da1626ee29e9a1158a04c7b8af096f06c738c8fb42609a1"
   }
 }

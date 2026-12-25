@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>mit-65840-distributed-systems-concepts-research — Signal-Desk Active Learning Workbench</title>
+<title>MIT 6.5840: Distributed Systems — Interactive Concept &amp; Simulation Workbench</title>
 <style>
   :root {
     --page: #faf7f2; --paper: #fbf8f2; --sand: #f2ece3; --ink: #1f1916; --muted: #655952;
@@ -82,7 +82,7 @@
 </head>
 <body>
 <header class="topbar">
-  <div class="brand">mit-65840-distributed-systems-concepts-research<small>Signal-Desk OS · First-Principles Active Learning Workbench</small></div>
+  <div class="brand">MIT 6.5840: Distributed Systems<small>First-Principles Active Learning Workbench</small></div>
   <div class="themes" role="group" aria-label="Color theme">
     <button type="button" data-set-theme="research-dark" aria-pressed="true">Dark</button>
     <button type="button" data-set-theme="research" aria-pressed="false">Paper</button>
@@ -91,9 +91,9 @@
 </header>
 <main class="wrap">
   <section class="panel panel--accent">
-    <p class="eyebrow">Generated 2026-12-09 · Recall-first MML &amp; 5-Rung Why-Ladder</p>
-    <h1>mit-65840-distributed-systems-concepts-research — Active Learning Workbench</h1>
-    <div class="meta" id="summary-line">6 validated MML packets · 6 Zero-GPU labs · Press / to search</div>
+    <p class="eyebrow">Plain-Language Concept Guide &amp; Step-by-Step Reasoning</p>
+    <h1>Why Clusters Stall or Diverge Under Silence, Travel Time, and Delay</h1>
+    <div class="meta" id="summary-line">Interactive concept drills &amp; local cluster simulations · Press / to search</div>
     <div class="bar" aria-label="Local mastery progress"><span id="mastery-bar" style="width:0%"></span></div>
   </section>
   <section class="panel">
@@ -104,8 +104,8 @@
   </section>
   <div id="app"></div>
   <section class="panel" id="labs-section" style="display:none">
-    <p class="eyebrow">Deterministic Zero-GPU verification labs</p>
-    <h2>Verified Simulation Results</h2>
+    <p class="eyebrow">Local Cluster &amp; Consensus Checks</p>
+    <h2>Measured Outcomes Across Six Distributed Limits</h2>
     <div class="labs-grid" id="labs-grid"></div>
   </section>
 </main>
@@ -145,7 +145,7 @@ function updateMasteryUI() {
   const graded = Object.keys(mastery).length;
   document.getElementById("mastery-bar").style.width = Math.round((strong / total) * 100) + "%";
   document.getElementById("summary-line").textContent =
-    `${DATA.packets.length} validated MML packets · ${DATA.labs.length} Zero-GPU labs · ${strong} strong / ${graded} self-graded`;
+    `${strong} of ${graded} self-graded strong · Press / to search`;
 }
 
 function renderLimitPills() {
@@ -175,7 +175,7 @@ function render() {
     return [p.title, p.question_and_purpose, p.layer_1_plain_answer, wl.what_changed].join(" ").toLowerCase().includes(query);
   });
   if (!list.length) {
-    app.innerHTML = '<div class="panel">No matching validated MML packets.</div>';
+    app.innerHTML = '<div class="panel">No matching concepts found.</div>';
     return;
   }
   list.forEach((p, idx) => {

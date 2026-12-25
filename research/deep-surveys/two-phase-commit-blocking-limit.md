@@ -3,12 +3,12 @@
 - **review_status:** `draft_awaiting_meaning_review`
 - **claims_allowed:** `false`
 - **Primary Source:** `raw-material/sources/mit-65840-schedule.html` (SHA-256: `907861ca7e9d06d8c84051805a28308e391bb069684f166b0d74e07e48ac9e31`, `inspection_scope: selected_sections_read` — `LEC 11 (rtm): Distributed Transactions`, `LEC 12 (rtm): Spanner`)
-- **Prior Concept Packet:** `analysis/why-ladder/two-phase-commit-blocking-limit.json` (`id: course_concept:mit65840-two-phase-commit`, `fundamental_limit: feedback_or_delay`)
+- **Concept Note:** `analysis/why-ladder/two-phase-commit-blocking-limit.json` (`id: course_concept:mit65840-two-phase-commit`, `fundamental_limit: feedback_or_delay`)
 - **Verification Lab:** `labs/lab04_two_phase_commit_blocking_limit.py`
 
 **Why must a participant shard freeze its locks and wait when a transaction coordinator vanishes mid-commit?**
 
-## 1. Core Mechanism & Why-Ladder Analysis
+## 1. How the Mechanism Works (Plain-Language Breakdown)
 When a single transaction updates two independent shards (for example, subtracting from Shard A and adding to Shard B), a one-step write cannot guarantee all-or-nothing outcomes: one shard can succeed while the other aborts or crashes.
 
 1. **What changed:** Two-Phase Commit (2PC) separates durable prepare voting (Phase 1: every participant acquires locks, writes to disk, and votes YES or NO) from the final decision (Phase 2: the coordinator sends COMMIT only if every participant voted YES).

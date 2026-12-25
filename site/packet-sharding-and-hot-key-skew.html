@@ -27,9 +27,9 @@
   <nav class="sd-nav">
     <div class="sd-brand"><a href="earlier-index.html">MIT 6.5840 (Distributed Systems)</a></div>
     <div>
-      <a href="earlier-index.html">Start</a>
-      <a href="experiments.html">Zero-GPU Lab</a>
-      <a href="earlier-sources.html">Evidence Ledger</a>
+      <a href="earlier-index.html">Concept Guide</a>
+      <a href="experiments.html">Local Simulations</a>
+      <a href="earlier-sources.html">Pinned Sources</a>
       <button class="sd-btn" id="themeToggle" type="button">Theme</button>
     </div>
   </nav>
@@ -43,7 +43,7 @@
   </header>
   <main class="sd-wrap">
     <section class="sd-section">
-      <h2>Layer 1 — Everyday Words First</h2>
+      <h2>What Happens in Everyday Words</h2>
       <div class="sd-box">
         <p><strong>Everyday words:</strong> lane, split, idle, wait, crowded</p>
         <p>One server lane hits a hard speed ceiling no matter how well you tune it. Splitting records by name across ten independent lanes lets ten groups work at once with no shared wait. However, if almost every customer asks for the exact same popular item, one crowded lane bottlenecks while nine lanes sit idle.</p>
@@ -51,7 +51,7 @@
       </div>
     </section>
     <section class="sd-section">
-      <h2>5-Rung Why-Ladder</h2>
+      <h2>Why It Works, Step by Step</h2>
       <div class="sd-box">
         <div class="sd-rung"><div class="sd-rung-label">1. What Changed</div><p>Horizontal sharding partitions the keyspace into disjoint shards handled by independent consensus groups, with a configuration master coordinating live shard migrations.</p></div>
         <div class="sd-rung"><div class="sd-rung-label">2. Why It Helps (Mechanism)</div><p>Adding N independent shard groups multiplies aggregate storage and write throughput by N because disjoint keys never wait on each other&#x27;s consensus log.</p></div>
@@ -61,7 +61,7 @@
       </div>
     </section>
     <section class="sd-section">
-      <h2>Layer 2 — Analogy, Boundary &amp; Transfer</h2>
+      <h2>Everyday Analogy &amp; Where It Transfers</h2>
       <div class="sd-box">
         <p><strong>Familiar situation:</strong> Splitting stadium entry gates by ticket section speeds up entry tenfold unless every fan tries to enter through Gate A.</p>
         <p><strong>What the analogy does not preserve:</strong> Stadium gates do not migrate sections mid-event, whereas sharded databases must move live key ranges across servers atomically without losing or duplicating writes.</p>
@@ -73,7 +73,7 @@
       </div>
     </section>
     <section class="sd-section">
-      <h2>Layer 3 — Precise Terms &amp; Pinned Provenance</h2>
+      <h2>Formal Terms &amp; Verified Sources</h2>
       <div class="sd-box">
         <table class="sd-table"><thead><tr><th>Term</th><th>Plain Meaning</th></tr></thead><tbody><tr><td><strong>Horizontal sharding</strong></td><td>Partitioning disjoint key ranges across independent replica groups to scale throughput linearly.</td></tr><tr><td><strong>Hot-key skew</strong></td><td>Traffic concentration on one key that serializes on a single shard leader regardless of cluster size.</td></tr></tbody></table>
         <p style="margin-top:1rem;"><strong>Pinned source:</strong> <code>raw-material/sources/mit-65840-schedule.html</code> (SHA-256: <code>907861ca7e9d06d8...</code>, scope: <code>selected_sections_read</code>)</p>
@@ -86,8 +86,8 @@
 
   <footer class="sd-footer">
     <div class="sd-wrap">
-      <strong>MIT 6.5840 (6.824): Distributed Systems</strong> · Source-pinned first-principles research lab.
-      All draft packets remain <code>draft_awaiting_meaning_review</code> (<code>claims_allowed: false</code>) until human Meaning Review.
+      <strong>MIT 6.5840 (6.824): Distributed Systems</strong> · Source-pinned first-principles research notes.
+      All draft notes remain <code>draft_awaiting_meaning_review</code> (<code>claims_allowed: false</code>) until human Meaning Review.
     </div>
   </footer>
   <script>

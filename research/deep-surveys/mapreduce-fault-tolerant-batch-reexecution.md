@@ -2,14 +2,14 @@
 
 - **review_status:** `draft_awaiting_meaning_review`
 - **claims_allowed:** `false`
-- **Domain:** `mit-65840-distributed-systems-concepts-research`
+- **Course:** MIT 6.5840 — Distributed Systems Engineering
 - **Primary Source:** `raw-material/sources/mit-65840-schedule.html` (SHA-256: `907861ca7e9d06d8c84051805a28308e391bb069684f166b0d74e07e48ac9e31`, `inspection_scope: selected_sections_read` — `LEC 1: Introduction, MapReduce`, `Lab 1: MapReduce`)
-- **Prior Concept Packet:** `analysis/why-ladder/mapreduce-fault-tolerant-batch-reexecution.json` (`id: course_concept:mit65840-mapreduce-reexecution`, `fundamental_limit: feedback_or_delay`)
+- **Concept Note:** `analysis/why-ladder/mapreduce-fault-tolerant-batch-reexecution.json` (`id: course_concept:mit65840-mapreduce-reexecution`, `fundamental_limit: feedback_or_delay`)
 - **Verification Lab:** `labs/lab05_mapreduce_fault_tolerant_batch_reexecution.py`
 
 **Why can a batch engine safely run a slow task a second time on another machine without corrupting the final output?**
 
-## 1. Source-Pinned Problem Statement & Why-Ladder Analysis
+## 1. How the Mechanism Works (Plain-Language Breakdown)
 MIT 6.5840 (Lecture 1, *MapReduce (2004)* and *Lab 1: MapReduce*, in `raw-material/sources/mit-65840-schedule.html`) asks how large batch jobs across thousands of ordinary machines survive frequent hardware crashes and slow straggler workers without manual repair or corrupted results.
 
 1. **What changed:** A batch job is split into independent Map and Reduce tasks. Each worker reads immutable input splits, writes output to a private temporary file, and relies on an atomic rename to publish the final file only upon clean completion.

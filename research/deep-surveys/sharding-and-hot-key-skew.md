@@ -2,14 +2,14 @@
 
 - **review_status:** `draft_awaiting_meaning_review`
 - **claims_allowed:** `false`
-- **Domain:** `mit-65840-distributed-systems-concepts-research`
+- **Course:** MIT 6.5840 — Distributed Systems Engineering
 - **Primary Source:** `raw-material/sources/mit-65840-schedule.html` (SHA-256: `907861ca7e9d06d8c84051805a28308e391bb069684f166b0d74e07e48ac9e31`, `inspection_scope: selected_sections_read` — `Lab 5: Sharded KV`)
-- **Prior Concept Packet:** `analysis/why-ladder/sharding-and-hot-key-skew.json` (`id: course_concept:mit65840-sharding-hot-key`, `fundamental_limit: waiting_or_movement`)
+- **Concept Note:** `analysis/why-ladder/sharding-and-hot-key-skew.json` (`id: course_concept:mit65840-sharding-hot-key`, `fundamental_limit: waiting_or_movement`)
 - **Verification Lab:** `labs/lab06_sharding_and_hot_key_skew.py`
 
 **Why does doubling the number of storage shards double total throughput on even traffic yet barely move the needle when one key draws a quarter of all requests?**
 
-## 1. Source-Pinned Problem Statement & Why-Ladder Analysis
+## 1. How the Mechanism Works (Plain-Language Breakdown)
 MIT 6.5840 (*Lab 5: Sharded KV*, Parts 5A–5D, in `raw-material/sources/mit-65840-schedule.html`) examines how a linearizable key-value service grows beyond the CPU, memory, and network ceiling of a single Raft replica group—and where adding more shards stops helping.
 
 1. **What changed:** The keyspace is split into disjoint shards, each replicated by its own independent Raft consensus group, while a fault-tolerant shard controller manages configuration changes and live shard moves.

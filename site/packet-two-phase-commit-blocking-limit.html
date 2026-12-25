@@ -27,9 +27,9 @@
   <nav class="sd-nav">
     <div class="sd-brand"><a href="earlier-index.html">MIT 6.5840 (Distributed Systems)</a></div>
     <div>
-      <a href="earlier-index.html">Start</a>
-      <a href="experiments.html">Zero-GPU Lab</a>
-      <a href="earlier-sources.html">Evidence Ledger</a>
+      <a href="earlier-index.html">Concept Guide</a>
+      <a href="experiments.html">Local Simulations</a>
+      <a href="earlier-sources.html">Pinned Sources</a>
       <button class="sd-btn" id="themeToggle" type="button">Theme</button>
     </div>
   </nav>
@@ -43,7 +43,7 @@
   </header>
   <main class="sd-wrap">
     <section class="sd-section">
-      <h2>Layer 1 — Everyday Words First</h2>
+      <h2>What Happens in Everyday Words</h2>
       <div class="sd-box">
         <p><strong>Everyday words:</strong> lock, vote, both, crash, wait</p>
         <p>Telling both vaults to update at once fails if one vault runs out of funds or suffers a crash halfway through. Instead, split the move into two rounds: first each vault locks the funds and votes ready on disk. Only after both vote ready does the leader send the final go order.</p>
@@ -51,7 +51,7 @@
       </div>
     </section>
     <section class="sd-section">
-      <h2>5-Rung Why-Ladder</h2>
+      <h2>Why It Works, Step by Step</h2>
       <div class="sd-box">
         <div class="sd-rung"><div class="sd-rung-label">1. What Changed</div><p>Two-phase commit separates durability voting (Phase 1: Prepare and lock on every shard) from the final commit decision (Phase 2: Commit or Abort once all shards say YES).</p></div>
         <div class="sd-rung"><div class="sd-rung-label">2. Why It Helps (Mechanism)</div><p>Once a shard replies YES in Phase 1, it durably holds locks and promises it can commit even after a crash, guaranteeing all shards either commit together or abort together.</p></div>
@@ -61,7 +61,7 @@
       </div>
     </section>
     <section class="sd-section">
-      <h2>Layer 2 — Analogy, Boundary &amp; Transfer</h2>
+      <h2>Everyday Analogy &amp; Where It Transfers</h2>
       <div class="sd-box">
         <p><strong>Familiar situation:</strong> Two couriers locking signed contracts in escrow and releasing both keys only after the escrow agent confirms both envelopes arrived.</p>
         <p><strong>What the analogy does not preserve:</strong> Human escrow agents can pick up the phone to resolve ambiguity, whereas database shards holding locks cannot unilaterally abort after voting YES without risking split state.</p>
@@ -73,7 +73,7 @@
       </div>
     </section>
     <section class="sd-section">
-      <h2>Layer 3 — Precise Terms &amp; Pinned Provenance</h2>
+      <h2>Formal Terms &amp; Verified Sources</h2>
       <div class="sd-box">
         <table class="sd-table"><thead><tr><th>Term</th><th>Plain Meaning</th></tr></thead><tbody><tr><td><strong>Two-Phase Commit (2PC)</strong></td><td>An atomic commit protocol separating durable prepare voting from the final commit/abort broadcast.</td></tr><tr><td><strong>Coordinator blocking</strong></td><td>The stall where prepared participants must hold locks until a crashed coordinator recovers.</td></tr></tbody></table>
         <p style="margin-top:1rem;"><strong>Pinned source:</strong> <code>raw-material/sources/mit-65840-schedule.html</code> (SHA-256: <code>907861ca7e9d06d8...</code>, scope: <code>selected_sections_read</code>)</p>
@@ -86,8 +86,8 @@
 
   <footer class="sd-footer">
     <div class="sd-wrap">
-      <strong>MIT 6.5840 (6.824): Distributed Systems</strong> · Source-pinned first-principles research lab.
-      All draft packets remain <code>draft_awaiting_meaning_review</code> (<code>claims_allowed: false</code>) until human Meaning Review.
+      <strong>MIT 6.5840 (6.824): Distributed Systems</strong> · Source-pinned first-principles research notes.
+      All draft notes remain <code>draft_awaiting_meaning_review</code> (<code>claims_allowed: false</code>) until human Meaning Review.
     </div>
   </footer>
   <script>

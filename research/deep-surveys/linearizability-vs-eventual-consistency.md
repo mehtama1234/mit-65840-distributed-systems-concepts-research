@@ -3,12 +3,12 @@
 - **review_status:** `draft_awaiting_meaning_review`
 - **claims_allowed:** `false`
 - **Primary Source:** `raw-material/sources/mit-65840-schedule.html` (SHA-256: `907861ca7e9d06d8c84051805a28308e391bb069684f166b0d74e07e48ac9e31`, `inspection_scope: selected_sections_read` — `LEC 8 (rtm): Consistency and Linearizability`, `LEC 9 (fk): Zookeeper`, `LEC 12 (rtm): Spanner`)
-- **Prior Concept Packet:** `analysis/why-ladder/linearizability-vs-eventual-consistency.json` (`id: course_concept:mit65840-linearizability-tradeoff`, `fundamental_limit: waiting_or_movement`)
+- **Concept Note:** `analysis/why-ladder/linearizability-vs-eventual-consistency.json` (`id: course_concept:mit65840-linearizability-tradeoff`, `fundamental_limit: waiting_or_movement`)
 - **Verification Lab:** `labs/lab03_linearizability_vs_eventual_consistency.py`
 
 **Why is it physically impossible for a distributed store to serve instant local reads everywhere while guaranteeing that every reader sees the newest write?**
 
-## 1. Core Mechanism & Why-Ladder Analysis
+## 1. How the Mechanism Works (Plain-Language Breakdown)
 Applications often want both instant local reads and a single globally up-to-date view of shared data. Physical signal travel time across network links sets a hard floor on how fast separated machines can coordinate.
 
 1. **What changed:** Linearizable systems route reads and writes through a consensus leader, a quorum check, or a bounded-clock lease so every operation takes effect at one atomic instant consistent with real-time order.

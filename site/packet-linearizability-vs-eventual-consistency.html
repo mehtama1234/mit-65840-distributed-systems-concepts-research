@@ -27,9 +27,9 @@
   <nav class="sd-nav">
     <div class="sd-brand"><a href="earlier-index.html">MIT 6.5840 (Distributed Systems)</a></div>
     <div>
-      <a href="earlier-index.html">Start</a>
-      <a href="experiments.html">Zero-GPU Lab</a>
-      <a href="earlier-sources.html">Evidence Ledger</a>
+      <a href="earlier-index.html">Concept Guide</a>
+      <a href="experiments.html">Local Simulations</a>
+      <a href="earlier-sources.html">Pinned Sources</a>
       <button class="sd-btn" id="themeToggle" type="button">Theme</button>
     </div>
   </nav>
@@ -43,7 +43,7 @@
   </header>
   <main class="sd-wrap">
     <section class="sd-section">
-      <h2>Layer 1 — Everyday Words First</h2>
+      <h2>What Happens in Everyday Words</h2>
       <div class="sd-box">
         <p><strong>Everyday words:</strong> local, fresh, wait, copy, wire</p>
         <p>Signals take real time to cross a wire between distant cities. Answering immediately from a local copy skips the wait, but risks handing out stale data written seconds ago across the ocean. Guaranteeing a fresh global answer forces you to wait for a wire check with the master group.</p>
@@ -51,7 +51,7 @@
       </div>
     </section>
     <section class="sd-section">
-      <h2>5-Rung Why-Ladder</h2>
+      <h2>Why It Works, Step by Step</h2>
       <div class="sd-box">
         <div class="sd-rung"><div class="sd-rung-label">1. What Changed</div><p>Linearizable systems route reads and writes through a consensus leader or quorum check so every operation appears to take effect at one atomic instant in real time.</p></div>
         <div class="sd-rung"><div class="sd-rung-label">2. Why It Helps (Mechanism)</div><p>Applications can reason as if they are talking to one single up-to-date machine, preventing stale reads that violate invariants like double-spending or lock ownership.</p></div>
@@ -61,7 +61,7 @@
       </div>
     </section>
     <section class="sd-section">
-      <h2>Layer 2 — Analogy, Boundary &amp; Transfer</h2>
+      <h2>Everyday Analogy &amp; Where It Transfers</h2>
       <div class="sd-box">
         <p><strong>Familiar situation:</strong> Calling the main box office to verify the last front-row seat is still free versus trusting yesterday&#x27;s printed seating chart.</p>
         <p><strong>What the analogy does not preserve:</strong> Physical seats are easy to reconcile manually, whereas concurrent software locks and bank balances break silently if two callers read stale state.</p>
@@ -73,7 +73,7 @@
       </div>
     </section>
     <section class="sd-section">
-      <h2>Layer 3 — Precise Terms &amp; Pinned Provenance</h2>
+      <h2>Formal Terms &amp; Verified Sources</h2>
       <div class="sd-box">
         <table class="sd-table"><thead><tr><th>Term</th><th>Plain Meaning</th></tr></thead><tbody><tr><td><strong>Linearizability</strong></td><td>The guarantee that every read sees the latest completed write as if all operations happened on one single machine.</td></tr><tr><td><strong>CAP / PACELC tradeoff</strong></td><td>The law that distributed systems must trade latency and availability against strict consistency across network links.</td></tr></tbody></table>
         <p style="margin-top:1rem;"><strong>Pinned source:</strong> <code>raw-material/sources/mit-65840-schedule.html</code> (SHA-256: <code>907861ca7e9d06d8...</code>, scope: <code>selected_sections_read</code>)</p>
@@ -86,8 +86,8 @@
 
   <footer class="sd-footer">
     <div class="sd-wrap">
-      <strong>MIT 6.5840 (6.824): Distributed Systems</strong> · Source-pinned first-principles research lab.
-      All draft packets remain <code>draft_awaiting_meaning_review</code> (<code>claims_allowed: false</code>) until human Meaning Review.
+      <strong>MIT 6.5840 (6.824): Distributed Systems</strong> · Source-pinned first-principles research notes.
+      All draft notes remain <code>draft_awaiting_meaning_review</code> (<code>claims_allowed: false</code>) until human Meaning Review.
     </div>
   </footer>
   <script>

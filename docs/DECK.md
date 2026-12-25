@@ -9,14 +9,14 @@
 
 ---
 
-## Slide 1: Three Limits Govern Every Distributed Design
+## Three Limits Govern Every Distributed Design
 - **Missing information (`information`):** Network silence never tells a node whether a peer crashed or is still running elsewhere.
 - **Travel and queue time (`waiting_or_movement`):** Signal speed across regions and single-leader queues cap freshness and throughput.
 - **Delayed feedback (`feedback_or_delay`):** Waiting for a coordinator decision or a slow worker stalls progress unless attempts are isolated.
 
 ---
 
-## Slide 2: Strict Majority Quorums Stop Split-Brain
+## Strict Majority Quorums Stop Split-Brain
 - **Survey:** `research/deep-surveys/raft-majority-quorum-split-brain.md` (`LEC 6`, `LEC 7`, `Lab 3`, `Lab 4`)
 - **Rule:** Raft requires `> N/2` votes to elect a leader or commit a log entry, so any two majorities share at least one node.
 - **Lab 01 (`labs/lab01_raft_majority_quorum_split_brain.py`):**
@@ -26,7 +26,7 @@
 
 ---
 
-## Slide 3: Sequence Tables Make Retries Exact-Once
+## Sequence Tables Make Retries Exact-Once
 - **Survey:** `research/deep-surveys/idempotency-and-duplicate-rpc-detection.md` (`LEC 2`, `Lab 2`, `Lab 4`)
 - **Rule:** Clients tag each write with `(client_id, seq_num)`; the server stores applied sequence numbers and saved replies.
 - **Lab 02 (`labs/lab02_idempotency_and_duplicate_rpc_detection.py`):**
@@ -36,7 +36,7 @@
 
 ---
 
-## Slide 4: Fresh Global Reads Must Pay Network Travel Time
+## Fresh Global Reads Must Pay Network Travel Time
 - **Survey:** `research/deep-surveys/linearizability-vs-eventual-consistency.md` (`LEC 8`, `LEC 9`, `LEC 12`)
 - **Rule:** Linearizable reads check a leader, quorum, or bounded-clock lease; local reads skip that wait and risk old state.
 - **Lab 03 (`labs/lab03_linearizability_vs_eventual_consistency.py`):**
@@ -46,7 +46,7 @@
 
 ---
 
-## Slide 5: Two-Phase Commit Trades Availability for Atomicity
+## Two-Phase Commit Trades Availability for Atomicity
 - **Survey:** `research/deep-surveys/two-phase-commit-blocking-limit.md` (`LEC 11`, `LEC 12`)
 - **Rule:** Phase 1 durably locks and votes YES/NO; Phase 2 commits only if all shards voted YES.
 - **Lab 04 (`labs/lab04_two_phase_commit_blocking_limit.py`):**
@@ -56,7 +56,7 @@
 
 ---
 
-## Slide 6: Atomic Renames Make Straggler Re-Execution Safe
+## Atomic Renames Make Straggler Re-Execution Safe
 - **Survey:** `research/deep-surveys/mapreduce-fault-tolerant-batch-reexecution.md` (`LEC 1`, `Lab 1`)
 - **Rule:** Deterministic tasks read immutable splits, write private temp files, and publish via atomic rename.
 - **Lab 05 (`labs/lab05_mapreduce_fault_tolerant_batch_reexecution.py`):**
@@ -66,7 +66,7 @@
 
 ---
 
-## Slide 7: Hot-Key Skew Caps Horizontal Sharding
+## Hot-Key Skew Caps Horizontal Sharding
 - **Survey:** `research/deep-surveys/sharding-and-hot-key-skew.md` (`Lab 5`)
 - **Rule:** Disjoint shards with independent Raft groups scale linearly until one hot key serializes `p` of traffic through one leader.
 - **Lab 06 (`labs/lab06_sharding_and_hot_key_skew.py`):**

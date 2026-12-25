@@ -3,12 +3,12 @@
 - **review_status:** `draft_awaiting_meaning_review`
 - **claims_allowed:** `false`
 - **Primary Source:** `raw-material/sources/mit-65840-schedule.html` (SHA-256: `907861ca7e9d06d8c84051805a28308e391bb069684f166b0d74e07e48ac9e31`, `inspection_scope: selected_sections_read` — `LEC 6 (fk): Fault Tolerance: Raft (1)`, `LEC 7 (fk): Fault Tolerance: Raft (2)`, `Lab 3: Raft`, `Lab 4: KV Raft`)
-- **Prior Concept Packet:** `analysis/why-ladder/raft-majority-quorum-split-brain.json` (`id: course_concept:mit65840-raft-quorum`, `fundamental_limit: information`)
+- **Concept Note:** `analysis/why-ladder/raft-majority-quorum-split-brain.json` (`id: course_concept:mit65840-raft-quorum`, `fundamental_limit: information`)
 - **Verification Lab:** `labs/lab01_raft_majority_quorum_split_brain.py`
 
 **Why can a group of servers never safely elect two leaders at the same time, even when a broken network cuts the group into disconnected pieces?**
 
-## 1. Core Mechanism & Why-Ladder Analysis
+## 1. How the Mechanism Works (Plain-Language Breakdown)
 In an unreliable network, a crashed machine looks identical from the outside to a slow or disconnected machine. If two separated halves of a cluster both declare a leader and accept client writes, the cluster splits into conflicting histories that cannot be merged cleanly.
 
 1. **What changed:** Raft requires a strict majority of all configured nodes (more than `N/2` nodes) both to elect a leader for a numbered term and to commit any log entry.

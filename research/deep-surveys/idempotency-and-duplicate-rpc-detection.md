@@ -3,12 +3,12 @@
 - **review_status:** `draft_awaiting_meaning_review`
 - **claims_allowed:** `false`
 - **Primary Source:** `raw-material/sources/mit-65840-schedule.html` (SHA-256: `907861ca7e9d06d8c84051805a28308e391bb069684f166b0d74e07e48ac9e31`, `inspection_scope: selected_sections_read` — `LEC 2 (fk): RPC and Threads`, `Lab 2: Key/Value server`, `Lab 4: KV Raft`)
-- **Prior Concept Packet:** `analysis/why-ladder/idempotency-and-duplicate-rpc-detection.json` (`id: course_concept:mit65840-rpc-idempotency`, `fundamental_limit: information`)
+- **Concept Note:** `analysis/why-ladder/idempotency-and-duplicate-rpc-detection.json` (`id: course_concept:mit65840-rpc-idempotency`, `fundamental_limit: information`)
 - **Verification Lab:** `labs/lab02_idempotency_and_duplicate_rpc_detection.py`
 
 **Why does a client waiting on a silent network need the server to remember past requests before any retry can be safe?**
 
-## 1. Core Mechanism & Why-Ladder Analysis
+## 1. How the Mechanism Works (Plain-Language Breakdown)
 Over an unreliable network, a client whose request times out cannot tell whether the request was lost on the way to the server or whether the server already ran the update and the reply was lost on the way back.
 
 1. **What changed:** Clients attach a unique `(client_id, seq_num)` pair to every state-changing request, and the server records applied sequence numbers alongside their return values in a duplicate-detection table before replying.

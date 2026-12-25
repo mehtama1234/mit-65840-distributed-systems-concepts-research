@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build the local-only Signal Desk editorial reader from Why-Ladder packets and zero-GPU lab results."""
+"""Build the local-only editorial reader from plain-language concept guides and local simulation results."""
 from __future__ import annotations
 
 import hashlib
@@ -27,7 +27,21 @@ def sha256_file(p: Path) -> str:
     return h.hexdigest()
 
 
-READER_CSS = """/* Local-only Signal Desk Reader layered on kit tokens */
+READER_CSS = """/* Sense-to-Silicon House Kit: Fraunces, Inter Tight, JetBrains Mono + Coffee & Cream */
+@font-face{font-family:"Fraunces";font-style:normal;font-weight:400;font-display:swap;src:url("guide/fonts/fraunces-latin-400-normal.woff2") format("woff2")}
+@font-face{font-family:"Fraunces";font-style:italic;font-weight:400;font-display:swap;src:url("guide/fonts/fraunces-latin-400-italic.woff2") format("woff2")}
+@font-face{font-family:"Inter Tight";font-style:normal;font-weight:400;font-display:swap;src:url("guide/fonts/inter-tight-latin-400-normal.woff2") format("woff2")}
+@font-face{font-family:"Inter Tight";font-style:normal;font-weight:500;font-display:swap;src:url("guide/fonts/inter-tight-latin-500-normal.woff2") format("woff2")}
+@font-face{font-family:"JetBrains Mono";font-style:normal;font-weight:400;font-display:swap;src:url("guide/fonts/jetbrains-mono-latin-400-normal.woff2") format("woff2")}
+@font-face{font-family:"JetBrains Mono";font-style:normal;font-weight:500;font-display:swap;src:url("guide/fonts/jetbrains-mono-latin-500-normal.woff2") format("woff2")}
+:root{
+  --paper:#f4ede1;--card:#fbf8f2;--sand:#ece4d5;--line:#dccfba;
+  --ink:#211a16;--mute:#54493f;--muted:#54493f;--espresso:#3a2e26;--peach:#e3b98f;--rust:#9b4019;
+  --face-top:#fbf8f2;--face-left:#ebe3d6;--face-right:#ddd3c4;
+  --font-display:"Fraunces",Georgia,serif;--font-read:"Fraunces",Georgia,serif;
+  --font-ui:"Inter Tight",system-ui,sans-serif;--font-mono:"JetBrains Mono",ui-monospace,monospace;
+}
+/* Local-only Signal Desk Reader layered on kit tokens */
 body {
   margin: 0;
   font-family: var(--serif, "Source Serif 4", Georgia, serif);
@@ -165,22 +179,38 @@ def page_shell(title: str, meta: dict, body: str) -> str:
   <title>{esc(title)} — {esc(meta["short_title"])}</title>
   <link rel="stylesheet" href="kit/tokens.css">
   <link rel="stylesheet" href="reader.css">
+<style id="s2s-house-kit">
+/* Sense-to-Silicon House Kit: Fraunces, Inter Tight, JetBrains Mono + Coffee & Cream */
+@font-face{{font-family:"Fraunces";font-style:normal;font-weight:400;font-display:swap;src:url("guide/fonts/fraunces-latin-400-normal.woff2") format("woff2")}}
+@font-face{{font-family:"Fraunces";font-style:italic;font-weight:400;font-display:swap;src:url("guide/fonts/fraunces-latin-400-italic.woff2") format("woff2")}}
+@font-face{{font-family:"Inter Tight";font-style:normal;font-weight:400;font-display:swap;src:url("guide/fonts/inter-tight-latin-400-normal.woff2") format("woff2")}}
+@font-face{{font-family:"Inter Tight";font-style:normal;font-weight:500;font-display:swap;src:url("guide/fonts/inter-tight-latin-500-normal.woff2") format("woff2")}}
+@font-face{{font-family:"JetBrains Mono";font-style:normal;font-weight:400;font-display:swap;src:url("guide/fonts/jetbrains-mono-latin-400-normal.woff2") format("woff2")}}
+@font-face{{font-family:"JetBrains Mono";font-style:normal;font-weight:500;font-display:swap;src:url("guide/fonts/jetbrains-mono-latin-500-normal.woff2") format("woff2")}}
+:root{{
+  --paper:#f4ede1;--card:#fbf8f2;--sand:#ece4d5;--line:#dccfba;
+  --ink:#211a16;--mute:#54493f;--muted:#54493f;--espresso:#3a2e26;--peach:#e3b98f;--rust:#9b4019;
+  --face-top:#fbf8f2;--face-left:#ebe3d6;--face-right:#ddd3c4;
+  --font-display:"Fraunces",Georgia,serif;--font-read:"Fraunces",Georgia,serif;
+  --font-ui:"Inter Tight",system-ui,sans-serif;--font-mono:"JetBrains Mono",ui-monospace,monospace;
+}}
+</style>
 </head>
 <body>
   <nav class="sd-nav">
     <div class="sd-brand"><a href="earlier-index.html">{esc(meta["short_title"])}</a></div>
     <div>
-      <a href="earlier-index.html">Start</a>
-      <a href="experiments.html">Zero-GPU Lab</a>
-      <a href="earlier-sources.html">Evidence Ledger</a>
+      <a href="earlier-index.html">Concept Guide</a>
+      <a href="experiments.html">Local Simulations</a>
+      <a href="earlier-sources.html">Pinned Sources</a>
       <button class="sd-btn" id="themeToggle" type="button">Theme</button>
     </div>
   </nav>
   {body}
   <footer class="sd-footer">
     <div class="sd-wrap">
-      <strong>{esc(meta["title"])}</strong> · Source-pinned first-principles research lab.
-      All draft packets remain <code>draft_awaiting_meaning_review</code> (<code>claims_allowed: false</code>) until human Meaning Review.
+      <strong>{esc(meta["title"])}</strong> · Source-pinned first-principles research notes.
+      All draft notes remain <code>draft_awaiting_meaning_review</code> (<code>claims_allowed: false</code>) until human Meaning Review.
     </div>
   </footer>
   <script>
@@ -201,7 +231,7 @@ def page_shell(title: str, meta: dict, body: str) -> str:
 
 
 def pipeline_svg(packet_count: int, exp_count: int) -> str:
-    return f"""<svg class="sd-svg" viewBox="0 0 1160 220" role="img" aria-label="First-Principles Pipeline">
+    return f"""<svg class="sd-svg" viewBox="0 0 1160 220" role="img" aria-label="How Every Concept Moves From Source to Simulation">
   <rect x="0" y="0" width="1160" height="220" fill="none"/>
   <g font-family="system-ui, sans-serif" font-size="14">
     <rect x="28" y="45" width="240" height="120" rx="12" fill="none" stroke="currentColor" stroke-opacity="0.35"/>
@@ -210,19 +240,19 @@ def pipeline_svg(packet_count: int, exp_count: int) -> str:
     <text x="48" y="130" fill="currentColor" opacity="0.8">SHA-256 verified on disk</text>
     <line x1="268" y1="105" x2="318" y2="105" stroke="currentColor" stroke-opacity="0.45" stroke-width="2"/>
     <rect x="318" y="45" width="250" height="120" rx="12" fill="none" stroke="#b54524" stroke-width="2.5"/>
-    <text x="338" y="80" font-weight="700" fill="#b54524">2. 5-Rung Why-Ladder</text>
-    <text x="338" y="106" fill="currentColor" opacity="0.85">{packet_count} validated MML packets</text>
-    <text x="338" y="130" fill="currentColor" opacity="0.85">Everyday words to 6 limits</text>
+    <text x="338" y="80" font-weight="700" fill="#b54524">2. Plain-Language Proofs</text>
+    <text x="338" y="106" fill="currentColor" opacity="0.85">Everyday words to physical limits</text>
+    <text x="338" y="130" fill="currentColor" opacity="0.85">Step-by-step causal chains</text>
     <line x1="568" y1="105" x2="618" y2="105" stroke="currentColor" stroke-opacity="0.45" stroke-width="2"/>
     <rect x="618" y="45" width="240" height="120" rx="12" fill="none" stroke="currentColor" stroke-opacity="0.35"/>
-    <text x="638" y="80" font-weight="700" fill="currentColor">3. Zero-GPU Lab</text>
-    <text x="638" y="106" fill="currentColor" opacity="0.8">{exp_count} deterministic experiments</text>
+    <text x="638" y="80" font-weight="700" fill="currentColor">3. Local Simulations</text>
+    <text x="638" y="106" fill="currentColor" opacity="0.8">Reproducible Python checks</text>
     <text x="638" y="130" fill="currentColor" opacity="0.8">Measured local reruns</text>
     <line x1="858" y1="105" x2="908" y2="105" stroke="currentColor" stroke-opacity="0.45" stroke-width="2"/>
     <rect x="908" y="45" width="224" height="120" rx="12" fill="none" stroke="currentColor" stroke-opacity="0.35"/>
     <text x="928" y="80" font-weight="700" fill="currentColor">4. Meaning Review</text>
     <text x="928" y="106" fill="currentColor" opacity="0.8">Human gate + transfer</text>
-    <text x="928" y="130" fill="currentColor" opacity="0.8">Atlas-ready graph</text>
+    <text x="928" y="130" fill="currentColor" opacity="0.8">Verified knowledge graph</text>
   </g>
 </svg>"""
 
@@ -277,25 +307,25 @@ def main() -> int:
       <h1>{esc(meta["hero_question"])}</h1>
       <p class="sd-lead">{esc(meta["hero_answer"])}</p>
       <div class="sd-stats">
-        <div class="sd-stat"><strong>{len(packets)}</strong><span>Validated Why-Ladder Packets</span></div>
+        <div class="sd-stat"><strong>{len(packets)}</strong><span>Plain-Language Concept Guides</span></div>
         <div class="sd-stat"><strong>{len(limits)}</strong><span>Fundamental Limits Covered</span></div>
-        <div class="sd-stat"><strong>{len(experiments)}</strong><span>Zero-GPU Verification Labs</span></div>
-        <div class="sd-stat"><strong>{esc(meta["source_count"])}</strong><span>Pinned Primary Source Files</span></div>
+        <div class="sd-stat"><strong>{len(experiments)}</strong><span>Reproducible Python Simulations</span></div>
+        <div class="sd-stat"><strong>{esc(meta["source_count"])}</strong><span>Verified Primary Course Sources</span></div>
       </div>
     </div>
   </header>
   <main class="sd-wrap">
     <section class="sd-section">
-      <h2>First-Principles Pipeline</h2>
+      <h2>How Every Concept Moves From Source to Simulation</h2>
       {pipeline_svg(len(packets), len(experiments))}
     </section>
     <section class="sd-section">
-      <h2>Core Concept Packets (Everyday Words First)</h2>
+      <h2>Core Boundaries Explained in Everyday Words</h2>
       <div class="sd-grid">{''.join(cards)}</div>
     </section>
   </main>
 """
-    (SITE / "earlier-index.html").write_text(page_shell("Start", meta, index_body), encoding="utf-8")
+    (SITE / "earlier-index.html").write_text(page_shell("Concept Guide", meta, index_body), encoding="utf-8")
 
     for p in packets:
         wl = p["why_ladder"]
@@ -316,7 +346,7 @@ def main() -> int:
   </header>
   <main class="sd-wrap">
     <section class="sd-section">
-      <h2>Layer 1 — Everyday Words First</h2>
+      <h2>What Happens in Everyday Words</h2>
       <div class="sd-box">
         <p><strong>Everyday words:</strong> {esc(", ".join(mml["everyday_words"]))}</p>
         <p>{esc(mml["layer_1_plain_answer"])}</p>
@@ -324,7 +354,7 @@ def main() -> int:
       </div>
     </section>
     <section class="sd-section">
-      <h2>5-Rung Why-Ladder</h2>
+      <h2>Why It Works, Step by Step</h2>
       <div class="sd-box">
         <div class="sd-rung"><div class="sd-rung-label">1. What Changed</div><p>{esc(wl["what_changed"])}</p></div>
         <div class="sd-rung"><div class="sd-rung-label">2. Why It Helps (Mechanism)</div><p>{esc(wl["why_it_helps"])}</p></div>
@@ -334,7 +364,7 @@ def main() -> int:
       </div>
     </section>
     <section class="sd-section">
-      <h2>Layer 2 — Analogy, Boundary &amp; Transfer</h2>
+      <h2>Everyday Analogy &amp; Where It Transfers</h2>
       <div class="sd-box">
         <p><strong>Familiar situation:</strong> {esc(mml["familiar_situation"])}</p>
         <p><strong>What the analogy does not preserve:</strong> {esc(mml["what_analogy_does_not_preserve"])}</p>
@@ -346,7 +376,7 @@ def main() -> int:
       </div>
     </section>
     <section class="sd-section">
-      <h2>Layer 3 — Precise Terms &amp; Pinned Provenance</h2>
+      <h2>Formal Terms &amp; Verified Sources</h2>
       <div class="sd-box">
         <table class="sd-table"><thead><tr><th>Term</th><th>Plain Meaning</th></tr></thead><tbody>{terms_html}</tbody></table>
         <p style="margin-top:1rem;"><strong>Pinned source:</strong> <code>{esc(prov["source"])}</code> (SHA-256: <code>{esc(prov["sha256"][:16])}...</code>, scope: <code>{esc(prov["inspection_scope"])}</code>)</p>
@@ -370,14 +400,14 @@ def main() -> int:
     exp_body = f"""
   <header class="sd-hero">
     <div class="sd-wrap">
-      <div class="sd-kicker">Deterministic Pure-Python Lab</div>
-      <h1>Zero-GPU Verification Experiments</h1>
+      <div class="sd-kicker">Reproducible Local Simulations</div>
+      <h1>Measured Outcomes: Where Simple Rules Break and Safe Rules Hold</h1>
       <p class="sd-lead">Measured local reruns testing the core quantitative mechanisms behind {esc(meta["short_title"])}.</p>
     </div>
   </header>
   <main class="sd-wrap"><section class="sd-section">{''.join(exp_blocks)}</section></main>
 """
-    (SITE / "experiments.html").write_text(page_shell("Zero-GPU Lab", meta, exp_body), encoding="utf-8")
+    (SITE / "experiments.html").write_text(page_shell("Local Simulations", meta, exp_body), encoding="utf-8")
 
     src_rows = []
     for p in packets:
@@ -389,19 +419,19 @@ def main() -> int:
     src_body = f"""
   <header class="sd-hero">
     <div class="sd-wrap">
-      <div class="sd-kicker">Provenance &amp; Audit Ledger</div>
+      <div class="sd-kicker">Source Provenance &amp; Review Gate</div>
       <h1>Pinned Sources &amp; Review Gate</h1>
       <p class="sd-lead">Official course URL: <a style="color:#f7c7a9" href="{esc(meta['official_url'])}">{esc(meta['official_url'])}</a></p>
     </div>
   </header>
   <main class="sd-wrap"><section class="sd-section">
     <table class="sd-table">
-      <thead><tr><th>Packet ID</th><th>Pinned Local Source</th><th>SHA-256</th><th>Review Status</th></tr></thead>
+      <thead><tr><th>Concept ID</th><th>Pinned Local Source</th><th>SHA-256</th><th>Review Status</th></tr></thead>
       <tbody>{''.join(src_rows)}</tbody>
     </table>
   </section></main>
 """
-    (SITE / "earlier-sources.html").write_text(page_shell("Evidence Ledger", meta, src_body), encoding="utf-8")
+    (SITE / "earlier-sources.html").write_text(page_shell("Pinned Sources", meta, src_body), encoding="utf-8")
 
     manifest = {"files": {}}
     for f in sorted(SITE.glob("*")):
