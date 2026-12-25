@@ -3,7 +3,7 @@
 - **review_status:** `draft_awaiting_meaning_review`
 - **claims_allowed:** `false`
 - **Primary Source:** `raw-material/sources/mit-65840-schedule.html` (SHA-256: `907861ca7e9d06d8c84051805a28308e391bb069684f166b0d74e07e48ac9e31`, `inspection_scope: selected_sections_read`)
-- **Evidence Base:** `research/deep-surveys/*.md` (6 surveys) and `data/exports/lab-verification-results.json` (6 deterministic labs)
+- **Evidence Base:** Verified source analyses in `research/deep-surveys/*.md` and deterministic cluster simulations in `data/exports/lab-verification-results.json`
 
 **Why do distributed systems keep running into the same hard ceilings—silence on the wire, travel time across regions, and waiting on a single decision-maker—no matter how many machines we add?**
 
