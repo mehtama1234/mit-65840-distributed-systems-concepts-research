@@ -51,7 +51,7 @@
       "source_spans": [
         "raw-material/sources/mit-65840-schedule.html: Linearizability, ZooKeeper, and Spanner"
       ],
-      "evidence_boundaries": "Covers linearizability vs weak consistency from MIT 6.5840; read-only leases can reduce leader RTTs only while clock-drift bounds hold.",
+      "evidence_boundaries": "Covers linearizability vs weak consistency from MIT 6.5840; read-only leases can reduce leader round-trip times only while clock-drift bounds hold.",
       "verification_script": "experiments/run_all.py"
     }
   },

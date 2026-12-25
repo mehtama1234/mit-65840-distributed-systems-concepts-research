@@ -75,11 +75,11 @@
     <section class="sd-section">
       <h2>Formal Terms &amp; Verified Sources</h2>
       <div class="sd-box">
-        <table class="sd-table"><thead><tr><th>Term</th><th>Plain Meaning</th></tr></thead><tbody><tr><td><strong>At-most-once RPC semantics</strong></td><td>Guaranteeing a retried request executes zero or one time, never twice, via unique request IDs.</td></tr><tr><td><strong>Idempotency key</strong></td><td>A client-generated unique token stored durably by the server to deduplicate retries.</td></tr></tbody></table>
+        <table class="sd-table"><thead><tr><th>Term</th><th>Plain Meaning</th></tr></thead><tbody><tr><td><strong>At-most-once RPC semantics</strong></td><td>Guaranteeing a retried request executes zero or one time, never twice, via unique request IDs.</td></tr><tr><td><strong>Idempotency key</strong></td><td>A client-generated unique request ID stored durably by the server to deduplicate retries.</td></tr></tbody></table>
         <p style="margin-top:1rem;"><strong>Pinned source:</strong> <code>raw-material/sources/mit-65840-schedule.html</code> (SHA-256: <code>907861ca7e9d06d8...</code>, scope: <code>selected_sections_read</code>)</p>
         <p><strong>Review gate:</strong> <code>draft_awaiting_meaning_review</code> (<code>claims_allowed: false</code>)</p>
         <p><strong>Evidence boundaries:</strong> Covers at-most-once RPC deduplication from MIT 6.5840; unbounded tables require client sequence-number garbage collection.</p>
-        <ul><li><code>raw-material/sources/mit-65840-schedule.html: Lecture 2 RPC and Threads; Linearizable KV duplicate detection</code></li></ul>
+        <ul><li><code>raw-material/sources/mit-65840-schedule.html: Lecture 2 RPC and Threads; Linearizable key-value duplicate detection</code></li></ul>
       </div>
     </section>
   </main>

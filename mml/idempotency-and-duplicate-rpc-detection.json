@@ -61,7 +61,7 @@
     "source_sha256": "907861ca7e9d06d8c84051805a28308e391bb069684f166b0d74e07e48ac9e31",
     "inspection_scope": "selected_sections_read",
     "source_spans": [
-      "raw-material/sources/mit-65840-schedule.html: LEC 2 RPC and Threads; Lab 2 Key/Value server; Lab 4 KV Raft"
+      "raw-material/sources/mit-65840-schedule.html: LEC 2 RPC and Threads; Lab 2 Key/Value server; Lab 4 key-value Raft"
     ],
     "what_proof_does_not_establish": "Does not eliminate the need to persist or replicate the deduplication table across server crashes.",
     "verification_script": "labs/lab02_idempotency_and_duplicate_rpc_detection.py"

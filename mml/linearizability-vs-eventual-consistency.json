@@ -45,7 +45,7 @@
     "The leader confirms it still holds a valid quorum lease or executes a heartbeat round.",
     "Only after quorum confirmation does the leader return the latest committed value."
   ],
-  "boundary": "Immutable content-addressed data never goes stale, and read leases can skip quorum RTTs only while bounded clock-drift guarantees hold.",
+  "boundary": "Immutable content-addressed data never goes stale, and read leases can skip quorum round-trip times only while bounded clock-drift guarantees hold.",
   "precise_terms": [
     {
       "term": "Linearizability",

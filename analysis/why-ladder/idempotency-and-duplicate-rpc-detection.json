@@ -44,12 +44,12 @@
       },
       {
         "term": "Idempotency key",
-        "plain_meaning": "A client-generated unique token stored durably by the server to deduplicate retries."
+        "plain_meaning": "A client-generated unique request ID stored durably by the server to deduplicate retries."
       }
     ],
     "evidence": {
       "source_spans": [
-        "raw-material/sources/mit-65840-schedule.html: Lecture 2 RPC and Threads; Linearizable KV duplicate detection"
+        "raw-material/sources/mit-65840-schedule.html: Lecture 2 RPC and Threads; Linearizable key-value duplicate detection"
       ],
       "evidence_boundaries": "Covers at-most-once RPC deduplication from MIT 6.5840; unbounded tables require client sequence-number garbage collection.",
       "verification_script": "experiments/run_all.py"

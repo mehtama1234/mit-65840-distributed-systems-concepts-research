@@ -2,7 +2,7 @@
 
 - **review_status:** `draft_awaiting_meaning_review`
 - **claims_allowed:** `false`
-- **Primary Source:** `raw-material/sources/mit-65840-schedule.html` (SHA-256: `907861ca7e9d06d8c84051805a28308e391bb069684f166b0d74e07e48ac9e31`, `inspection_scope: selected_sections_read` — `LEC 6 (fk): Fault Tolerance: Raft (1)`, `LEC 7 (fk): Fault Tolerance: Raft (2)`, `Lab 3: Raft`, `Lab 4: KV Raft`)
+- **Primary Source:** `raw-material/sources/mit-65840-schedule.html` (SHA-256: `907861ca7e9d06d8c84051805a28308e391bb069684f166b0d74e07e48ac9e31`, `inspection_scope: selected_sections_read` — `LEC 6 (fk): Fault Tolerance: Raft (1)`, `LEC 7 (fk): Fault Tolerance: Raft (2)`, `Lab 3: Raft`, `Lab 4: key-value Raft`)
 - **Concept Note:** `analysis/why-ladder/raft-majority-quorum-split-brain.json` (`id: course_concept:mit65840-raft-quorum`, `fundamental_limit: information`)
 - **Verification Lab:** `labs/lab01_raft_majority_quorum_split_brain.py`
 
@@ -18,7 +18,7 @@ In an unreliable network, a crashed machine looks identical from the outside to 
 5. **Disproof test:** In a 4-node cluster split 2-vs-2, neither side holds a strict majority (more than 2), so writes safely pause until connectivity returns. If a system instead allows a 2-of-5 quorum, two sides can elect leaders at once and diverge.
 
 ## 2. Course Context & Boundaries
-- **MIT 6.5840 Anchors:** `LEC 6` (Raft Extended, Sections 1–5: leader election and log replication), `LEC 7` (Raft Extended, Section 7+: persistence, log compaction, linearizable reads), and `Lab 3: Raft` / `Lab 4: KV Raft`.
+- **MIT 6.5840 Anchors:** `LEC 6` (Raft Extended, Sections 1–5: leader election and log replication), `LEC 7` (Raft Extended, Section 7+: persistence, log compaction, linearizable reads), and `Lab 3: Raft` / `Lab 4: key-value Raft`.
 - **Scope Boundary:** Covers crash-stop, non-Byzantine failures (`2f + 1` nodes tolerate `f` crash failures). Malicious or lying nodes require `3f + 1` replicas (`LEC 21: Byzantine Fault Tolerance`). Majority quorum alone is also not enough without Raft's log-up-to-date check during elections, which stops an outdated node from winning a majority vote and overwriting committed entries.
 
 ## 3. Deterministic Verification

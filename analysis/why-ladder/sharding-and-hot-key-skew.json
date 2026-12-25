@@ -49,7 +49,7 @@
     ],
     "evidence": {
       "source_spans": [
-        "raw-material/sources/mit-65840-schedule.html: Sharded KV lab and dynamic shard reconfiguration"
+        "raw-material/sources/mit-65840-schedule.html: Sharded key-value lab and dynamic shard reconfiguration"
       ],
       "evidence_boundaries": "Covers key-range sharding from MIT 6.5840; cross-shard transactions reintroduce 2PC coordination overhead.",
       "verification_script": "none"

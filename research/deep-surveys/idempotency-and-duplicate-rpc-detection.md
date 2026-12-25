@@ -2,7 +2,7 @@
 
 - **review_status:** `draft_awaiting_meaning_review`
 - **claims_allowed:** `false`
-- **Primary Source:** `raw-material/sources/mit-65840-schedule.html` (SHA-256: `907861ca7e9d06d8c84051805a28308e391bb069684f166b0d74e07e48ac9e31`, `inspection_scope: selected_sections_read` — `LEC 2 (fk): RPC and Threads`, `Lab 2: Key/Value server`, `Lab 4: KV Raft`)
+- **Primary Source:** `raw-material/sources/mit-65840-schedule.html` (SHA-256: `907861ca7e9d06d8c84051805a28308e391bb069684f166b0d74e07e48ac9e31`, `inspection_scope: selected_sections_read` — `LEC 2 (fk): RPC and Threads`, `Lab 2: Key/Value server`, `Lab 4: key-value Raft`)
 - **Concept Note:** `analysis/why-ladder/idempotency-and-duplicate-rpc-detection.json` (`id: course_concept:mit65840-rpc-idempotency`, `fundamental_limit: information`)
 - **Verification Lab:** `labs/lab02_idempotency_and_duplicate_rpc_detection.py`
 
@@ -18,7 +18,7 @@ Over an unreliable network, a client whose request times out cannot tell whether
 5. **Disproof test:** If a server loses its duplicate-detection table across a reboot while clients keep retrying old requests, a retried update runs a second time and corrupts the state.
 
 ## 2. Course Context & Boundaries
-- **MIT 6.5840 Anchors:** `LEC 2 (fk): RPC and Threads` (`kv.go`, `vote examples`), `Lab 2: Key/Value server`, and `Lab 4: KV Raft` (linearizable duplicate detection across Raft leader changes).
+- **MIT 6.5840 Anchors:** `LEC 2 (fk): RPC and Threads` (`vote examples` and the key-value example), `Lab 2: Key/Value server`, and `Lab 4: key-value Raft` (linearizable duplicate detection across Raft leader changes).
 - **Scope Boundary:** Covers at-most-once RPC execution. Duplicate tables grow without bound unless clients advance a single increasing sequence number per session so older entries can be discarded once acknowledged.
 
 ## 3. Deterministic Verification
